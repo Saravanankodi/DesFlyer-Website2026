@@ -471,7 +471,7 @@ export default function Testimonials() {
 
           </motion.div>
 
-          <Eyebrow>Client Success</Eyebrow>
+          <Eyebrow>Client Experience</Eyebrow>
 
           {/* HEADING */}
 
@@ -517,45 +517,42 @@ export default function Testimonials() {
               className="pointer-events-none absolute -left-8 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-blue-500/[0.08] blur-[60px]"
             />
 
-            <motion.span
-              className="relative mr-5 inline-block bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-600 bg-[length:200%_auto] bg-clip-text text-transparent"
-              animate={{
-                backgroundPosition: [
-                  "0% center",
-                  "100% center",
-                  "0% center",
-                ],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            >
-              Experiences
-            </motion.span>
+            <div className="whitespace-nowrap">
+              <motion.span
+                className="relative mr-5 inline-block bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-600 bg-[length:200%_auto] bg-clip-text text-transparent"
+                animate={{
+                  backgroundPosition: ["0% center", "100% center", "0% center"],
+                }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              >
+                Experiences
+              </motion.span>
 
-            <motion.span
-              initial={{
-                opacity: 0,
-                x: 25,
-              }}
-              whileInView={{
-                opacity: 1,
-                x: 0,
-              }}
-              viewport={{
-                once: true,
-              }}
-              transition={{
-                delay: 0.35,
-                duration: 0.7,
-              }}
-            >
-              people
-            </motion.span>
-
-            <br />
+              <motion.span
+                className="inline-block"
+                initial={{
+                  opacity: 0,
+                  x: 25,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                viewport={{
+                  once: true,
+                }}
+                transition={{
+                  delay: 0.35,
+                  duration: 0.7,
+                }}
+              >
+                people
+              </motion.span>
+            </div>
 
             <motion.span
               className="inline-block bg-gradient-to-r from-white via-blue-300 to-cyan-400 bg-[length:200%_auto] bg-clip-text text-transparent"
@@ -695,7 +692,7 @@ export default function Testimonials() {
               />
 
               <div className="font-mono text-lg text-blue-400">
-                03
+                10
               </div>
 
               <div className="mt-1 text-[7px] uppercase tracking-[0.16em] text-[var(--fg)]/25">
@@ -723,7 +720,7 @@ export default function Testimonials() {
               />
 
               <div className="font-mono text-lg text-cyan-400">
-                5.0
+                4.0 ⭐
               </div>
 
               <div className="mt-1 text-[7px] uppercase tracking-[0.16em] text-[var(--fg)]/25">
@@ -1340,8 +1337,8 @@ export default function Testimonials() {
                       setActiveIndex(index)
                     }
                     className={`h-1.5 rounded-full transition-all duration-300 ${activeIndex === index
-                        ? "w-7 bg-blue-400"
-                        : "w-1.5 bg-[var(--fg)]/15"
+                      ? "w-7 bg-blue-400"
+                      : "w-1.5 bg-[var(--fg)]/15"
                       }`}
                   />
                 ))}
@@ -1380,12 +1377,16 @@ function TestimonialCard({
   const cardNumber =
     ["01", "02", "03"][index] ||
     String(index + 1).padStart(2, "0");
-
+  const names = {
+    1: "DesFlyer",
+    2: "Innovation",
+    3: "Excellence",
+  };
   return (
     <div
       className={`relative min-h-[350px] overflow-hidden rounded-[30px] border border-blue-400/20 bg-[#0D192B] p-5 shadow-[0_25px_70px_rgba(0,0,0,.35)] transition-all duration-500 ${isActive
-          ? "border-blue-400/40 shadow-[0_30px_90px_rgba(37,99,235,.22)]"
-          : ""
+        ? "border-blue-400/40 shadow-[0_30px_90px_rgba(37,99,235,.22)]"
+        : ""
         }`}
     >
 
@@ -1393,8 +1394,8 @@ function TestimonialCard({
 
       <div
         className={`pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-blue-500/[0.08] blur-3xl transition-opacity duration-500 ${isActive
-            ? "opacity-100"
-            : "opacity-0"
+          ? "opacity-100"
+          : "opacity-0"
           }`}
       />
 
@@ -1405,29 +1406,31 @@ function TestimonialCard({
         <div className="flex items-center gap-3">
 
           {/* CARD NUMBER */}
-
           <div
             className={`flex h-11 w-11 items-center justify-center rounded-xl border text-[10px] font-semibold transition-colors ${isActive
-                ? "border-blue-400/20 bg-blue-500/10 text-blue-400"
-                : "border-[var(--border)] bg-[var(--bg)] text-[var(--fg)]/30"
+              ? "border-blue-400/20 bg-blue-500/10 text-blue-400"
+              : "border-[var(--border)] bg-[var(--bg)] text-[var(--fg)]/30"
               }`}
           >
             {cardNumber}
           </div>
 
-          {/* STARS */}
+          {/* NAME + STARS */}
+          <div className="flex flex-col gap-1">
 
-          <div className="flex gap-1">
+            <span className="text-xs font-semibold tracking-wide text-[var(--fg)]">
+              {names[cardNumber]}
+            </span>
 
-            {Array.from({
-              length: 5,
-            }).map((_, star) => (
-              <FiStar
-                key={star}
-                size={11}
-                className="fill-current text-yellow-400"
-              />
-            ))}
+            <div className="flex gap-1">
+              {Array.from({ length: 5 }).map((_, star) => (
+                <FiStar
+                  key={star}
+                  size={11}
+                  className="fill-current text-yellow-400"
+                />
+              ))}
+            </div>
 
           </div>
 
@@ -1440,8 +1443,8 @@ function TestimonialCard({
             rotate: isActive ? 45 : 0,
           }}
           className={`flex h-10 w-10 items-center justify-center rounded-full border ${isActive
-              ? "border-blue-400/20 text-blue-400"
-              : "border-[var(--border)] text-[var(--fg)]/25"
+            ? "border-blue-400/20 text-blue-400"
+            : "border-[var(--border)] text-[var(--fg)]/25"
             }`}
         >
           <FiArrowUpRight size={15} />
@@ -1459,8 +1462,8 @@ function TestimonialCard({
 
         <p
           className={`relative mt-16 pl-4 leading-7 transition-all duration-300 ${isActive
-              ? "text-[16px] text-[var(--fg)]/75"
-              : "line-clamp-3 text-sm text-[var(--fg)]/45"
+            ? "text-[16px] text-[var(--fg)]/75"
+            : "line-clamp-3 text-sm text-[var(--fg)]/45"
             }`}
         >
           {item.quote}

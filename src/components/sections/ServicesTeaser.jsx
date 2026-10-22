@@ -348,8 +348,7 @@ function ServiceCard({
               }}
             >
               <h3
-                className="font-display font-semibold text-xl md:text-[22px] leading-tight m-0"
-                style={{
+                className="font-display font-semibold text-2xl sm:text-xl md:text-[22px] leading-tight m-0" style={{
                   color: FG,
                 }}
               >
@@ -402,8 +401,7 @@ function ServiceCard({
                   duration: 0.8,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="font-display font-bold text-xl md:text-[23px] leading-tight m-0 pr-4"
-                style={{
+                className="font-display font-bold text-2xl sm:text-xl md:text-[23px] leading-tight m-0 pr-4" style={{
                   color: BLUE_LIGHT,
                   textShadow:
                     '0 0 25px rgba(94,162,255,0.3)',
@@ -433,8 +431,7 @@ function ServiceCard({
                   delay: 0.15,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-1 m-0 text-[12px] md:text-[13px] leading-[1.65] max-w-[96%]"
-                style={{
+                className="mt-3 sm:mt-1 m-0 text-sm sm:text-[12px] md:text-[13px] leading-[1.7] max-w-full" style={{
                   color:
                     'rgba(245,248,255,0.88)',
                 }}
@@ -498,10 +495,10 @@ function ServiceRail() {
         amount: 0.3,
       }}
       transition={{
-        duration: 0.8,
+        duration: 0.8,   
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="relative hidden lg:flex items-center justify-end min-h-[180px]"
+      className="relative hidden lg:flex items-center justify-end min-h-[180px] -mt-24"
     >
 
       {/* AMBIENT GLOW */}
@@ -592,13 +589,13 @@ function ServiceRail() {
 
           <div>
             <span
-              className="block font-mono text-[8px] uppercase tracking-[0.35em] text-blue-300/50"
+              className="block font-mono text-[9px] uppercase tracking-[0.35em] text-blue-300/50"
             >
               Explore
             </span>
 
             <span
-              className="mt-1 block font-display text-[15px] font-semibold tracking-wide text-white transition-colors duration-300 group-hover:text-blue-200"
+              className="mt-1 block font-display text-[16px] font-semibold tracking-wide text-white transition-colors duration-300 group-hover:text-blue-200"
             >
               All Services
             </span>
@@ -686,7 +683,7 @@ function ServiceRail() {
         className="pointer-events-none absolute -top-1 right-8 rounded-full border border-blue-400/10 bg-blue-400/[0.04] px-3 py-1 backdrop-blur-md"
       >
         <span
-          className="font-mono text-[7px] uppercase tracking-[0.25em] text-blue-300/50"
+          className="font-mono text-[10px] uppercase tracking-[0.25em] text-blue-300/50"
         >
           Digital Solutions
         </span>
@@ -747,23 +744,23 @@ export default function ServicesTeaser() {
   ========================================================= */
 
   const [mobileIndex, setMobileIndex] = useState(0)
-const [isMobileCardHovered, setIsMobileCardHovered] = useState(false)
+  const [isMobileCardHovered, setIsMobileCardHovered] = useState(false)
 
-useEffect(() => {
-  if (featured.length <= 1 || isMobileCardHovered) {
-    return
-  }
+  useEffect(() => {
+    if (featured.length <= 1 || isMobileCardHovered) {
+      return
+    }
 
-  const timer = setInterval(() => {
-    setMobileIndex((previous) => {
-      return (previous + 1) % featured.length
-    })
-  }, 4000)
+    const timer = setInterval(() => {
+      setMobileIndex((previous) => {
+        return (previous + 1) % featured.length
+      })
+    }, 4000)
 
-  return () => {
-    clearInterval(timer)
-  }
-}, [featured.length, isMobileCardHovered])
+    return () => {
+      clearInterval(timer)
+    }
+  }, [featured.length, isMobileCardHovered])
 
   /* =========================================================
      EMPTY STATE
@@ -881,12 +878,12 @@ useEffect(() => {
               transition={{
                 duration: 0.8,
               }}
-              className="mt-4 max-w-xl font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold leading-tight"
+              className="mt-4 max-w-full whitespace-nowrap font-display text-[clamp(1.1rem,3.5vw,3rem)]   font-bold leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
               style={{
                 color: FG,
               }}
             >
-              Engineering built around your goals
+              Solutions Designed Around Your Needs
             </motion.h2>
 
             <motion.p
@@ -906,12 +903,8 @@ useEffect(() => {
                 duration: 0.7,
                 delay: 0.15,
               }}
-              className="mt-4 mb-5 text-sm leading-6 text-white/40"
-            >
-              We combine technology, design, and
-              strategy to create digital products
-              that are scalable, practical, and built
-              for real business needs.
+              className="mt-4 mb-6 text-base md:text-sm leading-7 md:leading-6 text-white/55"            >
+              We combine technology, design, and strategy to create scalable, practical, and user-friendly digital solutions tailored to the needs of individuals, startups, and organizations.
             </motion.p>
 
           </div>
@@ -973,8 +966,7 @@ useEffect(() => {
 
             <a
               href="/services"
-              className="rounded-lg border border-blue-400/20 bg-blue-400/[0.06] px-3 py-2 font-mono text-[8px] uppercase tracking-wider text-blue-300 transition-all duration-300 hover:border-blue-400/50 hover:bg-blue-400/10 hover:text-blue-200"
-            >
+              className="rounded-lg border border-blue-400/20 bg-blue-400/[0.06] px-4 py-2.5 font-mono text-[10px] uppercase tracking-wider text-blue-300 transition-all duration-300 hover:border-blue-400/50 hover:bg-blue-400/10 hover:text-blue-200"            >
               Explore →
             </a>
 
@@ -1036,19 +1028,19 @@ useEffect(() => {
                     className="w-full"
                   >
 
-                  <div
-  onMouseEnter={() => setIsMobileCardHovered(true)}
-  onMouseLeave={() => setIsMobileCardHovered(false)}
-  onTouchStart={() => setIsMobileCardHovered(true)}
-  onTouchEnd={() => setIsMobileCardHovered(false)}
->
-  <ServiceCard 
-    s={s} 
-    i={i} 
-    isHovered={hoveredCard === i} 
-    setHoveredCard={setHoveredCard} 
-  />
-</div>
+                    <div
+                      onMouseEnter={() => setIsMobileCardHovered(true)}
+                      onMouseLeave={() => setIsMobileCardHovered(false)}
+                      onTouchStart={() => setIsMobileCardHovered(true)}
+                      onTouchEnd={() => setIsMobileCardHovered(false)}
+                    >
+                      <ServiceCard
+                        s={s}
+                        i={i}
+                        isHovered={hoveredCard === i}
+                        setHoveredCard={setHoveredCard}
+                      />
+                    </div>
 
                   </motion.div>
                 )
@@ -1076,15 +1068,13 @@ useEffect(() => {
                     rounded-full
                     transition-all
                     duration-300
-                    ${
-                      mobileIndex === index
-                        ? 'w-7 bg-blue-400'
-                        : 'w-1.5 bg-blue-400/25'
+                    ${mobileIndex === index
+                      ? 'w-7 bg-blue-400'
+                      : 'w-1.5 bg-blue-400/25'
                     }
                   `}
-                  aria-label={`Show service ${
-                    index + 1
-                  }`}
+                  aria-label={`Show service ${index + 1
+                    }`}
                 />
 
               ))}

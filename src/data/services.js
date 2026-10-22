@@ -12,7 +12,7 @@ export const services = [
     slug: 'custom-software-development',
     title: 'Custom Software Development',
     icon: 'FiCode',
-    body: 'We offer custom app development services to help businesses bring their ideas to life through powerful and intuitive mobile applications. Our team develops high-quality apps for both Android and iOS platforms, focusing on seamless performance, attractive user interfaces, and reliable functionality. Whether you’re launching a new product or improving internal processes, we build scalable and secure mobile solutions tailored to your goals.',
+    body: 'We develop custom software and mobile applications for Android and iOS, combining intuitive design, reliable performance, and secure functionality to bring your ideas to life with scalable solutions tailored to your needs.',
     benefits: [
       'Tailored to your exact workflow',
       'Built to scale as you grow',
@@ -28,7 +28,7 @@ export const services = [
     slug: 'mobile-app-development',
     title: 'Mobile App Development',
     icon: 'FiSmartphone',
-    body: 'We offer custom app development services to help businesses bring their ideas to life through powerful and intuitive mobile applications. Our team develops high-quality apps for both Android and iOS platforms, focusing on seamless performance, attractive user interfaces, and reliable functionality. Whether you’re launching a new product or improving internal processes, we build scalable and secure mobile solutions tailored to your goals.',
+    body: 'We develop intuitive, secure, and feature-rich mobile applications for Android and iOS, combining seamless performance and user-friendly design to turn your ideas into reliable digital experiences.',
     benefits: [
       'Native-quality performance',
       'Android & iOS from one codebase',
@@ -42,7 +42,7 @@ export const services = [
     slug: 'web-development',
     title: 'Web Development',
     icon: 'FiGlobe',
-    body: 'We also specialize in web development services, creating responsive and visually engaging websites and web applications that deliver a smooth user experience across all devices. From simple websites to complex business portals and e-commerce platforms, we ensure each project is crafted with precision and attention to detail. At DesFlyer, we are committed to helping businesses establish a strong and effective digital presence through modern, efficient web solutions.',
+    body: 'We create responsive, modern, and high-performance websites tailored to your needs, delivering seamless user experiences, reliable functionality, and scalable solutions for individuals, startups, and organizations.',
     benefits: [
       'Fully responsive, every device',
       'Fast load times by default',
@@ -56,7 +56,7 @@ export const services = [
     slug: 'database-management',
     title: 'Data Base Management',
     icon: 'FiDatabase',
-    body: 'We empower your business with smart, flexible database solutions tailored to your unique needs. Whether you prefer the control of traditional server-based databases like MySQL and PostgreSQL or the agility and scalability of cutting-edge serverless platforms like Firebase Firestore and AWS DynamoDB, we’ve got you covered. Our expert team crafts seamless, secure, and high-performance data systems that effortlessly support your web and mobile applications.',
+    body: 'We provide reliable database management solutions to organize, secure, and maintain your data efficiently, ensuring data integrity, optimized performance, and seamless access whenever you need it.',
     benefits: [
       'Secure by design',
       'Scales with your data growth',

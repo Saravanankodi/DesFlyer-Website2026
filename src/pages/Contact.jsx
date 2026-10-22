@@ -203,13 +203,13 @@ export default function Contact() {
               duration: 0.7,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="mt-8 max-w-5xl"
+            className="mt-5 max-w-5xl"
           >
 
-            <Eyebrow>Get In Touch</Eyebrow>
+            {/* <Eyebrow>Get In Touch</Eyebrow> */}
 
 
-            <h1 className="mt-2 whitespace-nowrap font-display text-[clamp(2.2rem,4.5vw,4.5rem)] font-bold leading-[0.92] tracking-tight text-[var(--fg)]">
+            <h1 className=" whitespace-nowrap font-display text-[clamp(2.2rem,4.5vw,4.5rem)] font-bold leading-[0.92] tracking-tight text-[var(--fg)]">
 
               Let&rsquo;s build{' '}
 

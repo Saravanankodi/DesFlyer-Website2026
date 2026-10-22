@@ -2719,7 +2719,7 @@ export default function ProjectStack() {
 
           {/* MOVING SIGNAL LINE */}
 
-          <motion.div
+          {/* <motion.div
             animate={{
               x: ["-20%", "120%"],
               opacity: [0, 0.75, 0],
@@ -2740,11 +2740,11 @@ export default function ProjectStack() {
               via-blue-400/70
               to-transparent
             "
-          />
+          /> */}
 
           {/* DIAGONAL SIGNAL */}
 
-          <motion.div
+          {/* <motion.div
             className="
               absolute
               left-[-10%]
@@ -2774,11 +2774,11 @@ export default function ProjectStack() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-          />
+          /> */}
 
           {/* SCANNING LINE */}
 
-          <motion.div
+          {/* <motion.div
             animate={{
               y: ["0vh", "100vh"],
               opacity: [0, 0.45, 0],
@@ -2799,7 +2799,7 @@ export default function ProjectStack() {
               via-blue-400/45
               to-transparent
             "
-          />
+          /> */}
 
         </div>
 
@@ -3025,7 +3025,7 @@ export default function ProjectStack() {
               >
 
                 <span className="block">
-                  Ideas
+                  Ideas  
                 </span>
 
                 <span className="block">
@@ -3116,11 +3116,12 @@ export default function ProjectStack() {
                 max-w-xl
                 text-xs
                 leading-6
-                text-slate-400
+                text-slate-100
                 sm:text-sm
                 sm:leading-7
                 md:text-base
                 lg:mx-0
+              
               "
             >
               A showcase of digital experiences crafted through
@@ -3191,8 +3192,8 @@ export default function ProjectStack() {
 
                     <span
                       className="
-                        h-1
-                        w-1
+                        h-1.5
+                        w-1.5
                         rounded-full
                         bg-blue-400
                         shadow-[0_0_8px_#3b82f6]
@@ -3202,7 +3203,7 @@ export default function ProjectStack() {
                     <span
                       className="
                         font-mono
-                        text-[7px]
+                        text-[9px]
                         uppercase
                         tracking-[0.2em]
                         text-white/45
@@ -3245,7 +3246,7 @@ export default function ProjectStack() {
               "
             >
 
-              <span
+              {/* <span
                 className="
                   font-mono
                   text-[8px]
@@ -3259,7 +3260,7 @@ export default function ProjectStack() {
                   05
                 </span>{" "}
                 selected projects
-              </span>
+              </span> */}
 
               <span className="h-3 w-px bg-white/10" />
 

@@ -104,7 +104,7 @@ function OrbitalSystem() {
               x: [
                 0,
                 (i % 2 === 0 ? 1 : -1) *
-                  (15 + (i % 4) * 10),
+                (15 + (i % 4) * 10),
                 0,
               ],
               y: [
@@ -515,7 +515,7 @@ function FloatingChip({
         font-medium
         uppercase
         tracking-[0.18em]
-        text-white/55
+        text-white
       ">
         {children}
       </span>
@@ -561,7 +561,7 @@ function CapabilityStrip() {
             >
               <span className="h-1 w-1 rounded-full bg-[#65D9FF]" />
 
-              <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-white/40">
+              <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-white">
                 {item}
               </span>
             </div>
@@ -588,7 +588,7 @@ function InputField({
 }) {
   return (
     <div className="group">
-      <label className="mb-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-white">
+      <label className="mb-2 block font-mono text-[10px] sm:text-xs uppercase tracking-[0.15em] text-white">
         {label}
       </label>
 
@@ -654,54 +654,54 @@ function ContactForm() {
     }))
   }
 
- const handleSubmit = async (event) => {
-  event.preventDefault()
-  setSending(true)
-  setSent(false)
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setSending(true)
+    setSent(false)
 
-  const submittedDetails = {
-    name: form.name.trim(),
-    email: form.email.trim(),
-    phone: form.phone.trim(),
-    company: form.company.trim(),
-    details: form.details.trim(),
+    const submittedDetails = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      company: form.company.trim(),
+      details: form.details.trim(),
+    }
+
+    console.log('PROJECT INQUIRY:', submittedDetails)
+
+    try {
+      const docRef = await addDoc(
+        collection(db, 'contactMessage'),
+        {
+          name: submittedDetails.name,
+          email: submittedDetails.email,
+          phone: submittedDetails.phone,
+          company: submittedDetails.company,
+          details: submittedDetails.details,
+          createdAt: serverTimestamp(),
+        }
+      )
+
+      console.log(
+        'SUCCESS: Project inquiry stored in Firestore',
+        docRef.id
+      )
+
+      setForm(initialForm)
+      setSent(true)
+
+      setTimeout(() => {
+        setSent(false)
+      }, 3000)
+    } catch (error) {
+      console.error('FAILED TO STORE PROJECT INQUIRY')
+      console.error('Firebase error code:', error.code)
+      console.error('Firebase error message:', error.message)
+      console.error('Full Firebase error:', error)
+    } finally {
+      setSending(false)
+    }
   }
-
-  console.log('PROJECT INQUIRY:', submittedDetails)
-
-  try {
-    const docRef = await addDoc(
-      collection(db, 'contactMessage'),
-      {
-        name: submittedDetails.name,
-        email: submittedDetails.email,
-        phone: submittedDetails.phone,
-        company: submittedDetails.company,
-        details: submittedDetails.details,
-        createdAt: serverTimestamp(),
-      }
-    )
-
-    console.log(
-      'SUCCESS: Project inquiry stored in Firestore',
-      docRef.id
-    )
-
-    setForm(initialForm)
-    setSent(true)
-
-    setTimeout(() => {
-      setSent(false)
-    }, 3000)
-  } catch (error) {
-    console.error('FAILED TO STORE PROJECT INQUIRY')
-    console.error('Firebase error code:', error.code)
-    console.error('Firebase error message:', error.message)
-    console.error('Full Firebase error:', error)
-  } finally {
-    setSending(false)
-  }
-}
   return (
     <motion.div
       initial={{
@@ -815,7 +815,7 @@ function ContactForm() {
           </div>
 
           <div>
-            <label className="mb-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-white">
+            <label className="mb-2 block font-mono text-[10px] sm:text-xs uppercase tracking-[0.15em] text-white">
               Project Details
             </label>
 
@@ -885,12 +885,11 @@ function ContactForm() {
 
         <div className="mt-3 flex items-center justify-center gap-2">
           <span
-            className={`h-1.5 w-1.5 rounded-full shadow-[0_0_10px_rgba(74,222,128,.7)] ${
-              sent ? 'bg-blue-400' : 'bg-blue-400'
-            }`}
+            className={`h-1.5 w-1.5 rounded-full shadow-[0_0_10px_rgba(74,222,128,.7)] ${sent ? 'bg-blue-400' : 'bg-blue-400'
+              }`}
           />
 
-          <span className="font-mono text-[7px] uppercase tracking-[0.2em] text-white/25">
+          <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white">
             {sent
               ? 'Your inquiry has been received'
               : 'Your information stays private'}
@@ -1011,7 +1010,7 @@ export default function CTABand() {
             duration: 1,
             ease: [0.16, 1, 0.3, 1],
           }}
-         className="
+          className="
   group relative
   min-h-[380px]
   overflow-hidden
@@ -1210,7 +1209,7 @@ export default function CTABand() {
                 max-w-lg
                 text-[11px]
                 leading-[1.35rem]
-                text-white/45
+                text-white
                 sm:mt-8
                 sm:text-sm
                 sm:leading-5
@@ -1429,7 +1428,7 @@ export default function CTABand() {
             <div className="flex items-center justify-center gap-2 pb-0.5 sm:gap-3 sm:pb-1">
               <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#65D9FF]/40 sm:w-10" />
 
-              <span className="font-mono text-[6px] uppercase tracking-[0.25em] text-white/25 sm:text-[7px] sm:tracking-[0.3em]">
+              <span className="font-mono text-[6px] uppercase tracking-[0.25em] text-white sm:text-[7px] sm:tracking-[0.3em]">
                 Capabilities
               </span>
 

@@ -948,11 +948,11 @@ export default function ProcessTimeline() {
   ======================================================= */
 
   return (
-   <section
-  ref={sectionRef}
-  onTouchStart={onTouchStart}
-  onTouchEnd={onTouchEnd}
-  className="
+    <section
+      ref={sectionRef}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      className="
     relative
     min-h-0
     overflow-hidden
@@ -963,8 +963,8 @@ export default function ProcessTimeline() {
     sm:py-8
     lg:py-10
   "
-  style={{ perspective: "1800px" }}
->
+      style={{ perspective: "1800px" }}
+    >
       {/* ===================================================
           AMBIENT BACKGROUND
       =================================================== */}
@@ -1597,7 +1597,7 @@ top-2
                             mt-5
                             text-sm
                             leading-7
-                            text-white/45
+                            text-white
                             lg:text-[15px]
                           "
                         >
@@ -1627,7 +1627,7 @@ top-2
                         <span
                           className="
                             font-mono
-                            text-[9px]
+                            text-[11px]
                             uppercase
                             tracking-[.3em]
                             text-white/25
@@ -1763,8 +1763,8 @@ top-2
           MOBILE PROGRESS
       =================================================== */}
 
-     <div
-  className="
+      <div
+        className="
     relative z-40
     mx-auto
     mt-0
@@ -1777,7 +1777,7 @@ top-2
     px-6
     lg:hidden
   "
->
+      >
         {process.map(
           (_, index) => (
             <button

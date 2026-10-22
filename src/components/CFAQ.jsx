@@ -7,20 +7,24 @@ import { faqs as defaultFaqs } from "../data/faqs";
    TYPING TEXT
 ========================================================= */
 
+
 function TypingText({ text }) {
   const [display, setDisplay] = useState("");
 
   useEffect(() => {
+    const answer = typeof text === "string" ? text : "";
     let index = 0;
+
     setDisplay("");
 
-    if (!text) return;
+    if (!answer) return;
 
     const timer = setInterval(() => {
-      if (index < text.length) {
-        setDisplay((prev) => prev + text[index]);
-        index++;
-      } else {
+      index++;
+
+      setDisplay(answer.slice(0, index));
+
+      if (index >= answer.length) {
         clearInterval(timer);
       }
     }, 25);
@@ -30,6 +34,7 @@ function TypingText({ text }) {
 
   return <>{display}</>;
 }
+
 
 /* =========================================================
    FAQ
@@ -245,15 +250,20 @@ export default function FAQ({
 
               {/* AI RESPONSE */}
 
-              <div className="text-xs uppercase tracking-[0.15em] text-white/40">
-                AI_RESPONSE:
-              </div>
+              
+{/* AI RESPONSE */}
+<div className="text-xs uppercase tracking-[0.15em] text-white/40">
+  AI_RESPONSE:
+</div>
 
-              <div className="mt-3 max-w-2xl text-sm leading-6 text-white/80 sm:text-base">
-                <TypingText text={current.a} />
+<div className="mt-3 w-full max-w-2xl min-w-0 overflow-visible pl-1 text-sm leading-6 text-white/80 sm:text-base">
+  <span className="whitespace-pre-wrap break-words">
+    <TypingText key={active} text={current?.a} />
+  </span>
 
-                <span className="ml-0.5 animate-pulse text-signal">▋</span>
-              </div>
+  <span className="ml-0.5 animate-pulse text-signal">▋</span>
+</div>
+
 
               {/* BOTTOM STATUS */}
 

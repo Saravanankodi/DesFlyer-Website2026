@@ -27,15 +27,15 @@ export const aboutContent = {
     'Founded in 2024, DesFlyer has been dedicated to providing innovative software solutions that empower businesses. Our mission is to deliver high-quality products tailored to your needs.',
   vision: {
     title: 'Our Vision',
-    body: 'To drive meaningful change in businesses globally by delivering cutting-edge technology solutions that optimize operations and accelerate digital transformation, establishing DesFlyer as a trusted partner for sustainable growth.',
+    body: 'To drive meaningful change in businesses globally by delivering cutting-edge technology solutions that optimize operations and accelerate digital transformation, establishing Desflyer as a trusted partner for sustainable growth.',
   },
   mission: {
     title: 'Our Mission',
-    body: 'To provide custom software and web development services tailored to our clients\u2019 unique needs, ensuring high quality, reliability, and measurable impact. We are committed to fostering long-term partnerships through transparency, innovation, and dedicated support.',
+    body: 'To provide custom software and web development services tailored to our clients’ unique needs, ensuring high quality, reliability, and measurable impact. We are committed to fostering long-term partnerships through transparency, innovation, and dedicated support',
   },
   team: {
     title: 'Meet Our Team',
-    body: 'Our team consists of skilled professionals who are deeply passionate about technology and innovation. With a strong foundation in UI/UX design and several years of industry experience, we blend creativity with technical know-how to craft outstanding solutions that consistently surpass client expectations.',
+    body: 'Our team consists of skilled professionals who are deeply passionate about technology and innovation. With a strong foundation in UI/UX design and several years of industry experience, we blend creativity with technical know-how to craft outstanding solutions that consistently surpass client expectations',
     // No individual member names/photos were available on the live site — kept generic per client instruction.
     isPlaceholder: false,
   },

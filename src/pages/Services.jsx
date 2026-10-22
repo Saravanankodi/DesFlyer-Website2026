@@ -1,4 +1,4 @@
-  import {
+import {
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -27,7 +27,7 @@ import Seo from "../lib/Seo";
 import Eyebrow from "../components/ui/Eyebrow";
 import CTABand from "../components/sections/CTABand";
 import { services } from "../data/services";
-
+import { useLocation } from "react-router-dom";
 /* ================================================================
    HELPERS
 ================================================================ */
@@ -209,10 +209,10 @@ const SERVICE_IMAGE_CATEGORIES = [
   {
     keywords: ["video editing"],
     images: [
-       "https://images.openai.com/static-rsc-4/U2t9wCHzUU7W7KoSu1W67zpInIBrgsJDIAnOsljQ1unrSDNJxrTPN12cso3nzF8M4H7aeedIZ7ELghjlbgl9bQNyuI98EYUQOmpB3YOE2zsF0NtyLMWU1Pb-6QT5nHwpozzf5qe_R418ZT7ZOfaVhoh55y5Kq2TxIZHuNMEucnhHh0g-pPxd3dEgKUPWCMNk?purpose=fullsize",
       "https://images.openai.com/static-rsc-4/U2t9wCHzUU7W7KoSu1W67zpInIBrgsJDIAnOsljQ1unrSDNJxrTPN12cso3nzF8M4H7aeedIZ7ELghjlbgl9bQNyuI98EYUQOmpB3YOE2zsF0NtyLMWU1Pb-6QT5nHwpozzf5qe_R418ZT7ZOfaVhoh55y5Kq2TxIZHuNMEucnhHh0g-pPxd3dEgKUPWCMNk?purpose=fullsize",
- 
-       ],
+      "https://images.openai.com/static-rsc-4/U2t9wCHzUU7W7KoSu1W67zpInIBrgsJDIAnOsljQ1unrSDNJxrTPN12cso3nzF8M4H7aeedIZ7ELghjlbgl9bQNyuI98EYUQOmpB3YOE2zsF0NtyLMWU1Pb-6QT5nHwpozzf5qe_R418ZT7ZOfaVhoh55y5Kq2TxIZHuNMEucnhHh0g-pPxd3dEgKUPWCMNk?purpose=fullsize",
+
+    ],
   },
   {
     keywords: ["website maintenence"],
@@ -238,7 +238,7 @@ const SERVICE_IMAGE_CATEGORIES = [
   {
     keywords: ["motion graphic"],
     images: [
-       "https://images.openai.com/static-rsc-4/1R-952ilLgKyJZ8unZ02N4_YcE0-4BU0VJ_sFuCr6vFDyNuld4HRWbborYXzPM9NQwtlKsjc1TvpIpz-kXn23RmJQa0uqpZ10XQvhCk3tfn_h3a1QLOtXkhRnPWktm9kKkSA1a50ErUmIYO4HXVLvJ4LupeLQVt_K6C5vCVL5mdp4KjhQKk6PkCoYf-PR3DH?purpose=fullsize",
+      "https://images.openai.com/static-rsc-4/1R-952ilLgKyJZ8unZ02N4_YcE0-4BU0VJ_sFuCr6vFDyNuld4HRWbborYXzPM9NQwtlKsjc1TvpIpz-kXn23RmJQa0uqpZ10XQvhCk3tfn_h3a1QLOtXkhRnPWktm9kKkSA1a50ErUmIYO4HXVLvJ4LupeLQVt_K6C5vCVL5mdp4KjhQKk6PkCoYf-PR3DH?purpose=fullsize",
       "https://images.openai.com/static-rsc-4/1R-952ilLgKyJZ8unZ02N4_YcE0-4BU0VJ_sFuCr6vFDyNuld4HRWbborYXzPM9NQwtlKsjc1TvpIpz-kXn23RmJQa0uqpZ10XQvhCk3tfn_h3a1QLOtXkhRnPWktm9kKkSA1a50ErUmIYO4HXVLvJ4LupeLQVt_K6C5vCVL5mdp4KjhQKk6PkCoYf-PR3DH?purpose=fullsize",
     ],
   },
@@ -294,8 +294,8 @@ function getServiceImages(service, index = 0) {
 
   const body = cleanText(
     service?.body ||
-      service?.description ||
-      service?.content
+    service?.description ||
+    service?.content
   );
 
   const benefits = Array.isArray(service?.benefits)
@@ -553,12 +553,12 @@ function ServiceTile({
 
     rawRotateY.set(
       ((x / rect.width) - 0.5) *
-        (isActive ? 2.5 : 6)
+      (isActive ? 2.5 : 6)
     );
 
     rawRotateX.set(
       ((y / rect.height) - 0.5) *
-        (isActive ? -2.5 : -6)
+      (isActive ? -2.5 : -6)
     );
   };
 
@@ -645,8 +645,12 @@ function ServiceTile({
   return (
     <motion.button
       ref={cardRef}
-      layout
-      layoutId={`service-${service.slug || index}`}
+      id={`service-${String(service.title)
+        .toLowerCase()
+        .replace(/&/g, "")
+        .replace(/[^a-z0-9\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-")}`}
       data-service-index={index}
       type="button"
       onClick={handleClick}
@@ -728,9 +732,8 @@ function ServiceTile({
         text-left
         sm:rounded-3xl
 
-        ${
-          isActive
-            ? `
+        ${isActive
+          ? `
               col-span-2
               row-span-2
               min-h-[300px]
@@ -739,7 +742,7 @@ function ServiceTile({
               shadow-[0_25px_90px_-25px_rgba(0,80,255,0.48)]
               max-sm:min-h-[280px]
             `
-            : `
+          : `
               col-span-1
               row-span-1
               min-h-[150px]
@@ -752,12 +755,29 @@ function ServiceTile({
         }
       `}
     >
-      <ServiceImage
-        service={service}
-        index={index}
-        isActive={isActive}
-      />
+    <ServiceImage
+  service={service}
+  index={index}
+  isActive={isActive}
+/>
 
+{/* Blur background when card is selected */}
+<motion.div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 z-[2]"
+  animate={{
+    backdropFilter: isActive
+      ? "blur(8px)"
+      : "blur(0px)",
+    backgroundColor: isActive
+      ? "rgba(2, 8, 23, 0.28)"
+      : "rgba(2, 8, 23, 0)",
+  }}
+  transition={{
+    duration: 0.4,
+    ease: "easeOut",
+  }}
+/>
       <motion.div
         className="
           pointer-events-none absolute inset-0 z-[3]
@@ -861,7 +881,7 @@ function ServiceTile({
           absolute left-4 top-4 z-10
           font-mono text-[7px]
           tracking-[0.25em]
-          text-white/55
+          text-white
           sm:left-5 sm:top-5 sm:text-[8px]
         "
       >
@@ -911,7 +931,7 @@ function ServiceTile({
             "
           >
             <div className="relative z-10">
-              <div
+              {/* <div
                 className="
                   mb-3 flex items-center gap-2
                   font-mono text-[7px]
@@ -937,7 +957,7 @@ function ServiceTile({
 
                 DES / CAPABILITY /{" "}
                 {String(index + 1).padStart(2, "0")}
-              </div>
+              </div> */}
 
               <motion.div
                 initial={{ width: 0 }}
@@ -1016,7 +1036,7 @@ function ServiceTile({
                   break-words
                   text-[10px]
                   leading-6
-                  text-slate-200/85
+                  text-white
                   sm:mt-4
                   sm:text-xs
                   md:text-sm
@@ -1172,10 +1192,16 @@ function ServiceTile({
                     </span>
                   </div>
 
-                  <p className="line-clamp-3 text-[9px] leading-4 text-slate-200/85 sm:text-[10px] sm:leading-5">
-                    {service.body || service.description || service.content || "Digital solutions designed around your business goals."}
-                  </p>
-
+                 <p className="text-[9px] leading-4 text-slate-200/85 sm:text-[10px] sm:leading-5">
+  {(service.body ||
+    service.description ||
+    service.content ||
+    "Digital solutions designed around your business goals.")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 5)
+    .join(" ")}
+</p>
                   {Array.isArray(service.benefits) && service.benefits.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {service.benefits.slice(0, 2).map((benefit) => (
@@ -1248,33 +1274,35 @@ function CategoryHeader({
 }) {
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        y: 20,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        margin: "-80px",
-      }}
-      transition={{
-        duration: 0.7,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="
-        mb-5
-        flex
-        flex-col
-        gap-5
-        sm:mb-7
-        md:flex-row
-        md:items-end
-        md:justify-between
-      "
-    >
+  id="services-category-heading"
+  data-category-heading
+  initial={{
+    opacity: 0,
+    y: 20,
+  }}
+  whileInView={{
+    opacity: 1,
+    y: 0,
+  }}
+  viewport={{
+    once: true,
+    margin: "-80px",
+  }}
+  transition={{
+    duration: 0.7,
+    ease: [0.22, 1, 0.36, 1],
+  }}
+  className="
+    mb-5
+    flex
+    flex-col
+    gap-5
+    sm:mb-7
+    md:flex-row
+    md:items-end
+    md:justify-between
+  "
+>
       <div className="max-w-3xl">
         <div
           className="
@@ -1310,7 +1338,7 @@ function CategoryHeader({
           <span className="h-px w-8 bg-blue-400/30" />
 
           <span>
-            Capability Group 
+            Capability Group
           </span>
         </div>
 
@@ -1440,7 +1468,31 @@ export default function Services() {
 
     return ordered;
   }, [allServices]);
+  const location = useLocation();
 
+  useEffect(() => {
+    if (!location.hash) return;
+
+    const timer = window.setTimeout(() => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = document.getElementById(id);
+
+      if (!target) return;
+
+      const index = Number(target.dataset.serviceIndex);
+
+      if (Number.isInteger(index)) {
+        setActiveIndex(index);
+      }
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }, 350);
+
+    return () => window.clearTimeout(timer);
+  }, [location.hash, orderedServices, setActiveIndex]);;
   /* ==============================================================
      BUILD CATEGORY DATA
   ============================================================== */
@@ -1531,7 +1583,7 @@ export default function Services() {
     try {
       window.history.scrollRestoration =
         "manual";
-    } catch {}
+    } catch { }
 
     const scrollTop = () => {
       window.scrollTo({
@@ -1559,7 +1611,7 @@ export default function Services() {
       try {
         window.history.scrollRestoration =
           previousRestoration;
-      } catch {}
+      } catch { }
     };
   }, []);
 
@@ -1729,7 +1781,25 @@ export default function Services() {
   if (!orderedServices.length) {
     return null;
   }
+const handleAllServicesClick = () => {
+  const heading = document.getElementById(
+    "services-category-heading"
+  );
 
+  if (!heading) return;
+
+  const navbarOffset = 90;
+
+  const targetPosition =
+    heading.getBoundingClientRect().top +
+    window.scrollY -
+    navbarOffset;
+
+  window.scrollTo({
+    top: targetPosition,
+    behavior: "smooth",
+  });
+};
   return (
     <>
       <Seo
@@ -2035,9 +2105,8 @@ export default function Services() {
                 md:text-base
               "
             >
-              Every service we offer, laid out
-              at once. Pick one to open it up —
-              the rest quietly make room.
+              We combine technology, design, and strategy to create scalable, practical, and user-friendly digital solutions tailored to the needs of individuals, startups, and organizations.
+
             </p>
 
             <div
@@ -2105,7 +2174,7 @@ export default function Services() {
                       text-[7px]
                       uppercase
                       tracking-[0.2em]
-                      text-white/45
+                      text-white
                     "
                   >
                     {item}
@@ -2138,22 +2207,17 @@ export default function Services() {
                 max-sm:justify-center
               "
             >
-              <a
-                href="#services-grid"
-                onClick={(event) => {
-                  event.preventDefault();
-                  scrollToServices();
-                }}
-              >
+             
                 <motion.button
-                  type="button"
-                  whileHover={{
-                    scale: 1.03,
-                    x: 4,
-                  }}
-                  whileTap={{
-                    scale: 0.97,
-                  }}
+                   type="button"
+  onClick={handleAllServicesClick}
+  whileHover={{
+    scale: 1.03,
+    x: 4,
+  }}
+  whileTap={{
+    scale: 0.97,
+  }}
                   className="
                     group
                     relative
@@ -2268,7 +2332,6 @@ export default function Services() {
                     </span>
                   </span>
                 </motion.button>
-              </a>
             </div>
           </motion.div>
         </div>
