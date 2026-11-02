@@ -34,42 +34,42 @@ const serviceItems = [
     label: "Web Development",
     desc: "Responsive websites and modern web applications.",
   },
- 
+
   {
     to: "/services#service-enterprise-software-solutions",
     label: "Enterprise Software Solutions",
     desc: "Scalable software for business operations.",
   },
- 
+
   {
     to: "/services#service-business-automation",
-    label: "Business Automation",
-    desc: "Automate repetitive business processes.",
+    label: "Cloud Database Management",
+    desc: " Database Management for your business.",
   },
- 
 
- 
+
+
   {
     to: "/services#service-uiux-design",
     label: "UI/UX Design",
     desc: "Intuitive interfaces and user experiences.",
   },
- 
- 
- 
- 
+
+
+
+
   {
     to: "/services#service-digital-marketing",
     label: "Digital Marketing",
     desc: "Digital campaigns to grow your business.",
   },
 
-{
-  to: "/services",
-  label: "View All Services",
-  desc: "",
-  viewAll: true,
-},
+  {
+    to: "/services",
+    label: "View All Services",
+    desc: "",
+    viewAll: true,
+  },
 ];
 
 /* =========================================================
@@ -129,6 +129,7 @@ function DesktopDropdown({ link }) {
   return (
     <div
       className="relative flex items-center"
+
       onMouseEnter={show}
       onMouseLeave={hide}
     >
@@ -137,15 +138,15 @@ function DesktopDropdown({ link }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="true"
-        className={`group relative flex items-center gap-2 text-sm font-medium transition-colors duration-300 ${
-          isActive || open
+        className={`group relative flex items-center gap-2 text-sm font-medium transition-colors duration-300 ${isActive || open
             ? "text-blue-300"
             : "text-white/80 hover:text-blue-300"
-        }`}
+          }`}
+
       >
         <span className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-xl bg-blue-400/10 opacity-0 blur-lg transition-opacity group-hover:opacity-100" />
 
-        <span className="relative z-10">
+        <span className="relative z-10" >
           {getNavLabel(link.label)}
         </span>
 
@@ -209,7 +210,7 @@ function DesktopDropdown({ link }) {
                           </span>
 
                           <span>
-                            <span className="block text-xs font-semibold">
+                            <span className="block text-xs font-semibold ">
                               {item.label}
                             </span>
                             <span className="mt-0.5 block text-[10px] text-white/40">
@@ -279,12 +280,12 @@ function MobileAccordionItem({ link, onNavigate }) {
 
   const isActive = hasDropdown
     ? link.dropdown.some((item) => {
-        const itemPath = item.to.split("#")[0];
+      const itemPath = item.to.split("#")[0];
 
-        return location.pathname === itemPath;
-      }) ||
-      (String(link.label).toLowerCase() === "services" &&
-        location.pathname === "/services")
+      return location.pathname === itemPath;
+    }) ||
+    (String(link.label).toLowerCase() === "services" &&
+      location.pathname === "/services")
     : false;
 
   useEffect(() => {
@@ -300,24 +301,22 @@ function MobileAccordionItem({ link, onNavigate }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="true"
-        className={`group relative flex w-full items-center justify-between overflow-hidden rounded-xl border px-3 py-2 transition-all duration-300 ${
-          open || isActive
+        className={`group relative flex w-full items-center justify-between overflow-hidden rounded-xl border px-3 py-2 transition-all duration-300 ${open || isActive
             ? "border-blue-400/20 bg-blue-500/[0.08] text-blue-300"
             : "border-transparent text-white/70 hover:border-white/[0.10] hover:bg-white/[0.045] hover:text-white"
-        }`}
+          }`}
       >
         <span className="flex items-center gap-3">
           <span
-            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 ${
-              open || isActive
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 ${open || isActive
                 ? "border-blue-400/30 bg-blue-400/[0.12] text-blue-300"
                 : "border-white/[0.08] bg-white/[0.04] text-blue-300/80"
-            }`}
+              }`}
           >
             <FiLayers size={14} />
           </span>
 
-          <span className="text-[13px] font-medium">
+          <span className="text-[16px] font-medium">
             {getNavLabel(link.label)}
           </span>
         </span>
@@ -325,9 +324,8 @@ function MobileAccordionItem({ link, onNavigate }) {
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.25 }}
-          className={`shrink-0 ${
-            open ? "text-blue-300" : "text-white/35"
-          }`}
+          className={`shrink-0 ${open ? "text-blue-300" : "text-white/35"
+            }`}
         >
           <FiChevronDown size={16} />
         </motion.span>
@@ -409,11 +407,10 @@ function MobileAccordionItem({ link, onNavigate }) {
                           text-[12px]
                           transition-all
                           duration-300
-                          ${
-                            isActive
-                              ? "border-blue-400/20 bg-blue-500/20 text-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.08)]"
-                              : "border-transparent text-white/55 hover:border-white/[0.08] hover:bg-white/[0.05] hover:text-white"
-                          }
+                          ${isActive
+                          ? "border-blue-400/20 bg-blue-500/20 text-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.08)]"
+                          : "border-transparent text-white/55 hover:border-white/[0.08] hover:bg-white/[0.05] hover:text-white"
+                        }
                         `
                       }
                     >
@@ -620,7 +617,7 @@ function MobileOrbitMenu({ open, onNavigate }) {
             }}
             transition={{
               duration: 6,
-                            repeat: Infinity,
+              repeat: Infinity,
               ease: "linear",
             }}
             style={{
@@ -740,11 +737,10 @@ function MobileOrbitMenu({ open, onNavigate }) {
                               py-2
                               transition-all
                               duration-300
-                              ${
-                                isActive
-                                  ? "border-blue-400/20 bg-blue-500/[0.10]"
-                                  : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.045]"
-                              }
+                              ${isActive
+                              ? "border-blue-400/20 bg-blue-500/[0.10]"
+                              : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.045]"
+                            }
                             `
                           }
                         >
@@ -977,7 +973,9 @@ export default function Navbar() {
 
           {/* DESKTOP LINKS */}
 
-          <div className="relative z-10 hidden items-center gap-7 lg:flex xl:gap-9">
+          <div className="relative z-10 hidden items-center gap-7 lg:flex xl:gap-9 " style={{
+            fontFamily: '"Iceberg", sans-serif',
+          }}>
             {navLinks.map((rawLink) => {
               const link = getNavItem(rawLink);
 
@@ -998,11 +996,10 @@ export default function Navbar() {
                       font-medium
                       transition-all
                       duration-300
-                      ${
-                        isActive
-                          ? "text-blue-400"
-                          : "text-white/75 hover:text-blue-300"
-                      }
+                      ${isActive
+                      ? "text-blue-400"
+                      : "text-white/75 hover:text-blue-300"
+                    }
                     `
                   }
                 >
@@ -1010,10 +1007,14 @@ export default function Navbar() {
                     <>
                       <span className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-lg bg-blue-500/10 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
 
-                      <span className="relative z-10">
+                      <span
+                        className="relative z-10 text-[16px]"
+                        style={{
+                          fontFamily: '"Iceberg", sans-serif',
+                        }}
+                      >
                         {getNavLabel(link.label)}
                       </span>
-
                       {isActive && (
                         <motion.span
                           layoutId="navbarActive"

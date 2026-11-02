@@ -799,9 +799,7 @@ export default function Contact() {
 ========================================================= */
 
 function HumanCommunicationCard() {
-
   return (
-
     <motion.div
       initial={{
         opacity: 0,
@@ -818,7 +816,6 @@ function HumanCommunicationCard() {
       }}
       className="order-3 relative min-h-[400px] overflow-hidden rounded-[30px] border border-blue-400/[0.10] bg-gradient-to-br from-blue-500/[0.08] via-[#06152f] to-cyan-950/[0.12] shadow-[0_30px_100px_rgba(0,20,80,0.35)] lg:min-h-[400px]"
     >
-
       <motion.div
         animate={{
           scale: [1, 1.12, 1],
@@ -827,18 +824,16 @@ function HumanCommunicationCard() {
         transition={{
           duration: 7,
           repeat: Infinity,
-          ease: 'easeInOut',
+          ease: "easeInOut",
         }}
         className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/20 blur-[100px]"
       />
-
 
       <svg
         className="absolute inset-0 h-full w-full opacity-40"
         viewBox="0 0 500 520"
         preserveAspectRatio="none"
       >
-
         <path
           d="M70 310 C150 180 340 180 430 310"
           stroke="#3B82F6"
@@ -854,24 +849,18 @@ function HumanCommunicationCard() {
           strokeDasharray="4 8"
           fill="none"
         />
-
       </svg>
 
-
       <div className="relative z-10 flex min-h-[400px] flex-col items-center justify-center px-4 py-6">
+        {/* HEADING */}
 
-        <div className="mb-5 rounded-full border border-blue-400/[0.12] bg-blue-500/[0.06] px-3 py-1.5">
-
-          <span className="font-mono text-[7px] uppercase tracking-[0.20em] text-blue-300">
+        <div className="mb-5 rounded-full border border-blue-400/[0.12] bg-blue-500/[0.06] px-4 py-2">
+          <span className="font-mono text-[10px] uppercase tracking-[0.20em] text-blue-300 sm:text-sm">
             Human Communication
           </span>
-
         </div>
 
-
-        <div className="relative flex w-full max-w-[280px] items-center justify-between">
-
-
+        <div className="relative flex w-full max-w-[300px] items-center justify-between">
           {/* USER */}
 
           <motion.div
@@ -881,13 +870,11 @@ function HumanCommunicationCard() {
             transition={{
               duration: 4,
               repeat: Infinity,
-              ease: 'easeInOut',
+              ease: "easeInOut",
             }}
             className="relative flex flex-col items-center"
           >
-
             <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-blue-300/20 bg-[#07152E] shadow-[0_0_40px_rgba(37,99,235,0.15)]">
-
               <FiUser
                 size={28}
                 strokeWidth={1.3}
@@ -905,21 +892,16 @@ function HumanCommunicationCard() {
                 }}
                 className="absolute inset-0 rounded-full border border-blue-400/30"
               />
-
             </div>
 
-
-            <span className="mt-2 font-mono text-[7px] uppercase tracking-[0.2em] text-blue-300/60">
+            <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-blue-300/70 sm:text-xs">
               You
             </span>
-
           </motion.div>
-
 
           {/* CONNECTION */}
 
           <div className="relative flex flex-1 items-center justify-center px-2">
-
             <motion.div
               animate={{
                 x: [0, 25],
@@ -928,7 +910,7 @@ function HumanCommunicationCard() {
               transition={{
                 duration: 2.2,
                 repeat: Infinity,
-                ease: 'easeInOut',
+                ease: "easeInOut",
               }}
               className="absolute left-1/4 h-1.5 w-1.5 rounded-full bg-blue-300 shadow-[0_0_15px_rgba(96,165,250,0.9)]"
             />
@@ -936,12 +918,10 @@ function HumanCommunicationCard() {
             <div className="h-px w-full bg-gradient-to-r from-blue-400/30 via-blue-400/70 to-cyan-400/30" />
 
             <FiMessageCircle
-              size={15}
+              size={18}
               className="absolute text-cyan-300"
             />
-
           </div>
-
 
           {/* COMPANY */}
 
@@ -953,13 +933,11 @@ function HumanCommunicationCard() {
               duration: 4,
               delay: 0.5,
               repeat: Infinity,
-              ease: 'easeInOut',
+              ease: "easeInOut",
             }}
             className="relative flex flex-col items-center"
           >
-
             <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-300/25 bg-[#07152E] shadow-[0_0_45px_rgba(34,211,238,0.16)]">
-
               <FiCpu
                 size={28}
                 strokeWidth={1.2}
@@ -976,31 +954,22 @@ function HumanCommunicationCard() {
                 }}
                 className="absolute -inset-2 rounded-2xl border border-cyan-400/15"
               />
-
             </div>
 
-
-            <span className="mt-2 font-mono text-[7px] uppercase tracking-[0.2em] text-cyan-300/70">
+            <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300/70 sm:text-xs">
               Us
             </span>
-
           </motion.div>
-
         </div>
 
+        {/* CHAT MESSAGE */}
 
-        {/* CHAT */}
-
-        <div className="mt-5 flex items-center gap-2">
-
-          <div className="rounded-2xl rounded-br-md border border-blue-400/15 bg-blue-500/[0.07] px-3 py-2">
-
-            <p className="font-display text-[10px] font-medium text-blue-100/80">
+        <div className="mt-3 flex items-center gap-2">
+          <div className="rounded-2xl rounded-br-md border border-blue-400/15 bg-blue-500/[0.07] px-4 py-3">
+            <p className="font-display text-xs font-medium text-blue-100/90 sm:text-sm">
               “I have an idea...”
             </p>
-
           </div>
-
 
           <motion.div
             animate={{
@@ -1013,15 +982,11 @@ function HumanCommunicationCard() {
             }}
             className="flex gap-1"
           >
-
-            <span className="h-1 w-1 rounded-full bg-blue-400" />
-            <span className="h-1 w-1 rounded-full bg-blue-400" />
-            <span className="h-1 w-1 rounded-full bg-cyan-400" />
-
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
           </motion.div>
-
         </div>
-
 
         <motion.div
           animate={{
@@ -1031,50 +996,42 @@ function HumanCommunicationCard() {
           transition={{
             duration: 3,
             repeat: Infinity,
-            ease: 'easeInOut',
+            ease: "easeInOut",
           }}
-          className="mt-3 rounded-2xl rounded-bl-md border border-cyan-400/15 bg-cyan-400/[0.05] px-3 py-2"
+          className="mt-3 rounded-2xl rounded-bl-md border border-cyan-400/15 bg-cyan-400/[0.05] px-4 py-3"
         >
-
-          <p className="font-display text-[10px] font-medium text-cyan-100/75">
+          <p className="font-display text-xs font-medium text-cyan-100/85 sm:text-sm">
             “Let&rsquo;s build it together.”
           </p>
-
         </motion.div>
-
 
         {/* DESCRIPTION */}
 
-        <div className="mt-5 text-center">
-
-          <p className="font-display text-xs font-semibold text-white/80">
+        <div className="mt-3 text-center">
+          <p className="font-display text-base font-semibold text-white/90 sm:text-md">
             Human ideas.
           </p>
 
-          <p className="mt-1 font-display text-xs font-semibold text-cyan-300">
+          <p className="mt-1 font-display text-sm font-semibold text-cyan-300 sm:text-base">
             Meaningful digital conversations.
           </p>
 
-          <p className="mt-2 max-w-[230px] text-[8px] leading-4 text-blue-100/35">
+          <p className="mt-3 max-w-[270px] text-xs leading-5 text-blue-100/50 sm:text-xs sm:leading-6">
             No complicated process. Just talk to us,
             share your idea, and let&rsquo;s create something useful.
           </p>
-
         </div>
-
       </div>
 
+      {/* BOTTOM TAGLINE */}
 
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-blue-400/[0.08] bg-blue-500/[0.06] px-2.5 py-1 backdrop-blur-md">
-
-        <span className="font-mono text-[6px] uppercase tracking-[0.15em] text-blue-300/60">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-blue-400/[0.08] bg-blue-500/[0.06] px-3 py-1.5 backdrop-blur-md sm:bottom-4">
+        <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-blue-300/70 sm:text-[10px]">
           You speak • We listen • We create
         </span>
-
       </div>
-
     </motion.div>
-  )
+  );
 }
 
 
@@ -1105,7 +1062,7 @@ function ContactItem({
 
       <span className="min-w-0 flex-1">
 
-        <span className="block font-mono text-[7px] uppercase tracking-[0.15em] text-blue-300/35">
+        <span className="block font-mono text-[9px] uppercase tracking-[0.15em] text-blue-300/35">
           {label}
         </span>
 

@@ -121,8 +121,7 @@ export default function Testimonials() {
         amount: 0.15,
       }}
       variants={sectionVariants}
-      className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
-    >
+      className="relative overflow-hidden py-8 sm:py-10 lg:py-12"    >
 
       {/* =========================================================
           GLOBAL BACKGROUND
@@ -408,8 +407,8 @@ export default function Testimonials() {
           MAIN CONTENT
       ========================================================= */}
 
-      <div className="relative mx-auto grid w-full max-w-[1400px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-8 xl:grid-cols-[0.72fr_1.28fr] xl:gap-12 2xl:px-4">
-
+      <div className="relative mx-auto grid w-full max-w-[1400px] items-center gap-7 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-6 xl:grid-cols-[0.72fr_1.28fr] xl:gap-8 2xl:px-4"
+      >
         {/* =======================================================
             LEFT SIDE
         ======================================================= */}
@@ -438,36 +437,8 @@ export default function Testimonials() {
               duration: 0.7,
               delay: 0.15,
             }}
-            className="mb-6 flex items-center gap-3"
+            className="mb-2 flex items-center gap-3"
           >
-
-            {/* <motion.span
-              animate={{
-                width: ["28px", "55px", "28px"],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="h-px bg-blue-400"
-            />
-
-            <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-blue-400/50">
-              CLIENT / 003
-            </span>
-
-            <motion.span
-              animate={{
-                scale: [1, 1.8, 1],
-                opacity: [0.5, 1, 0.5],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-              }}
-              className="h-1 w-1 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,.8)]"
-            /> */}
 
           </motion.div>
 
@@ -1098,7 +1069,7 @@ export default function Testimonials() {
               CARD FUNCTIONALITY PRESERVED
           ===================================================== */}
 
-          <div className="relative hidden h-[600px] w-full lg:block">
+          <div className="relative hidden h-[460px] w-full lg:block">
 
             {/* CONNECTION LINES */}
 
@@ -1384,7 +1355,7 @@ function TestimonialCard({
   };
   return (
     <div
-      className={`relative min-h-[350px] overflow-hidden rounded-[30px] border border-blue-400/20 bg-[#0D192B] p-5 shadow-[0_25px_70px_rgba(0,0,0,.35)] transition-all duration-500 ${isActive
+      className={`relative min-h-[290px] overflow-hidden rounded-[24px] border border-blue-400/20 bg-[#0D192B] p-5 shadow-[0_25px_70px_rgba(0,0,0,.35)] transition-all duration-500 ${isActive
         ? "border-blue-400/40 shadow-[0_30px_90px_rgba(37,99,235,.22)]"
         : ""
         }`}

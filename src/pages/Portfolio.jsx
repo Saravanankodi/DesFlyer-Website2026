@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
@@ -29,8 +30,6 @@ const LAYER_LEFT = 15;
 const LAYER_RIGHT = 15;
 
 const MOBILE_BREAKPOINT = 768;
-const SWIPE_THRESHOLD = 45;
-const WHEEL_THRESHOLD = 8;
 
 /* =========================================================
    PROJECT DATA
@@ -40,10 +39,24 @@ const projects = [
   {
     id: 1,
     index: "01",
+    category: "WEB",
+    title: "Finding Blood",
+    description:
+      "A blood donor platform designed to help people find blood donors and connect with potential donors when blood is needed.",
+    technologies: ["React", "Node.js", "MongoDB"],
+    client: "Finding Blood",
+    date: "2026",
+    image: "/images/portfolio/logo.png",
+    githubUrl: "#",
+  },
+
+  {
+    id: 2,
+    index: "02",
     category: "APP",
     title: "Tamil Printer – Invoice Application",
     description:
-      "Tamil Printer – Invoice Application is a simple and efficient billing app that helps businesses create, manage, and print professional invoices quickly. Designed for speed and accuracy, it streamlines daily billing operations and keeps your financial records organized with ease.",
+      "A simple and efficient billing application that helps businesses create, manage, and print professional invoices quickly while keeping financial records organized.",
     technologies: ["React", "Electron JS", "MySQL"],
     client: "Tamilarasi K",
     date: "Feb 2026",
@@ -52,40 +65,12 @@ const projects = [
   },
 
   {
-    id: 2,
-    index: "02",
-    category: "WEB",
-    title: "Kings-Mechanical Symposium 2k25",
-    description:
-      "A modern event platform created for Kings Mechanical Symposium with an interactive experience for students, participants, and organizers.",
-    technologies: ["React", "Node.js", "MongoDB"],
-    client: "Mech Dept - Kings",
-    date: "Apr 2025",
-    image: "/images/portfolio/mechancientz.webp",
-    githubUrl: "#",
-  },
-
-  {
     id: 3,
     index: "03",
-    category: "WEB",
-    title: "SM Manpower Service",
-    description:
-      "A professional manpower service platform designed to present services, connect clients, and provide a clean digital experience.",
-    technologies: ["React", "MongoDB", "Firebase"],
-    client: "Abi Shek",
-    date: "Apr 2026",
-    image: "/images/portfolio/sm-manpower.webp",
-    githubUrl: "#",
-  },
-
-  {
-    id: 4,
-    index: "04",
     category: "APP",
     title: "Kings Hall Booking Software",
     description:
-      "A dedicated booking platform designed to simplify hall reservations and manage booking information through a structured digital workflow.",
+      "A dedicated booking platform designed to simplify hall reservations, organize booking details, and manage hall administration through a structured digital workflow.",
     technologies: ["React", "Node.js", "MongoDB"],
     client: "Kings College",
     date: "Dec 2024",
@@ -94,16 +79,58 @@ const projects = [
   },
 
   {
+    id: 4,
+    index: "04",
+    category: "WEB",
+    title: "Kings-Mechanical Symposium 2k25",
+    description:
+      "A modern event website created for the Kings Mechanical Symposium, providing students, participants, and organizers with an engaging platform for event information.",
+    technologies: ["React", "Node.js", "MongoDB"],
+    client: "Mech Dept - Kings",
+    date: "Apr 2025",
+    image: "/images/portfolio/mechancientz.webp",
+    githubUrl: "#",
+  },
+
+  {
     id: 5,
     index: "05",
-    category: "UI/UX",
-    title: "Digital Product Experience",
+    category: "WEB",
+    title: "SM Manpower Service",
     description:
-      "A modern digital product experience focused on intuitive interfaces, structured interactions and a clean user journey across multiple screens.",
-    technologies: ["React", "Tailwind CSS", "Firebase"],
-    client: "DES",
+      "A professional manpower service website designed to showcase workforce solutions, present services, and help customers explore available staffing options.",
+    technologies: ["React", "MongoDB", "Firebase"],
+    client: "Abi Shek",
+    date: "Apr 2026",
+    image: "/images/portfolio/sm-manpower.webp",
+    githubUrl: "#",
+  },
+
+  {
+    id: 6,
+    index: "06",
+    category: "WEB",
+    title: "Cafe Website",
+    description:
+      "A modern cafe website designed to showcase the menu, highlight the cafe experience, and make essential information easy for customers to discover.",
+    technologies: ["React", "Tailwind CSS", "JavaScript"],
+    client: "Cafe",
     date: "2026",
-    image: "/images/portfolio/product.webp",
+    image: "/images/portfolio/cafe-website.webp",
+    githubUrl: "#",
+  },
+
+  {
+    id: 7,
+    index: "07",
+    category: "WEB",
+    title: "Tarpaulin",
+    description:
+      "A business website designed to showcase tarpaulin products, present product information, and help customers explore available products and solutions.",
+    technologies: ["React", "Tailwind CSS", "JavaScript"],
+    client: "Tarpaulin Business",
+    date: "2026",
+    image: "/images/portfolio/tarpaulin.webp",
     githubUrl: "#",
   },
 ];
@@ -532,10 +559,6 @@ function ProjectDetailsPopup({ project, onClose }) {
    PROJECT CARD
 ========================================================= */
 
-/* =========================================================
-   PROJECT CARD
-========================================================= */
-
 function ProjectCard({ project }) {
   return (
     <article
@@ -612,21 +635,21 @@ function ProjectCard({ project }) {
           ONLY VISIBLE BELOW 768px
       ===================================================== */}
 
-      <div className="relative z-10 flex h-full flex-col p-5 sm:p-6 md:hidden">
+      <div className="relative z-10 flex h-full min-h-0 flex-col p-4 sm:p-5 md:hidden">
 
         {/* =================================================
             TOP — IMAGE LOGO + TITLE
         ================================================= */}
 
-        <div className="flex items-start gap-4">
+        <div className="flex shrink-0 items-start gap-3">
 
           {/* PROJECT IMAGE AS LOGO */}
 
           <div
             className="
               relative
-              h-[64px]
-              w-[64px]
+              h-[56px]
+              w-[56px]
               shrink-0
               overflow-hidden
               rounded-2xl
@@ -677,7 +700,7 @@ function ProjectCard({ project }) {
                 px-1.5
                 py-0.5
                 font-mono
-                text-[6px]
+                text-[8px]
                 text-blue-300
                 backdrop-blur-md
               "
@@ -724,7 +747,7 @@ function ProjectCard({ project }) {
             <h2
               className="
                 text-[21px]
-                leading-[0.98]
+                leading-[1.02]
                 tracking-tight
                 text-[#F3F7FF]
               "
@@ -742,17 +765,17 @@ function ProjectCard({ project }) {
             DIVIDER
         ================================================= */}
 
-        <div className="mt-5 h-px w-full bg-gradient-to-r from-blue-500/40 via-white/10 to-transparent" />
+        <div className="mt-3 h-px w-full shrink-0 bg-gradient-to-r from-blue-500/40 via-white/10 to-transparent" />
 
         {/* =================================================
             DESCRIPTION
         ================================================= */}
 
-        <div className="mt-4">
+        <div className="mt-3 shrink-0">
 
           <div
             className="
-              mb-2
+              mb-1.5
               font-mono
               text-[10px]
               uppercase
@@ -766,8 +789,9 @@ function ProjectCard({ project }) {
           <p
             className="
           
-              text-[12px]
-              leading-[1.6]
+              line-clamp-3
+              text-[13px]
+              leading-[1.5]
               text-white/50
             "
             style={{
@@ -783,11 +807,11 @@ function ProjectCard({ project }) {
             TECHNOLOGIES
         ================================================= */}
 
-        <div className="mt-4">
+        <div className="mt-3 shrink-0">
 
           <div
             className="
-              mb-2
+              mb-1.5
               flex
               items-center
               gap-2
@@ -806,7 +830,7 @@ function ProjectCard({ project }) {
             Technology
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex max-h-[54px] flex-wrap gap-1.5 overflow-hidden">
 
             {project.technologies.map((tag) => (
               <span
@@ -816,10 +840,10 @@ function ProjectCard({ project }) {
                   border
                   border-white/10
                   bg-blue-500/[0.035]
-                  px-2.5
-                  py-1.5
+                  px-2
+                  py-1
                   font-mono
-                  text-[10px]
+                  text-[9px]
                   tracking-[0.08em]
                   text-white/55
                 "
@@ -836,11 +860,11 @@ function ProjectCard({ project }) {
             CATEGORY
         ================================================= */}
 
-        <div className="mt-4">
+        <div className="mt-2 shrink-0">
 
           <div
             className="
-              mb-2
+              mb-1
               font-mono
               text-[10px]
               uppercase
@@ -861,8 +885,8 @@ function ProjectCard({ project }) {
               border
               border-blue-400/15
               bg-blue-500/[0.05]
-              px-3
-              py-1.5
+              px-2.5
+              py-1
             "
           >
             <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
@@ -886,87 +910,45 @@ function ProjectCard({ project }) {
             CLIENT + DELIVERED
         ================================================= */}
 
-        <div className="mt-4 grid grid-cols-2 gap-2">
-
+        <div className="mt-3 flex shrink-0 items-center gap-3">
           {/* CLIENT */}
+          <div className="flex items-center gap-2">
+            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-blue-400/15 bg-blue-500/10">
+              <FiUser size={12} className="text-blue-300" />
+            </div>
 
-          <div
-            className="
-              rounded-xl
-              border
-              border-white/[0.07]
-              bg-white/[0.025]
-              p-3
-            "
-          >
-
-            <FiUser
-              size={12}
-              className="mb-2 text-blue-400"
-            />
-
-            <p
-              className="
-                mb-1
-                font-mono
-                text-[6px]
-                uppercase
-                tracking-[0.18em]
-                text-white/25
-              "
-            >
-              Client
-            </p>
-
-            <p className="truncate text-[8px] text-white/65">
-              {project.client}
-            </p>
-
+            <div>
+              <p className="font-mono text-[9px] uppercase tracking-wider text-white/25">
+                Client
+              </p>
+              <p className="text-[11px] font-medium text-white/85">
+                {project.client}
+              </p>
+            </div>
           </div>
 
           {/* DELIVERED */}
+          <div className="flex items-center gap-2">
+            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-blue-400/15 bg-blue-500/10">
+              <FiCalendar size={12} className="text-blue-300" />
+            </div>
 
-          <div
-            className="
-              rounded-xl
-              border
-              border-white/[0.07]
-              bg-white/[0.025]
-              p-3
-            "
-          >
-
-            <FiCalendar
-              size={12}
-              className="mb-2 text-blue-400"
-            />
-
-            <p
-              className="
-                mb-1
-                font-mono
-                text-[6px]
-                uppercase
-                tracking-[0.18em]
-                text-white/25
-              "
-            >
-              Delivered
-            </p>
-
-            <p className="text-[8px] text-white/65">
-              {project.date}
-            </p>
-
+            <div>
+              <p className="font-mono text-[9px] uppercase tracking-wider text-white/25">
+                Delivered
+              </p>
+              <p className="text-[11px] font-medium text-white/85">
+                {project.date}
+              </p>
+            </div>
           </div>
-
         </div>
 
         {/* =================================================
             VIEW PROJECT BUTTON
         ================================================= */}
 
-        <div className="mt-auto pt-5">
+        <div className="mt-auto shrink-0 pt-3">
 
           <a
             href={project.githubUrl}
@@ -981,12 +963,12 @@ function ProjectCard({ project }) {
               w-full
               items-center
               justify-between
-              rounded-2xl
+              rounded-xl
               border
-              border-blue-400/25
-              bg-blue-500/[0.07]
-              px-4
-              py-3
+              border-blue-400/35
+              bg-blue-500/[0.10]
+              px-3
+              py-2.5
               transition-all
               duration-300
               hover:border-blue-400/60
@@ -999,8 +981,8 @@ function ProjectCard({ project }) {
               <span
                 className="
                   flex
-                  h-8
-                  w-8
+                  h-7
+                  w-7
                   items-center
                   justify-center
                   rounded-full
@@ -1019,7 +1001,7 @@ function ProjectCard({ project }) {
                 <span
                   className="
                     font-mono
-                    text-[6px]
+                    text-[8px]
                     uppercase
                     tracking-[0.22em]
                     text-blue-400
@@ -1031,7 +1013,7 @@ function ProjectCard({ project }) {
                 <span
                   className="
                     mt-0.5
-                    text-[10px]
+                    text-[12px]
                     font-semibold
                     tracking-wide
                     text-white
@@ -1088,9 +1070,9 @@ function ProjectCard({ project }) {
             flex
             min-h-0
             flex-col
-            p-4
-            sm:p-6
-            lg:p-7
+            p-3
+            sm:p-5
+            lg:p-6
           "
         >
 
@@ -1124,7 +1106,7 @@ function ProjectCard({ project }) {
             <span
               className="
                 truncate
-                text-[8px]
+                text-[10px]
                 tracking-[0.16em]
                 text-white/40
               "
@@ -1142,10 +1124,10 @@ function ProjectCard({ project }) {
 
           <h2
             className="
-              mt-5
+              mt-3
               max-w-2xl
-              text-xl
-              leading-[0.98]
+              text-2xl
+              leading-[1.02]
               text-[#F3F7FF]
               sm:text-3xl
               lg:text-4xl
@@ -1163,12 +1145,13 @@ function ProjectCard({ project }) {
           <p
             className="
               max-w-xl
-              text-[10px]
-              leading-5
+              text-[13px]
+              leading-6
               text-white/45
-              sm:mt-4
-              sm:text-xs
-              sm:leading-6
+              mt-2
+              sm:mt-3
+              sm:text-sm
+              sm:leading-7
             "
             style={{
               fontFamily:
@@ -1180,7 +1163,7 @@ function ProjectCard({ project }) {
 
           {/* TECHNOLOGY */}
 
-          <div className="mt-4 sm:mt-5">
+          <div className="mt-3 sm:mt-4">
 
             <div
               className="
@@ -1188,7 +1171,7 @@ function ProjectCard({ project }) {
                 flex
                 items-center
                 gap-2
-                text-[8px]
+                text-[10px]
                 uppercase
                 tracking-[0.2em]
                 text-white/30
@@ -1209,18 +1192,17 @@ function ProjectCard({ project }) {
                   <span
                     key={tag}
                     className="
-                      mt-3
                       rounded-full
                       border
                       px-2
                       py-1
-                      text-[7px]
+                      text-[9px]
                       font-medium
                       tracking-wider
                       text-white/55
                       sm:px-2.5
                       sm:py-1.5
-                      sm:text-[8px]
+                      sm:text-[10px]
                     "
                     style={{
                       fontFamily:
@@ -1242,15 +1224,15 @@ function ProjectCard({ project }) {
 
           {/* CLIENT + DATE */}
 
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5">
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4">
 
             <div
               className="
                 mt-2
                 rounded-xl
                 border
-                border-white/[0.06]
-                bg-white/[0.02]
+                border-blue-400/15
+                bg-gradient-to-br from-blue-500/[0.08] to-white/[0.02]
                 p-2.5
                 sm:p-3
               "
@@ -1264,17 +1246,17 @@ function ProjectCard({ project }) {
               <p
                 className="
                   mb-1
-                  text-[6px]
+                  text-[8px]
                   uppercase
                   tracking-[0.18em]
                   text-white/25
-                  sm:text-[7px]
+                  sm:text-[9px]
                 "
               >
                 Client
               </p>
 
-              <p className="truncate text-[8px] text-white/65 sm:text-[9px]">
+              <p className="truncate text-[11px] text-white/75 sm:text-[12px]">
                 {project.client}
               </p>
 
@@ -1284,8 +1266,8 @@ function ProjectCard({ project }) {
               className="
                 rounded-xl
                 border
-                border-white/[0.06]
-                bg-white/[0.02]
+                border-blue-400/15
+                bg-gradient-to-br from-blue-500/[0.08] to-white/[0.02]
                 p-2.5
                 sm:p-3
               "
@@ -1299,17 +1281,17 @@ function ProjectCard({ project }) {
               <p
                 className="
                   mb-1
-                  text-[6px]
+                  text-[8px]
                   uppercase
                   tracking-[0.18em]
                   text-white/25
-                  sm:text-[7px]
+                  sm:text-[9px]
                 "
               >
                 Delivered
               </p>
 
-              <p className="text-[8px] text-white/65 sm:text-[9px]">
+              <p className="text-[11px] text-white/75 sm:text-[12px]">
                 {project.date}
               </p>
 
@@ -1319,7 +1301,7 @@ function ProjectCard({ project }) {
 
           {/* VIEW */}
 
-          <div className="mt-auto pt-4 sm:pt-5">
+          <div className="mt-auto shrink-0 pt-3 sm:pt-4">
 
             <a
               href={project.githubUrl}
@@ -1334,7 +1316,7 @@ function ProjectCard({ project }) {
                 w-fit
                 items-center
                 gap-2
-                text-[8px]
+                text-[10px]
                 font-medium
                 tracking-[0.12em]
                 text-white/75
@@ -1502,7 +1484,7 @@ function ProjectCard({ project }) {
                 bg-black/35
                 px-2.5
                 py-1
-                text-[6px]
+                text-[10px]
                 uppercase
                 tracking-[0.18em]
                 text-white/70
@@ -1772,6 +1754,7 @@ function SideControls({
 ========================================================= */
 
 export default function ProjectStack() {
+  const heroRef = useRef(null);
   const sectionRef = useRef(null);
 
   const activeRef = useRef(0);
@@ -1781,7 +1764,6 @@ export default function ProjectStack() {
   const touchStartXRef = useRef(null);
 
   const unlockTimerRef = useRef(null);
-  const wheelResetTimerRef = useRef(null);
 
   const [activeCard, setActiveCard] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -1857,26 +1839,6 @@ export default function ProjectStack() {
   }, []);
 
   /* =========================================================
-     LOCK PAGE
-  ========================================================= */
-
-  const lockPage = useCallback(() => {
-    if (typeof document === "undefined") {
-      return;
-    }
-
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow =
-      "hidden";
-
-    document.body.style.overscrollBehavior =
-      "none";
-
-    document.documentElement.style.overscrollBehavior =
-      "none";
-  }, []);
-
-  /* =========================================================
      UNLOCK PAGE
   ========================================================= */
 
@@ -1925,37 +1887,6 @@ export default function ProjectStack() {
       bottomVisible
     );
   }, [isMobile]);
-
-  /* =========================================================
-     SNAP SECTION TO VIEWPORT
-  ========================================================= */
-
-  const snapToSection = useCallback(() => {
-    const section = sectionRef.current;
-
-    if (!section) {
-      return;
-    }
-
-    const rect =
-      section.getBoundingClientRect();
-
-    if (
-      rect.top > -100 &&
-      rect.top < 100
-    ) {
-      window.scrollTo({
-        top:
-          window.scrollY +
-          rect.top,
-
-        behavior:
-          prefersReducedMotion
-            ? "auto"
-            : "smooth",
-      });
-    }
-  }, [prefersReducedMotion]);
 
   /* =========================================================
      CHANGE CARD
@@ -2012,165 +1943,33 @@ export default function ProjectStack() {
   );
 
   /* =========================================================
-     HANDLE DIRECTION
+     PROJECT CARD NAVIGATION
+     Wheel/touch scrolling is reserved for page sections.
+     Project cards can still be changed with their controls
+     and keyboard navigation.
   ========================================================= */
 
-  const handleNavigation =
-    useCallback(
-      (direction, event = null) => {
-        const current =
-          activeRef.current;
+  const handleNavigation = useCallback(
+    (direction, event = null) => {
+      if (!isStackInView()) return;
 
-        if (!isStackInView()) {
-          return;
-        }
+      if (event) {
+        event.preventDefault();
+      }
 
-        /* NEXT */
-
-        if (
-          direction > 0 &&
-          current <
-          projects.length - 1
-        ) {
-          if (event) {
-            event.preventDefault();
-            event.stopPropagation();
-          }
-
-          lockPage();
-
-          changeCard(1);
-
-          return;
-        }
-
-        /* LAST CARD */
-
-        if (
-          direction > 0 &&
-          current ===
-          projects.length - 1
-        ) {
-          unlockPage();
-
-          return;
-        }
-
-        /* PREVIOUS */
-
-        if (
-          direction < 0 &&
-          current > 0
-        ) {
-          if (event) {
-            event.preventDefault();
-            event.stopPropagation();
-          }
-
-          lockPage();
-
-          changeCard(-1);
-
-          return;
-        }
-
-        /* FIRST CARD */
-
-        if (
-          direction < 0 &&
-          current === 0
-        ) {
-          unlockPage();
-        }
-      },
-      [
-        changeCard,
-        isStackInView,
-        lockPage,
-        unlockPage,
-      ]
-    );
+      changeCard(direction);
+    },
+    [changeCard, isStackInView]
+  );
 
   /* =========================================================
-     DESKTOP / TABLET WHEEL
+     PAGE SECTION SCROLLING
+     1. Home -> Project Archive
+     2. Project Archive -> Footer
+     Scroll up from the archive returns to Home.
   ========================================================= */
 
-  useEffect(() => {
-    const handleWheel = (event) => {
-      if (
-        Math.abs(event.deltaX) >
-        Math.abs(event.deltaY)
-      ) {
-        return;
-      }
-
-      if (
-        Math.abs(event.deltaY) <
-        WHEEL_THRESHOLD
-      ) {
-        return;
-      }
-
-      if (!isStackInView()) {
-        return;
-      }
-
-      if (animatingRef.current) {
-        event.preventDefault();
-
-        return;
-      }
-
-      const direction =
-        event.deltaY > 0 ? 1 : -1;
-
-      handleNavigation(
-        direction,
-        event
-      );
-
-      window.clearTimeout(
-        wheelResetTimerRef.current
-      );
-
-      wheelResetTimerRef.current =
-        window.setTimeout(
-          () => {
-            animatingRef.current =
-              false;
-          },
-          prefersReducedMotion
-            ? 100
-            : 650
-        );
-    };
-
-    window.addEventListener(
-      "wheel",
-      handleWheel,
-      {
-        passive: false,
-      }
-    );
-
-    return () => {
-      window.removeEventListener(
-        "wheel",
-        handleWheel
-      );
-
-      window.clearTimeout(
-        wheelResetTimerRef.current
-      );
-
-      unlockPage();
-    };
-  }, [
-    handleNavigation,
-    isStackInView,
-    unlockPage,
-    prefersReducedMotion,
-  ]);
+  
 
   /* =========================================================
      KEYBOARD NAVIGATION
@@ -2220,16 +2019,9 @@ export default function ProjectStack() {
       if (event.key === "Home") {
         event.preventDefault();
 
-        if (
-          activeRef.current > 0
-        ) {
-          lockPage();
-
+        if (activeRef.current > 0) {
           activeRef.current = 0;
-
           setActiveCard(0);
-        } else {
-          unlockPage();
         }
 
         return;
@@ -2240,20 +2032,9 @@ export default function ProjectStack() {
       if (event.key === "End") {
         event.preventDefault();
 
-        if (
-          activeRef.current <
-          projects.length - 1
-        ) {
-          lockPage();
-
-          activeRef.current =
-            projects.length - 1;
-
-          setActiveCard(
-            projects.length - 1
-          );
-        } else {
-          unlockPage();
+        if (activeRef.current < projects.length - 1) {
+          activeRef.current = projects.length - 1;
+          setActiveCard(projects.length - 1);
         }
       }
     };
@@ -2272,8 +2053,6 @@ export default function ProjectStack() {
   }, [
     handleNavigation,
     isStackInView,
-    lockPage,
-    unlockPage,
   ]);
 
   /* =========================================================
@@ -2317,131 +2096,14 @@ export default function ProjectStack() {
 
   /* =========================================================
      MOBILE TOUCH END
+     Keep native vertical scrolling so mobile users can move
+     from Home to the archive and then to the footer.
   ========================================================= */
 
-  const handleTouchEnd = (
-    event
-  ) => {
-    if (!isMobile) {
-      return;
-    }
-
-    if (
-      touchStartRef.current ===
-      null
-    ) {
-      return;
-    }
-
-    const touch =
-      event.changedTouches?.[0];
-
-    if (!touch) {
-      touchStartRef.current =
-        null;
-
-      touchStartXRef.current =
-        null;
-
-      return;
-    }
-
-    const endY =
-      touch.clientY;
-
-    const endX =
-      touch.clientX;
-
-    const distanceY =
-      touchStartRef.current -
-      endY;
-
-    const distanceX =
-      touchStartXRef.current -
-      endX;
-
-    touchStartRef.current =
-      null;
-
-    touchStartXRef.current =
-      null;
-
-    if (
-      Math.abs(distanceX) >
-      Math.abs(distanceY)
-    ) {
-      return;
-    }
-
-    if (
-      Math.abs(distanceY) <
-      SWIPE_THRESHOLD
-    ) {
-      return;
-    }
-
-    if (!isStackInView()) {
-      return;
-    }
-
-    /* SWIPE UP */
-
-    if (distanceY > 0) {
-      handleNavigation(1);
-    }
-
-    /* SWIPE DOWN */
-
-    if (distanceY < 0) {
-      handleNavigation(-1);
-    }
+  const handleTouchEnd = () => {
+    touchStartRef.current = null;
+    touchStartXRef.current = null;
   };
-
-  /* =========================================================
-     HERO SCROLL
-  ========================================================= */
-
-  const scrollToProjects =
-    useCallback(() => {
-      const section =
-        sectionRef.current;
-
-      if (!section) {
-        return;
-      }
-
-      unlockPage();
-
-      section.scrollIntoView({
-        behavior:
-          prefersReducedMotion
-            ? "auto"
-            : "smooth",
-
-        block: "start",
-      });
-
-      window.setTimeout(
-        () => {
-          if (
-            isStackInView() &&
-            activeRef.current <
-            projects.length - 1
-          ) {
-            lockPage();
-          }
-        },
-        prefersReducedMotion
-          ? 50
-          : 800
-      );
-    },
-      [
-        isStackInView,
-        lockPage,
-        unlockPage,
-        prefersReducedMotion,
-      ]);
 
   /* =========================================================
      GO TO PROJECT
@@ -2483,20 +2145,8 @@ export default function ProjectStack() {
               : 700
           );
 
-        if (
-          index <
-          projects.length - 1
-        ) {
-          lockPage();
-        } else {
-          unlockPage();
-        }
       },
-      [
-        lockPage,
-        unlockPage,
-        prefersReducedMotion,
-      ]
+      [prefersReducedMotion]
     );
 
   /* =========================================================
@@ -2541,9 +2191,6 @@ export default function ProjectStack() {
         unlockTimerRef.current
       );
 
-      window.clearTimeout(
-        wheelResetTimerRef.current
-      );
     };
   }, [unlockPage]);
 
@@ -2552,13 +2199,21 @@ export default function ProjectStack() {
   ========================================================= */
 
   return (
-    <main className="min-h-screen bg-[#07080c] text-white">
+    <main className="
+  relative
+  min-h-screen
+  w-full
+  overflow-hidden
+  bg-[#07080c]
+  touch-pan-y
+">
 
       {/* =====================================================
           HERO / PORTFOLIO COMMAND CENTER
       ===================================================== */}
 
       <section
+        ref={heroRef}
         className="
           relative
           min-h-[82svh]
@@ -3025,10 +2680,10 @@ export default function ProjectStack() {
               >
 
                 <span className="block">
-                  Ideas  
+                  Ideas
                 </span>
 
-                <span className="block">
+                <span className="block ">
                   Become
                 </span>
 
@@ -3203,10 +2858,10 @@ export default function ProjectStack() {
                     <span
                       className="
                         font-mono
-                        text-[9px]
+                        text-[10px]
                         uppercase
                         tracking-[0.2em]
-                        text-white/45
+                        text-white
                       "
                     >
                       {item}
@@ -3270,8 +2925,8 @@ export default function ProjectStack() {
                   text-[8px]
                   uppercase
                   tracking-[0.2em]
-                  text-white/25
-                  sm:text-[9px]
+                  text-white
+                  sm:text-[10px]
                 "
               >
                 Web / App / Experience
@@ -3396,7 +3051,7 @@ export default function ProjectStack() {
                     <span
                       className="
                         font-mono
-                        text-[8px]
+                        text-[10px]
                         uppercase
                         tracking-[0.28em]
                         text-blue-400
@@ -3408,7 +3063,7 @@ export default function ProjectStack() {
                     <span
                       className="
                         mt-0.5
-                        text-sm
+                        text-md
                         font-semibold
                         tracking-wide
                         text-white
@@ -3774,11 +3429,11 @@ export default function ProjectStack() {
       ===================================================== */}
 
       <section
-  ref={sectionRef}
-  onTouchStart={handleTouchStart}
-  onTouchMove={handleTouchMove}
-  onTouchEnd={handleTouchEnd}
-  className="
+        ref={sectionRef}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        className="
     relative
     h-screen
     min-h-0
@@ -3787,7 +3442,7 @@ export default function ProjectStack() {
     bg-[#07080c]
     touch-pan-y
   "
->
+      >
 
         {/* BACKGROUND */}
 
@@ -3863,65 +3518,21 @@ export default function ProjectStack() {
 
         {/* HEADER */}
 
-        <div
-          className="
-            relative
-            z-[500]
-            mx-auto
-            max-w-7xl
-            px-5
-            pt-5
-            text-center
-            sm:pt-12
-          "
-        >
+        {/* PROJECT ARCHIVE HEADER */}
+<div className="relative z-20 mb-10 text-center sm:mb-12">
+  <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.35em] text-blue-400">
+    Selected Work
+  </p>
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: -10,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            className="
-              mb-2
-              text-[8px]
-              font-bold
-              tracking-[0.35em]
-              text-blue-400
-              sm:text-[9px]
-            "
-          >
-            SELECTED WORK
-          </motion.div>
+  <h2 className="text-4xl font-bold uppercase leading-tight tracking-tight text-white sm:text-5xl">
+    Project <span className="text-white/30">Archive</span>
+  </h2>
+</div>
 
-          <motion.h2
-            initial={{
-              opacity: 0,
-              y: -10,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            className="
-              text-2xl
-              font-black
-              tracking-tight
-              sm:text-4xl
-              lg:text-5xl
-            "
-          >
-            PROJECT
-
-            <span className="ml-2 text-white/25">
-              ARCHIVE
-            </span>
-          </motion.h2>
-
-        </div>
+{/* PROJECT CARDS */}
+<div className="relative z-0 mt-8 sm:mt-10">
+  {/* Keep your existing project card stack here */}
+</div>
 
 
         {/* =====================================================
@@ -4140,189 +3751,7 @@ export default function ProjectStack() {
           </div>
         </div>
 
-        {/* PROGRESS */}
 
-        {/* <div
-          className="
-            absolute
-            bottom-6
-            left-1/2
-            z-[3000]
-            flex
-            -translate-x-1/2
-            items-center
-            gap-1
-            sm:bottom-7
-            sm:gap-2
-          "
-        >
-          {projects.map(
-            (item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`Go to project ${index + 1
-                  }`}
-                aria-current={
-                  index === activeCard
-                    ? "true"
-                    : undefined
-                }
-                onClick={() =>
-                  goToProject(index)
-                }
-                className="
-                  flex
-                  h-5
-                  w-6
-                  touch-manipulation
-                  items-center
-                  justify-center
-                  outline-none
-                "
-              >
-                <motion.div
-                  animate={{
-                    width:
-                      index ===
-                        activeCard
-                        ? 30
-                        : 5,
-
-                    opacity:
-                      index ===
-                        activeCard
-                        ? 1
-                        : 0.25,
-                  }}
-                  transition={{
-                    duration: 0.25,
-                  }}
-                  className="
-                    h-1
-                    rounded-xl
-                    bg-blue-400
-                  "
-                />
-              </button>
-            )
-          )}
-        </div> */}
-
-        {/* MOBILE SWIPE HINT */}
-
-        {/* <motion.div
-          initial={{
-            opacity: 0,
-          }}
-          animate={{
-            opacity:
-              isMobile &&
-                activeCard === 0
-                ? [
-                  0.2,
-                  0.6,
-                  0.2,
-                ]
-                : 0,
-          }}
-          transition={{
-            duration: 2,
-            repeat:
-              isMobile &&
-                activeCard === 0
-                ? Infinity
-                : 0,
-          }}
-          className="
-            pointer-events-none
-            absolute
-            bottom-16
-            left-1/2
-            z-[3000]
-            -translate-x-1/2
-            whitespace-nowrap
-            text-[7px]
-            tracking-[0.22em]
-            text-white/30
-            sm:hidden
-          "
-        >
-          SWIPE TO EXPLORE
-        </motion.div> */}
-
-        {/* DESKTOP SCROLL INDICATOR */}
-
-        {/* <motion.div
-          animate={{
-            y: [0, 7, 0],
-            opacity: [
-              0.25,
-              0.65,
-              0.25,
-            ],
-          }}
-          transition={{
-            duration: 1.7,
-            repeat: Infinity,
-          }}
-          className="
-            absolute
-            bottom-8
-            right-6
-            z-[3000]
-            hidden
-            text-[8px]
-            tracking-[0.25em]
-            text-white/25
-            sm:block
-          "
-        >
-          SCROLL ↓
-        </motion.div> */}
-
-        {/* PROJECT COUNTER */}
-
-        {/* <div
-          className="
-            absolute
-            bottom-8
-            left-6
-            z-[3000]
-            hidden
-            text-[8px]
-            tracking-[0.2em]
-            text-white/20
-            sm:block
-          "
-        >
-          {String(
-            activeCard + 1
-          ).padStart(2, "0")}
-          {" / "}
-          {String(
-            projects.length
-          ).padStart(2, "0")}
-        </div> */}
-
-        {/* KEYBOARD HINT */}
-
-        {/* <div
-          className="
-            pointer-events-none
-            absolute
-            bottom-8
-            left-1/2
-            hidden
-            -translate-x-1/2
-            text-[7px]
-            tracking-[0.2em]
-            text-white/15
-            lg:block
-          "
-        >
-          ↑ ↓ &nbsp; NAVIGATE
-        </div> */}
 
       </section>
 

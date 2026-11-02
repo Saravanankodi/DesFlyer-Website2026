@@ -124,10 +124,9 @@ function Field({
             border
             border-signal/40
             bg-transparent
-            ${
-              Icon
-                ? 'pl-10 sm:pl-11'
-                : 'pl-3.5 sm:pl-4'
+            ${Icon
+              ? 'pl-10 sm:pl-11'
+              : 'pl-3.5 sm:pl-4'
             }
             pr-3.5
             text-[13px]
@@ -426,10 +425,9 @@ function SelectField({
                       transition-all
                       duration-200
 
-                      ${
-                        isSelected
-                          ? 'bg-blue-500/15 text-blue-300'
-                          : 'text-white/65 hover:bg-blue-500/10 hover:text-white'
+                      ${isSelected
+                        ? 'bg-blue-500/15 text-blue-300'
+                        : 'text-white/65 hover:bg-blue-500/10 hover:text-white'
                       }
                     `}
                   >
@@ -449,10 +447,9 @@ function SelectField({
                         transition-all
                         duration-200
 
-                        ${
-                          isSelected
-                            ? 'border-blue-400/50 bg-blue-400/10 text-blue-300'
-                            : 'border-white/10 bg-white/[0.02] text-white/25 group-hover:border-blue-400/30 group-hover:bg-blue-400/5 group-hover:text-blue-300'
+                        ${isSelected
+                          ? 'border-blue-400/50 bg-blue-400/10 text-blue-300'
+                          : 'border-white/10 bg-white/[0.02] text-white/25 group-hover:border-blue-400/30 group-hover:bg-blue-400/5 group-hover:text-blue-300'
                         }
                       `}
                     >
@@ -707,57 +704,70 @@ function InternshipCard({
         />
 
         <div className="relative z-10 flex h-full flex-col">
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start justify-between gap-3"><span
+            className="
+    flex
+    shrink-0
+    items-center
+    gap-1.5
+    rounded-full
+    border
+    border-signal/20
+    bg-signal/5
+    px-2.5
+    py-1.5
+    text-[8px]
+    font-mono
+    uppercase
+    tracking-wider
+    text-signal
+    sm:gap-2
+    sm:px-3
+    sm:text-[9px]
+  "
+          >
+            {String(role.status ?? "Closed").trim()}
+          </span>
+
             <div
               className="
-                flex
-                h-12
-                w-12
-                shrink-0
-                items-center
-                justify-center
-                rounded-xl
-                border
-                border-signal/25
-                bg-signal/10
-                text-signal
-                sm:h-14
-                sm:w-14
-                sm:rounded-2xl
-              "
+    mt-5
+    flex
+    flex-wrap
+    gap-x-3
+    gap-y-2
+    text-[8px]
+    font-mono
+    uppercase
+    tracking-wider
+    text-[var(--fg)]/40
+    sm:mt-7
+    sm:gap-x-4
+    sm:text-[9px]
+  "
             >
-              <CardIcon
-                size={21}
-                className="sm:h-[23px] sm:w-[23px]"
-              />
-            </div>
+              <span className="flex items-center gap-1.5">
+                <FiBriefcase
+                  size={11}
+                  className="shrink-0 text-signal"
+                />
 
-            <span
-              className="
-                flex
-                shrink-0
-                items-center
-                gap-1.5
-                rounded-full
-                border
-                border-signal/20
-                bg-signal/5
-                px-2.5
-                py-1.5
-                text-[8px]
-                font-mono
-                uppercase
-                tracking-wider
-                text-signal
-                sm:gap-2
-                sm:px-3
-                sm:text-[9px]
-              "
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-              Open
-            </span>
-          </div>
+                <span className="truncate">
+                  {role.department || "Technology"}
+                </span>
+              </span>
+
+              <span className="flex items-center gap-1.5">
+                <FiMapPin
+                  size={11}
+                  className="shrink-0 text-signal"
+                />
+
+                <span className="truncate">
+                  {role.location || "Hybrid"}
+                </span>
+              </span>
+            </div></div>
 
           <div
             className="
@@ -986,36 +996,25 @@ function InternshipCard({
 
             <button
               type="button"
-              onClick={onApply}
-              className="
-                mt-6
-                flex
-                min-h-11
-                w-full
-                items-center
-                justify-center
-                gap-2
-                rounded-xl
-                bg-signal
-                px-4
-                py-3
-                text-[11px]
-                font-semibold
-                text-white
-                transition-all
-                duration-300
-                active:scale-[0.98]
-                sm:mt-7
-                sm:gap-3
-                sm:px-5
-                sm:py-3.5
-                sm:text-sm
-                md:hover:scale-[1.02]
-              "
+              disabled={role.status !== 'Open'}
+              onClick={() => {
+                if (role.status === 'Open') {
+                  onApply(role)
+                }
+              }}
+              className={`
+                mt-10
+    w-full rounded-xl border px-5 py-3
+    text-sm font-semibold transition-colors
+    ${role.status === 'Open'
+                  ? 'border-blue-500 bg-blue-500 text-white hover:bg-blue-600'
+                  : 'cursor-not-allowed border-white/10 bg-white/5 text-white/40'
+                }
+  `}
             >
-              Apply for Internship
-
-              <FiArrowRight size={15} />
+              {role.status === 'Open'
+                ? 'Apply for Internship'
+                : 'Applications Closed'}
             </button>
           </div>
         </div>
@@ -1155,11 +1154,10 @@ function HeroStat({
 ============================================================ */
 
 export default function InternshipPage() {
-  const allOpenings = useInternshipOpenings()
+  const allOpenings = useInternshipOpenings();
 
-  const listings = allOpenings.filter(
-    (opening) => opening.status === 'Open'
-  )
+  // Display every internship managed through the Admin Panel.
+  const listings = allOpenings;
 
   const [currentStep, setCurrentStep] = useState(1)
   const [showApplication, setShowApplication] = useState(false)
@@ -1207,7 +1205,7 @@ export default function InternshipPage() {
     skills: '',
     portfolio: '',
     linkedin: '',
-    resumeLink:'',
+    resumeLink: '',
     coverLetter: '',
   })
 
@@ -1269,7 +1267,7 @@ export default function InternshipPage() {
 
       setNotifyError(
         error?.message ||
-          'Unable to save your email right now. Please try again.'
+        'Unable to save your email right now. Please try again.'
       )
     } finally {
       setIsNotifySubmitting(false)
@@ -1378,24 +1376,24 @@ export default function InternshipPage() {
     }
 
     if (currentStep === 3) {
-  if (!form.resumeLink.trim()) {
-    setErrorMessage('Please provide your Google Drive resume link.')
-    return false
-  }
+      if (!form.resumeLink.trim()) {
+        setErrorMessage('Please provide your Google Drive resume link.')
+        return false
+      }
 
-  if (
-    !form.resumeLink.includes('drive.google.com') &&
-    !form.resumeLink.includes('docs.google.com')
-  ) {
-    setErrorMessage('Please provide a valid Google Drive resume link.')
-    return false
-  }
+      if (
+        !form.resumeLink.includes('drive.google.com') &&
+        !form.resumeLink.includes('docs.google.com')
+      ) {
+        setErrorMessage('Please provide a valid Google Drive resume link.')
+        return false
+      }
 
-  if (!form.skills.trim()) {
-    setErrorMessage('Please enter your skills.')
-    return false
-  }
-}
+      if (!form.skills.trim()) {
+        setErrorMessage('Please enter your skills.')
+        return false
+      }
+    }
     return true
   }
 
@@ -1436,33 +1434,33 @@ export default function InternshipPage() {
     }
   }
 
-  
 
- const handleSubmit = async () => {
-  if (!validateStep()) return
 
-  try {
-    setIsSubmitting(true)
-    setErrorMessage('')
+  const handleSubmit = async () => {
+    if (!validateStep()) return
 
-    await submitInternshipApplication(form)
+    try {
+      setIsSubmitting(true)
+      setErrorMessage('')
 
-    setSubmitted(true)
-  } catch (error) {
-    console.error('Firestore submission error:', error)
+      await submitInternshipApplication(form)
 
-    setErrorMessage(
-      error?.message ||
+      setSubmitted(true)
+    } catch (error) {
+      console.error('Firestore submission error:', error)
+
+      setErrorMessage(
+        error?.message ||
         'Something went wrong while submitting your application. Please try again.'
-    )
-  } finally {
-    setIsSubmitting(false)
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
-}
 
   const progress = Math.round(
     (currentStep / steps.length) *
-      100
+    100
   )
 
   /* ============================================================
@@ -1618,10 +1616,9 @@ export default function InternshipPage() {
                       transition-all
                       sm:px-4
                       sm:text-xs
-                      ${
-                        form.gender === item
-                          ? 'border-signal bg-signal text-white'
-                          : 'border-signal/40 text-[var(--fg)]/65 hover:border-signal/70'
+                      ${form.gender === item
+                        ? 'border-signal bg-signal text-white'
+                        : 'border-signal/40 text-[var(--fg)]/65 hover:border-signal/70'
                       }
                     `}
                   >
@@ -1801,39 +1798,39 @@ export default function InternshipPage() {
             </span>
           </div>
 
-        <label
-          htmlFor="resumeLink"
-          className="mb-3 block text-[9px] font-mono font-semibold uppercase tracking-[0.18em] text-[var(--fg)]/55"
-        >
-          Resume Google Drive Link
-          <span className="ml-1 text-signal">*</span>
-        </label>
+          <label
+            htmlFor="resumeLink"
+            className="mb-3 block text-[9px] font-mono font-semibold uppercase tracking-[0.18em] text-[var(--fg)]/55"
+          >
+            Resume Google Drive Link
+            <span className="ml-1 text-signal">*</span>
+          </label>
 
-        <div className="relative">
-          <FiFileText
-            size={15}
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-signal/50 sm:left-4"
-          />
+          <div className="relative">
+            <FiFileText
+              size={15}
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-signal/50 sm:left-4"
+            />
 
-          <input
-            id="resumeLink"
-            name="resumeLink"
-            type="url"
-            value={form.resumeLink}
-            onChange={handleChange}
-            placeholder="https://drive.google.com/..."
-            required
-            className="h-11 w-full rounded-xl border border-signal/40 bg-transparent pl-10 pr-3.5 text-[13px] text-[var(--fg)] outline-none placeholder:text-[var(--fg)]/25 transition-all duration-300 hover:border-signal/60 focus:border-signal focus:ring-2 focus:ring-signal/10 sm:pl-11 sm:pr-4 sm:text-sm"
-          />
-        </div>
+            <input
+              id="resumeLink"
+              name="resumeLink"
+              type="url"
+              value={form.resumeLink}
+              onChange={handleChange}
+              placeholder="https://drive.google.com/..."
+              required
+              className="h-11 w-full rounded-xl border border-signal/40 bg-transparent pl-10 pr-3.5 text-[13px] text-[var(--fg)] outline-none placeholder:text-[var(--fg)]/25 transition-all duration-300 hover:border-signal/60 focus:border-signal focus:ring-2 focus:ring-signal/10 sm:pl-11 sm:pr-4 sm:text-sm"
+            />
+          </div>
 
-        <p className="mt-2 text-[9px] leading-5 text-[var(--fg)]/35 sm:text-[10px]">
-          Upload your resume to Google Drive and paste the shareable link here.
-        </p>
+          <p className="mt-2 text-[9px] leading-5 text-[var(--fg)]/35 sm:text-[10px]">
+            Upload your resume to Google Drive and paste the shareable link here.
+          </p>
 
-        <p className="mt-1 text-[9px] leading-5 text-signal/70 sm:text-[10px]">
-          Make sure the Google Drive permission is set to "Anyone with the link can view".
-        </p>
+          <p className="mt-1 text-[9px] leading-5 text-signal/70 sm:text-[10px]">
+            Make sure the Google Drive permission is set to "Anyone with the link can view".
+          </p>
 
           <div className="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-6">
             <Field
@@ -1914,7 +1911,7 @@ export default function InternshipPage() {
           <img
             src="/images/portfolio/intern.webp"
             alt=""
-           className="
+            className="
         absolute
         inset-0
         h-full
@@ -2272,7 +2269,9 @@ export default function InternshipPage() {
               >
                 {[
                   {
-                    value: listings.length,
+                    value: allOpenings.filter(
+                      (opening) => opening.status === 'Open'
+                    ).length,
                     label: 'Open Tracks',
                     icon: FiUsers,
                     delay: 0.3,
@@ -2576,7 +2575,6 @@ export default function InternshipPage() {
         className="
           px-4
           pb-20
-          pt-16
           sm:px-6
           sm:pb-28
           sm:pt-20
@@ -2667,122 +2665,30 @@ export default function InternshipPage() {
             </div>
           </div>
 
-          {listings.length === 0 ? (
+          {listings.length > 0 ? (
             <div
               className="
-                rounded-[22px]
-                border
-                border-dashed
-                border-[var(--border)]
-                bg-[var(--card)]/40
-                p-7
-                text-center
-                sm:rounded-[30px]
-                sm:p-12
-              "
+    grid
+    grid-cols-1
+    gap-6
+    sm:grid-cols-2
+    lg:grid-cols-3
+    items-stretch
+  "
             >
-              <FiClock
-                size={28}
-                className="mx-auto text-signal"
-              />
-
-              <h3
-                className="
-                  mt-5
-                  font-display
-                  text-xl
-                  font-semibold
-                  text-[var(--fg)]
-                  sm:text-2xl
-                "
-              >
-                No Open Internships
-              </h3>
-
-              <p
-                className="
-                  mx-auto
-                  mt-3
-                  max-w-md
-                  text-[13px]
-                  leading-6
-                  text-[var(--fg)]/50
-                  sm:text-base
-                  sm:leading-7
-                "
-              >
-                We do not have any open internship
-                tracks right now. Check back soon
-                for new opportunities.
-              </p>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setNotifyError('')
-                  setNotifySubmitted(false)
-                  setShowHiringPopup(true)
-                }}
-                className="
-                  group
-                  mx-auto
-                  mt-6
-                  flex
-                  min-h-11
-                  items-center
-                  justify-center
-                  gap-2
-                  rounded-xl
-                  bg-signal
-                  px-5
-                  py-3
-                  text-[11px]
-                  font-semibold
-                  text-white
-                  shadow-[0_10px_30px_rgba(25,118,255,0.22)]
-                  transition-all
-                  duration-300
-                  hover:scale-[1.02]
-                  sm:text-xs
-                "
-              >
-                <FiMail size={14} />
-
-                Notify Me When Hiring Opens
-
-                <FiArrowRight
-                  size={14}
-                  className="
-                    transition-transform
-                    duration-300
-                    group-hover:translate-x-1
-                  "
+              {listings.map((role, index) => (
+                <InternshipCard
+                  key={role.id ?? role._id ?? index}
+                  role={role}
+                  index={index}
+                  onApply={handleApply}
                 />
-              </button>
+              ))}
             </div>
           ) : (
-            <div
-              className="
-                grid
-                grid-cols-1
-                items-stretch
-                justify-items-center
-                gap-5
-                sm:gap-8
-                md:grid-cols-2
-              "
-            >
-              {listings.map(
-                (role, index) => (
-                  <InternshipCard
-                    key={role.id}
-                    role={role}
-                    index={index}
-                    onApply={handleApply}
-                  />
-                )
-              )}
-            </div>
+            <p className="py-12 text-center text-white/60">
+              No internship details available.
+            </p>
           )}
         </div>
       </section>
@@ -3089,10 +2995,9 @@ export default function InternshipPage() {
                                   sm:p-2.5
                                   lg:justify-start
                                   lg:gap-3
-                                  ${
-                                    active
-                                      ? 'border-signal/40 bg-signal/10'
-                                      : 'border-transparent'
+                                  ${active
+                                    ? 'border-signal/40 bg-signal/10'
+                                    : 'border-transparent'
                                   }
                                 `}
                               >
@@ -3108,11 +3013,10 @@ export default function InternshipPage() {
                                     border
                                     sm:h-9
                                     sm:w-9
-                                    ${
-                                      active ||
+                                    ${active ||
                                       complete
-                                        ? 'border-signal bg-signal text-white'
-                                        : 'border-signal/30 text-[var(--fg)]/35'
+                                      ? 'border-signal bg-signal text-white'
+                                      : 'border-signal/30 text-[var(--fg)]/35'
                                     }
                                   `}
                                 >

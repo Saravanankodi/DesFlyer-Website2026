@@ -115,3 +115,82 @@ body {
   overflow-x: hidden;
   overflow-y: auto;
 }
+
+/* Home page section navigation */
+#home-hero,
+#home-services,
+#home-process,
+#home-testimonials,
+#home-faq,
+#home-cta,
+#site-footer {
+  scroll-margin-top: 0;
+}
+
+/* =========================================
+   PROJECT PAGE SCROLL BEHAVIOR
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero and Project Archive sections */
+.portfolio-snap-section {
+  position: relative;
+  scroll-snap-align: start;
+  scroll-margin-top: 0;
+}
+
+/* Hero section */
+.portfolio-snap-section:first-of-type {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Project Archive section */
+#portfolio-projects {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+/* Footer section */
+#site-footer {
+  position: relative;
+  scroll-snap-align: start;
+  scroll-margin-top: 0;
+}
+
+/* Desktop and laptop */
+@media (min-width: 769px) {
+  .portfolio-snap-section {
+    scroll-snap-stop: always;
+  }
+}
+
+/* Mobile: retain natural touch scrolling */
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .portfolio-snap-section {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+
+  #portfolio-projects {
+    height: 100svh;
+    min-height: 600px;
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -89,8 +89,10 @@ function TiltCard({ children, className = '' }) {
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--bg)]">
-
+    <footer
+      id="site-footer"
+      className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--bg)]"
+    >
       {/* =====================================================
           AMBIENT BACKGROUND
       ====================================================== */}
@@ -280,7 +282,7 @@ export default function Footer() {
             />
           </div>
 
-          <span
+          {/* <span
             className="
               hidden
               font-mono
@@ -292,7 +294,7 @@ export default function Footer() {
             "
           >
             Digital Studio
-          </span>
+          </span> */}
 
         </motion.div>
 
@@ -387,7 +389,7 @@ export default function Footer() {
 
                 {/* Header */}
 
-                <div className="mb-4 flex items-center gap-2 sm:mb-7">
+                <div className="mb-4 flex justify-center items-center gap-2 sm:mb-7">
 
                   <span className="h-px w-5 bg-signal" />
 
@@ -399,12 +401,13 @@ export default function Footer() {
                       uppercase
                       tracking-[0.18em]
                       text-signal
-                      sm:text-[9px]
+                      sm:text-[13px]
                       sm:tracking-[0.2em]
                     "
                   >
                     Contact
                   </span>
+                  <span className="h-px w-5 bg-signal" />
 
                 </div>
 
@@ -420,7 +423,7 @@ export default function Footer() {
                     <div className="mb-1 flex items-center gap-2 sm:mb-1.5">
 
                       <FiMail
-                        size={11}
+                        size={12}
                         className="
                           text-[var(--fg)]/25
                           transition-all
@@ -435,11 +438,11 @@ export default function Footer() {
                       <span
                         className="
                           font-mono
-                          text-[7px]
+                          text-[8px]
                           uppercase
                           tracking-[0.1em]
                           text-[var(--fg)]/25
-                          sm:text-[8px]
+                          sm:text-[12px]
                           sm:tracking-[0.12em]
                         "
                       >
@@ -457,7 +460,7 @@ export default function Footer() {
                         text-[var(--fg)]/60
                         transition-colors
                         group-hover/item:text-signal
-                        sm:text-xs
+                        sm:text-sm
                         sm:leading-5
                       "
                     >
@@ -476,7 +479,7 @@ export default function Footer() {
                     <div className="mb-1 flex items-center gap-2 sm:mb-1.5">
 
                       <FiPhone
-                        size={11}
+                        size={12}
                         className="
                           text-[var(--fg)]/25
                           transition-all
@@ -495,7 +498,7 @@ export default function Footer() {
                           uppercase
                           tracking-[0.1em]
                           text-[var(--fg)]/25
-                          sm:text-[8px]
+                          sm:text-[12px]
                           sm:tracking-[0.12em]
                         "
                       >
@@ -510,7 +513,7 @@ export default function Footer() {
                         text-[var(--fg)]/60
                         transition-colors
                         group-hover/item:text-signal
-                        sm:text-xs
+                        sm:text-sm
                       "
                     >
                       {siteConfig.phone}
@@ -525,7 +528,7 @@ export default function Footer() {
                     <div className="mb-1 flex items-center gap-2 sm:mb-1.5">
 
                       <FiMapPin
-                        size={11}
+                        size={12}
                         className="text-signal/60 sm:h-3 sm:w-3"
                       />
 
@@ -536,7 +539,7 @@ export default function Footer() {
                           uppercase
                           tracking-[0.1em]
                           text-[var(--fg)]/25
-                          sm:text-[8px]
+                          sm:text-[12px]
                           sm:tracking-[0.12em]
                         "
                       >
@@ -550,7 +553,7 @@ export default function Footer() {
                         text-[11px]
                         leading-4
                         text-[var(--fg)]/50
-                        sm:text-xs
+                        sm:text-sm
                         sm:leading-5
                       "
                     >
@@ -588,25 +591,25 @@ export default function Footer() {
               MOBILE SECOND
           ================================================== */}
 
-<motion.div
-  className="order-2 lg:order-1"
-  initial={{
-    opacity: 0,
-    y: 25,
-  }}
-  whileInView={{
-    opacity: 1,
-    y: 0,
-  }}
-  viewport={{
-    once: true,
-  }}
-  transition={{
-    duration: 0.7,
-  }}
->
-  <TiltCard
-    className="
+          <motion.div
+            className="order-2 lg:order-1"
+            initial={{
+              opacity: 0,
+              y: 25,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 0.7,
+            }}
+          >
+            <TiltCard
+              className="
       group
       relative
       h-full
@@ -627,40 +630,40 @@ export default function Footer() {
       sm:rounded-3xl
       sm:p-7
     "
-  >
-    {/* Overall blue gradient background */}
-    <div
-      className="
+            >
+              {/* Overall blue gradient background */}
+              <div
+                className="
         pointer-events-none
         absolute
         inset-0
         rounded-[inherit]
         bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.25),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(6,182,212,0.20),transparent_55%),linear-gradient(135deg,rgba(30,64,175,0.12),rgba(37,99,235,0.08),rgba(8,145,178,0.12))]
       "
-    />
+              />
 
-    {/* Animated blue ambient glow */}
-    <motion.div
-      className="
+              {/* Animated blue ambient glow */}
+              <motion.div
+                className="
         pointer-events-none
         absolute
         inset-0
         rounded-[inherit]
         bg-blue-500/[0.06]
       "
-      animate={{
-        opacity: [0.35, 0.9, 0.35],
-      }}
-      transition={{
-        duration: 4,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-    />
+                animate={{
+                  opacity: [0.35, 0.9, 0.35],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
 
-    {/* Top blue glow */}
-    <div
-      className="
+              {/* Top blue glow */}
+              <div
+                className="
         pointer-events-none
         absolute
         -right-16
@@ -678,19 +681,19 @@ export default function Footer() {
         sm:h-48
         sm:w-48
       "
-    />
+              />
 
-    {/* Decorative rotating ring */}
-    <motion.div
-      animate={{
-        rotate: 360,
-      }}
-      transition={{
-        duration: 25,
-        repeat: Infinity,
-        ease: "linear",
-      }}
-      className="
+              {/* Decorative rotating ring */}
+              <motion.div
+                animate={{
+                  rotate: 360,
+                }}
+                transition={{
+                  duration: 25,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="
         pointer-events-none
         absolute
         -right-10
@@ -703,19 +706,19 @@ export default function Footer() {
         sm:h-40
         sm:w-40
       "
-    />
+              />
 
-    {/* Decorative dashed ring */}
-    <motion.div
-      animate={{
-        rotate: -360,
-      }}
-      transition={{
-        duration: 35,
-        repeat: Infinity,
-        ease: "linear",
-      }}
-      className="
+              {/* Decorative dashed ring */}
+              <motion.div
+                animate={{
+                  rotate: -360,
+                }}
+                transition={{
+                  duration: 35,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="
         pointer-events-none
         absolute
         -right-5
@@ -729,19 +732,19 @@ export default function Footer() {
         sm:h-28
         sm:w-28
       "
-    />
+              />
 
-    {/* Card content */}
-    <div className="relative z-10">
-      {/* Logo */}
-      <Link
-        to="/"
-        className="group/logo inline-block"
-      >
-        <div className="relative inline-flex items-center justify-center">
-          {/* Strong outer blue glow */}
-          <motion.div
-            className="
+              {/* Card content */}
+              <div className="relative z-10">
+                {/* Logo */}
+                <Link
+                  to="/"
+                  className="group/logo inline-block"
+                >
+                  <div className="relative inline-flex items-center justify-center">
+                    {/* Strong outer blue glow */}
+                    <motion.div
+                      className="
               pointer-events-none
               absolute
               inset-[-35px]
@@ -749,20 +752,20 @@ export default function Footer() {
               bg-blue-600/60
               blur-3xl
             "
-            animate={{
-              opacity: [0.65, 1, 0.65],
-              scale: [0.9, 1.2, 0.9],
-            }}
-            transition={{
-              duration: 2.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
+                      animate={{
+                        opacity: [0.65, 1, 0.65],
+                        scale: [0.9, 1.2, 0.9],
+                      }}
+                      transition={{
+                        duration: 2.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                    />
 
-          {/* Bright inner cyan glow */}
-          <motion.div
-            className="
+                    {/* Bright inner cyan glow */}
+                    <motion.div
+                      className="
               pointer-events-none
               absolute
               inset-[-15px]
@@ -770,45 +773,47 @@ export default function Footer() {
               bg-cyan-400/50
               blur-2xl
             "
-            animate={{
-              opacity: [0.5, 0.95, 0.5],
-              scale: [0.95, 1.15, 0.95],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
+                      animate={{
+                        opacity: [0.5, 0.95, 0.5],
+                        scale: [0.95, 1.15, 0.95],
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                    />
 
-          {/* DesFlyer logo */}
-          <motion.img
-            whileHover={{
-              scale: 1.08,
-              rotateY: 8,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 250,
-              damping: 15,
-            }}
-            src="/images/portfolio/logo.webp"
-            alt="DesFlyer"
-            className="
-              relative
-              z-10
-              w-32
-              object-contain
-              drop-shadow-[0_0_20px_rgba(46,111,255,0.9)]
-              sm:w-36
-            "
-          />
-        </div>
-      </Link>
+                    {/* DesFlyer logo */}
+                    <div className="flex w-full items-center justify-center">
+                      <motion.img
+                        whileHover={{
+                          scale: 1.08,
+                          rotateY: 8,
+                        }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 250,
+                          damping: 15,
+                        }}
+                        src="/images/portfolio/logo.webp"
+                        alt="DesFlyer"
+                        className="
+      relative
+      z-10
+      w-32
+      object-contain
+      drop-shadow-[0_0_20px_rgba(46,111,255,0.9)]
+      sm:w-36
+    "
+                      />
+                    </div>
+                  </div>
+                </Link>
 
-      {/* Description */}
-      <p
-        className="
+                {/* Description */}
+                <p
+                  className="
           mt-3
           max-w-sm
           text-xs
@@ -818,19 +823,19 @@ export default function Footer() {
           sm:text-sm
           sm:leading-7
         "
-      >
-        Building thoughtful digital experiences,
-        interfaces and products that move brands
-        forward.
-      </p>
+                >
+                  Building thoughtful digital experiences,
+                  interfaces and products that move brands
+                  forward.
+                </p>
 
-      {/* Availability */}
-      <motion.div
-        whileHover={{
-          y: -3,
-          scale: 1.02,
-        }}
-        className="
+                {/* Availability */}
+                <motion.div
+                  whileHover={{
+                    y: -3,
+                    scale: 1.02,
+                  }}
+                  className="
           mt-4
           inline-flex
           items-center
@@ -847,10 +852,10 @@ export default function Footer() {
           sm:px-3
           sm:py-2
         "
-      >
-        <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
-          <span
-            className="
+                >
+                  <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
+                    <span
+                      className="
               absolute
               inset-0
               animate-ping
@@ -858,10 +863,10 @@ export default function Footer() {
               bg-cyan-400
               opacity-60
             "
-          />
+                    />
 
-          <span
-            className="
+                    <span
+                      className="
               relative
               h-1.5
               w-1.5
@@ -871,11 +876,11 @@ export default function Footer() {
               sm:h-2
               sm:w-2
             "
-          />
-        </span>
+                    />
+                  </span>
 
-        <span
-          className="
+                  <span
+                    className="
             font-mono
             text-[7px]
             uppercase
@@ -884,18 +889,18 @@ export default function Footer() {
             sm:text-[8px]
             sm:tracking-[0.16em]
           "
-        >
-          Available for projects
-        </span>
-      </motion.div>
+                  >
+                    Available for projects
+                  </span>
+                </motion.div>
 
-      {/* Follow Us */}
-      <div className="mt-4 sm:mt-7">
-        <div className="mb-2 flex items-center gap-2 sm:mb-3">
-          <span className="h-px w-5 bg-blue-400" />
+                {/* Follow Us */}
+                <div className="mt-4 sm:mt-7">
+                  <div className="mb-2 flex items-center gap-2 sm:mb-3">
+                    <span className="h-px w-5 bg-blue-400" />
 
-          <span
-            className="
+                    <span
+                      className="
               font-mono
               text-[8px]
               font-semibold
@@ -905,39 +910,39 @@ export default function Footer() {
               sm:text-[9px]
               sm:tracking-[0.2em]
             "
-          >
-            Follow Us
-          </span>
-        </div>
+                    >
+                      Follow Us
+                    </span>
+                  </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {siteConfig.socials.map((social) => {
-            const Icon = socialIcons[social.name];
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    {siteConfig.socials.map((social) => {
+                      const Icon = socialIcons[social.name];
 
-            if (!Icon || !social.href) return null;
+                      if (!Icon || !social.href) return null;
 
-            return (
-              <motion.a
-                key={social.name}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit DesFlyer on ${social.name}`}
-                whileHover={{
-                  y: -5,
-                  rotateX: 12,
-                  rotateY: -12,
-                  scale: 1.08,
-                }}
-                whileTap={{
-                  scale: 0.94,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 300,
-                  damping: 15,
-                }}
-                className="
+                      return (
+                        <motion.a
+                          key={social.name}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit DesFlyer on ${social.name}`}
+                          whileHover={{
+                            y: -5,
+                            rotateX: 12,
+                            rotateY: -12,
+                            scale: 1.08,
+                          }}
+                          whileTap={{
+                            scale: 0.94,
+                          }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 300,
+                            damping: 15,
+                          }}
+                          className="
                   group
                   flex
                   h-8
@@ -960,26 +965,26 @@ export default function Footer() {
                   sm:w-9
                   sm:rounded-xl
                 "
-              >
-                <Icon
-                  size={11}
-                  className="
+                        >
+                          <Icon
+                            size={11}
+                            className="
                     transition-transform
                     duration-300
                     group-hover:scale-110
                     sm:h-3.5
                     sm:w-3.5
                   "
-                />
-              </motion.a>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+                          />
+                        </motion.a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
 
-    {/* Studio label */}
-    {/* <div
+              {/* Studio label */}
+              {/* <div
       className="
         pointer-events-none
         absolute
@@ -997,8 +1002,8 @@ export default function Footer() {
     >
       01 / STUDIO
     </div> */}
-  </TiltCard>
-</motion.div>
+            </TiltCard>
+          </motion.div>
 
           {/* =================================================
               EXPLORE
@@ -1045,7 +1050,7 @@ export default function Footer() {
 
               <div className="relative z-10">
 
-                <div className="mb-4 flex items-center gap-2 sm:mb-7">
+                <div className="mb-4 flex justify-center items-center gap-2 sm:mb-7">
 
                   <span className="h-px w-5 bg-signal" />
 
@@ -1057,12 +1062,13 @@ export default function Footer() {
                       uppercase
                       tracking-[0.18em]
                       text-signal
-                      sm:text-[9px]
+                      sm:text-[13px]
                       sm:tracking-[0.2em]
                     "
                   >
                     Explore
                   </span>
+                  <span className="h-px w-5 bg-signal" />
 
                 </div>
 
@@ -1084,7 +1090,7 @@ export default function Footer() {
                         border-transparent
                         px-2
                         py-1.5
-                        text-[11px]
+                        text-[18px]
                         text-[var(--fg)]/50
                         transition-all
                         duration-300
@@ -1095,7 +1101,7 @@ export default function Footer() {
                         sm:rounded-xl
                         sm:px-3
                         sm:py-2
-                        sm:text-xs
+                        sm:text-xl
                       "
                     >
 
@@ -1106,13 +1112,20 @@ export default function Footer() {
                           text-[var(--fg)]/15
                           transition-colors
                           group-hover/item:text-signal
-                          sm:text-[8px]
+                          sm:text-[10px]
                         "
                       >
                         0{index + 1}
                       </span>
 
-                      <span>
+                      <span className="
+                          font-mono
+                          text-[7px]
+                          text-[var(--fg)]/15
+                          transition-colors
+                          group-hover/item:text-signal
+                          sm:text-[13px]
+                        ">
                         {link.label}
                       </span>
 
@@ -1204,7 +1217,7 @@ export default function Footer() {
 
               <div className="relative z-10">
 
-                <div className="mb-4 flex items-center gap-2 sm:mb-7">
+                <div className="mb-4 flex justify-center items-center gap-2 sm:mb-7">
 
                   <span className="h-px w-5 bg-signal" />
 
@@ -1216,12 +1229,13 @@ export default function Footer() {
                       uppercase
                       tracking-[0.18em]
                       text-signal
-                      sm:text-[9px]
+                      sm:text-[13px]
                       sm:tracking-[0.2em]
                     "
                   >
                     Services
                   </span>
+                  <span className="h-px w-5 bg-signal" />
 
                 </div>
 
@@ -1392,25 +1406,36 @@ export default function Footer() {
                 transition={{
                   duration: 10,
                   repeat: Infinity,
-                  ease: 'linear',
+                  ease: "linear",
                 }}
                 className="
-                  flex
-                  h-7
-                  w-7
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-lg
-                  border
-                  border-signal/15
-                  bg-signal/[0.04]
-                  text-signal
-                  sm:h-8
-                  sm:w-8
-                "
+    flex
+    h-7
+    w-7
+    shrink-0
+    items-center
+    justify-center
+    overflow-hidden
+    rounded-lg
+    border
+    border-signal/15
+    bg-signal/[0.04]
+    sm:h-8
+    sm:w-8
+  "
               >
-                <FiStar size={12} className="sm:h-[13px] sm:w-[13px]" />
+                <motion.img
+                  src="/images/portfolio/logo.png"
+                  alt="DesFlyer"
+                  className="
+      h-5
+      w-5
+      object-contain
+      drop-shadow-[0_0_6px_rgba(46,111,255,0.8)]
+      sm:h-6
+      sm:w-6
+    "
+                />
               </motion.div>
 
               <div>
@@ -1426,123 +1451,26 @@ export default function Footer() {
                     sm:tracking-[0.16em]
                   "
                 >
-                  Digital experiences
-                </p>
+                  © {new Date().getFullYear()} DesFlyer.
+                  All rights reserved.                </p>
 
-                <p
+                <Link
+                  to="/"
                   className="
-                    mt-0.5
-                    text-[10px]
-                    text-[var(--fg)]/45
-                    sm:text-xs
-                  "
-                >
-                  Designed with intention.
-                </p>
-
-              </div>
-
-            </div>
-
-            <motion.div
-              animate={{
-                x: [0, 4, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-              }}
-              className="
-                hidden
-                font-mono
-                text-[8px]
-                uppercase
-                tracking-[0.15em]
-                text-[var(--fg)]/20
-                sm:block
-              "
-            >
-              DES / 2026
-            </motion.div>
-
-          </div>
-
-        </motion.div>
-
-        {/* =====================================================
-            LOWER SECTION
-        ====================================================== */}
-
-        <div
-          className="
-            mt-4
-            border-t
-            border-[var(--border)]/60
-            pt-4
-            sm:mt-7
-            sm:pt-6
-          "
-        >
-
-          <div
-            className="
-              flex
-              flex-col
-              gap-3
-              sm:flex-row
-              sm:items-center
-              sm:justify-between
-              sm:gap-5
-            "
-          >
-
-            {/* COPYRIGHT */}
-
-            <div
-              className="
-                flex
-                flex-wrap
-                items-center
-                gap-2
-                text-[8px]
-                text-[var(--fg)]/25
-                sm:gap-3
-                sm:text-[9px]
-              "
-            >
-
-              <span>
-                © {new Date().getFullYear()} DesFlyer.
-                All rights reserved.
-              </span>
-
-              <span
-                className="
-                  hidden
-                  h-3
-                  w-px
-                  bg-[var(--border)]
-                  sm:block
-                "
-              />
-
-              <Link
-                to="/"
-                className="
                   inline-flex
                   items-center
                   gap-1
                   transition-colors
                   hover:text-signal
                 "
-              >
-                Designed by DesFlyer
-                <FiArrowUpRight size={9} className="sm:h-[10px] sm:w-[10px]" />
-              </Link>
+                >
+                  Designed by DesFlyer
+                  <FiArrowUpRight size={9} className="sm:h-[10px] sm:w-[10px]" />
+                </Link>
+
+              </div>
 
             </div>
-
-            {/* STATUS */}
 
             <div
               className="
@@ -1575,7 +1503,13 @@ export default function Footer() {
 
           </div>
 
-        </div>
+        </motion.div>
+
+        {/* =====================================================
+            LOWER SECTION
+        ====================================================== */}
+
+
 
       </div>
 

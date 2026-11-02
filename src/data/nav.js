@@ -27,9 +27,30 @@ export const footerLinks = {
     { label: 'Careers', to: '/opportunities/jobs' },
     { label: 'Internships', to: '/opportunities/internship' },
   ],
-  services: [
-    { label: 'Custom Software Development', to: '/services#custom-software-development' },
-    { label: 'Mobile App Development', to: '/services#mobile-app-development' },
-    { label: 'Web Development', to: '/services#web-development' },
-  ],
+ services: [
+  {
+    label: "Custom Software Development",
+    to: "/services#service-custom-software-development",
+  },
+  {
+    label: "Web Development",
+    to: "/services#service-web-development",
+  },
+  {
+    label: "Enterprise Software Solutions",
+    to: "/services#service-enterprise-software-solutions",
+  },
+  {
+    label: "Cloud Database Management",
+    to: "/services#service-business-automation",
+  },
+  {
+    label: "UI/UX Design",
+    to: "/services#service-uiux-design",
+  },
+  {
+    label: "Digital Marketing",
+    to: "/services#service-digital-marketing",
+  },
+],
 }

@@ -511,7 +511,7 @@ function FloatingChip({
       <span className="
         whitespace-nowrap
         font-mono
-        text-[8px]
+        text-[10px]
         font-medium
         uppercase
         tracking-[0.18em]
@@ -524,9 +524,9 @@ function FloatingChip({
 
       <span className="h-px w-3 bg-gradient-to-r from-[#65D9FF]/60 to-transparent" />
 
-      <span className="font-mono text-[6px] text-[#65D9FF]/50">
+      {/* <span className="font-mono text-[6px] text-[#65D9FF]/50">
         0{index + 1}
-      </span>
+      </span> */}
     </motion.div>
   )
 }
@@ -867,7 +867,7 @@ function ContactForm() {
               disabled:opacity-70
             "
           >
-            <span className="relative z-10">
+            <span className="relative z-10 text-[15px]">
               {sending
                 ? 'Sending...'
                 : sent
@@ -875,7 +875,7 @@ function ContactForm() {
                   : 'Send project inquiry'}
             </span>
 
-            <span className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#041018]/10">
+            <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#041018]/10">
               {sending ? '...' : <FiSend />}
             </span>
 

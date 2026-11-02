@@ -24,8 +24,9 @@ import {
   FiCode,
   FiSend,
   FiLifeBuoy,
+  FiChevronLeft,
+  FiChevronRight,
 } from "react-icons/fi";
-
 /* =========================================================
    ICONS
 ========================================================= */
@@ -433,55 +434,38 @@ export default function ProcessTimeline() {
   ======================================================= */
 
   const checkProcessPosition = useCallback(() => {
-    const stage = stageRef.current;
+  const stage = stageRef.current;
 
-    if (!stage) {
-      return false;
-    }
+  if (!stage) return false;
 
-    const rect =
-      stage.getBoundingClientRect();
+  const rect = stage.getBoundingClientRect();
 
-    const viewportCenter =
-      window.innerHeight / 2;
+  const viewportHeight = window.innerHeight;
+  const stageCenter = rect.top + rect.height / 2;
+  const viewportCenter = viewportHeight / 2;
 
-    const stageCenter =
-      rect.top + rect.height / 2;
+  // Keep the card stage near the center of the viewport.
+  const stageReachedCenter =
+    Math.abs(stageCenter - viewportCenter) <= 85;
 
-    const centerTolerance = 70;
+  const stageVisible =
+    rect.top >= 0 &&
+    rect.bottom <= viewportHeight + 20;
 
-    const stageReachedCenter =
-      Math.abs(
-        stageCenter - viewportCenter
-      ) <= centerTolerance;
+  let shouldLock =
+    stageReachedCenter && stageVisible;
 
-    const stageVisible =
-      rect.bottom > 0 &&
-      rect.top < window.innerHeight;
+  if (Date.now() < releaseCooldownUntilRef.current) {
+    shouldLock = false;
+  }
 
-    let shouldLock =
-      stageReachedCenter &&
-      stageVisible;
+  if (processLockedRef.current !== shouldLock) {
+    processLockedRef.current = shouldLock;
+    setProcessLocked(shouldLock);
+  }
 
-    if (
-      Date.now() <
-      releaseCooldownUntilRef.current
-    ) {
-      shouldLock = false;
-    }
-
-    if (
-      processLockedRef.current !==
-      shouldLock
-    ) {
-      processLockedRef.current =
-        shouldLock;
-
-      setProcessLocked(shouldLock);
-    }
-
-    return shouldLock;
-  }, []);
+  return shouldLock;
+}, []);
 
   /* =======================================================
      SCROLL POSITION WATCHER
@@ -607,90 +591,60 @@ export default function ProcessTimeline() {
   ======================================================= */
 
   useEffect(() => {
-    const onWheel = (e) => {
-      if (!processLockedRef.current) {
-        return;
-      }
+  const onWheel = (e) => {
+    if (!processLockedRef.current) return;
+    if (releaseLockRef.current) return;
 
-      if (releaseLockRef.current) {
-        return;
-      }
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
-      if (wheelLock.current) {
+    if (wheelLock.current) {
+      e.preventDefault();
+      return;
+    }
+
+    if (e.deltaY > 0) {
+      if (active < total - 1) {
         e.preventDefault();
-        return;
-      }
 
-      /* ===================================================
-         SCROLL DOWN
-      =================================================== */
+        wheelLock.current = true;
+        next();
 
-      if (e.deltaY > 0) {
-        if (active < total - 1) {
-          e.preventDefault();
-
-          wheelLock.current = true;
-
-          next();
-
-          window.setTimeout(() => {
-            wheelLock.current = false;
-          }, 650);
-
-          return;
-        }
-
+        window.setTimeout(() => {
+          wheelLock.current = false;
+        }, 650);
+      } else {
+        // Last card: allow the page to scroll down.
         releaseProcess();
-
-        return;
       }
 
-      /* ===================================================
-         SCROLL UP
-      =================================================== */
+      return;
+    }
 
-      if (e.deltaY < 0) {
-        if (active > 0) {
-          e.preventDefault();
+    if (e.deltaY < 0) {
+      if (active > 0) {
+        e.preventDefault();
 
-          wheelLock.current = true;
+        wheelLock.current = true;
+        prev();
 
-          prev();
-
-          window.setTimeout(() => {
-            wheelLock.current = false;
-          }, 650);
-
-          return;
-        }
-
+        window.setTimeout(() => {
+          wheelLock.current = false;
+        }, 650);
+      } else {
+        // First card: allow the page to scroll up.
         releaseProcess();
-
-        return;
       }
-    };
+    }
+  };
 
-    window.addEventListener(
-      "wheel",
-      onWheel,
-      {
-        passive: false,
-      }
-    );
+  window.addEventListener("wheel", onWheel, {
+    passive: false,
+  });
 
-    return () => {
-      window.removeEventListener(
-        "wheel",
-        onWheel
-      );
-    };
-  }, [
-    active,
-    total,
-    next,
-    prev,
-    releaseProcess,
-  ]);
+  return () => {
+    window.removeEventListener("wheel", onWheel);
+  };
+}, [active, total, next, prev, releaseProcess]);;
 
   /* =======================================================
      KEYBOARD
@@ -1161,17 +1115,16 @@ export default function ProcessTimeline() {
         className="
           relative z-20
           mx-auto
-          mt-4
-          flex
+mt-5
+sm:mt-5
+lg:mt-5          flex
           h-[470px]
           w-full
           max-w-[1500px]
           items-center
           justify-center
           overflow-hidden
-          sm:mt-8
           sm:h-[540px]
-          lg:mt-10
           lg:h-[590px]
         "
         style={{
@@ -1261,6 +1214,80 @@ top-2
           {/* ===============================================
               PROCESS CARDS
           =============================================== */}
+
+{/* =================================================
+    PROCESS CARD ARROWS
+================================================= */}
+
+<div className="pointer-events-none absolute inset-0 z-50 flex items-center justify-between px-3 sm:px-6 lg:px-10">
+
+  {/* PREVIOUS CARD */}
+  <motion.button
+    type="button"
+    aria-label="Previous process card"
+    disabled={active === 0}
+    onClick={(e) => {
+      e.stopPropagation();
+      if (!wheelLock.current && active > 0) {
+        prev();
+      }
+    }}
+    whileHover={
+      active > 0 ? { scale: 1.12, x: -3 } : {}
+    }
+    whileTap={
+      active > 0 ? { scale: 0.92 } : {}
+    }
+    className={`
+      pointer-events-auto
+      flex h-11 w-11 sm:h-12 sm:w-12
+      shrink-0 items-center justify-center
+      rounded-full border backdrop-blur-xl
+      transition-all duration-300
+      ${
+        active === 0
+          ? "cursor-not-allowed border-white/10 bg-black/30 text-white/20"
+          : "border-teal-300/40 bg-[#07151D]/90 text-teal-300 hover:border-teal-300 hover:bg-teal-300/10 hover:shadow-[0_0_24px_rgba(94,234,212,0.25)]"
+      }
+    `}
+  >
+    <FiChevronLeft size={25} />
+  </motion.button>
+
+  {/* NEXT CARD */}
+  <motion.button
+    type="button"
+    aria-label="Next process card"
+    disabled={active === total - 1}
+    onClick={(e) => {
+      e.stopPropagation();
+      if (!wheelLock.current && active < total - 1) {
+        next();
+      }
+    }}
+    whileHover={
+      active < total - 1 ? { scale: 1.12, x: 3 } : {}
+    }
+    whileTap={
+      active < total - 1 ? { scale: 0.92 } : {}
+    }
+    className={`
+      pointer-events-auto
+      flex h-11 w-11 sm:h-12 sm:w-12
+      shrink-0 items-center justify-center
+      rounded-full border backdrop-blur-xl
+      transition-all duration-300
+      ${
+        active === total - 1
+          ? "cursor-not-allowed border-white/10 bg-black/30 text-white/20"
+          : "border-teal-300/40 bg-[#07151D]/90 text-teal-300 hover:border-teal-300 hover:bg-teal-300/10 hover:shadow-[0_0_24px_rgba(94,234,212,0.25)]"
+      }
+    `}
+  >
+    <FiChevronRight size={25} />
+  </motion.button>
+
+</div>
 
           <AnimatePresence
             initial={false}

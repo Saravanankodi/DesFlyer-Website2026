@@ -135,7 +135,18 @@ export const services = [
     isPlaceholder: true,
     image: SERVICE_IMAGE,
   },
-
+{
+  title: "Cloud Database Management",
+  category: "Software",
+  description:
+    "Secure, scalable cloud database solutions designed to store, manage, and optimize your business data with reliability and performance.",
+  benefits: [
+    "Cloud Database Setup & Migration",
+    "Data Security & Backup Management",
+    "Performance Optimization",
+    "Scalable Database Architecture",
+  ],
+},
   {
     slug: 'software-testing-qa',
     title: 'Software Testing & QA',

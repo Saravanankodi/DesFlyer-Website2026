@@ -7,9 +7,10 @@ import {
 import { useTheme } from "../../hooks/useTheme";
 
 const headlineLines = [
-  "Transforming",
-  "Ideas into",
-  "Digital Solutions",
+  "Innovative Software",
+  "Solutions for",
+  "Your Business",
+
 ];
 
 const capabilities = [
@@ -107,7 +108,7 @@ export default function Hero() {
 
       {/* Main hero content */}
       <motion.div
-        className="relative z-10 flex min-h-[85svh] flex-col mt-6"
+        className="relative z-10 flex min-h-[85svh] flex-col mt-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, ease }}
@@ -156,15 +157,15 @@ export default function Hero() {
               {/* Eyebrow */}
               <div className="mb-5 flex items-center justify-center gap-3 sm:mb-6 sm:justify-start">
                 <span className="h-px w-8 bg-blue-400/70" />
-                <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-blue-200/70 sm:text-[10px]">
-                  Creative Technology Studio
+                <span className="font-mono text-[12px] uppercase tracking-[0.28em] text-blue-200/70 sm:text-[10px]">
+                  Creative Technology Universe
                 </span>
               </div>
 
               {/* Heading */}
               <h1
-                className="mx-auto max-w-[850px] text-center font-semibold tracking-[-0.06em] sm:mx-0 sm:text-left"
-                style={{ fontFamily: '"Chakra Petch", sans-serif' }}
+                className="mx-auto max-w-[850px] text-center font-lighter tracking-[-0.06em] sm:mx-0 sm:text-left"
+                style={{                fontFamily: '"Iceberg", sans-serif'}}
               >
                 {headlineLines.map((line, index) => (
                   <motion.div
@@ -202,21 +203,21 @@ export default function Hero() {
                       animate={
                         index === headlineLines.length - 1
                           ? {
-                              backgroundPosition: [
-                                "0% 50%",
-                                "100% 50%",
-                                "0% 50%",
-                              ],
-                            }
+                            backgroundPosition: [
+                              "0% 50%",
+                              "100% 50%",
+                              "0% 50%",
+                            ],
+                          }
                           : undefined
                       }
                       transition={
                         index === headlineLines.length - 1
                           ? {
-                              duration: 6,
-                              repeat: Infinity,
-                              ease: "linear",
-                            }
+                            duration: 6,
+                            repeat: Infinity,
+                            ease: "linear",
+                          }
                           : undefined
                       }
                     >
@@ -243,7 +244,7 @@ export default function Hero() {
               >
                 <div className="mb-4 h-px w-full bg-gradient-to-r from-blue-400/50 via-blue-400/10 to-transparent" />
 
-                <p className="text-sm leading-7 text-white/65 sm:text-[15px] sm:leading-7 md:text-base">
+                <p className="text-sm leading-7 text-white sm:text-[15px] sm:leading-7 md:text-base font-mono font-lighter">
                   DesFlyer delivers advanced software solutions designed
                   around your specific requirements. We build robust,
                   scalable, and user-friendly applications that improve
@@ -263,7 +264,7 @@ export default function Hero() {
                 }}
               >
                 <div className="mb-3 flex items-center justify-center gap-3 sm:justify-start">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-white/35">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-white/55">
                     Capabilities
                   </span>
                   <span className="h-px w-10 bg-white/10" />
@@ -285,7 +286,7 @@ export default function Hero() {
                       <span className="flex items-center gap-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,.8)]" />
 
-                        <span className="text-[9px] uppercase tracking-[0.12em] text-white/60 transition-colors group-hover:text-white/90">
+                        <span className="text-[9px] uppercase tracking-[0.12em] text-white transition-colors group-hover:text-white/90">
                           {item}
                         </span>
                       </span>
@@ -377,7 +378,7 @@ export default function Hero() {
 
             {/* Right visual */}
             <motion.div
-className="relative mx-auto hidden w-full max-w-[620px] lg:mb-0 lg:block lg:max-w-none"              initial={{ opacity: 0, x: 35, scale: 0.97 }}
+              className="relative mx-auto hidden w-full max-w-[620px] lg:mb-0 lg:block lg:max-w-none" initial={{ opacity: 0, x: 35, scale: 0.97 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               transition={{
                 duration: 0.9,
@@ -442,7 +443,7 @@ className="relative mx-auto hidden w-full max-w-[620px] lg:mb-0 lg:block lg:max-
                   <FiAperture size={14} className="text-blue-300" />
 
                   <span className="text-[8px] uppercase tracking-[0.22em] text-white/70 sm:text-[9px]">
-                    Software Solutions
+                    Software multiverse
                   </span>
                 </div>
 
@@ -460,9 +461,9 @@ className="relative mx-auto hidden w-full max-w-[620px] lg:mb-0 lg:block lg:max-
                     </span>
                   </div>
 
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/20 text-white/70">
+                  {/* <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/20 text-white/70">
                     <FiPlus size={14} />
-                  </span>
+                  </span> */}
                 </div>
               </div>
 

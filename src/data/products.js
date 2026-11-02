@@ -16,101 +16,116 @@ export const products = [
   // ==========================================================
   // 01 — TAMIL PRINTER
   // ==========================================================
-
-  {
-    slug: "tamil-printer",
-    name: "Tamil Printer – Invoice Application",
-    category: "Business Software",
-
+ {
+    slug: "chatbot",
+    name: "AI Chatbot",
+    category: "AI & Automation",
     description:
-      "A simple, efficient billing app for creating, managing, and printing professional invoices quickly.",
-
-    technologies: ["React", "Electron JS", "MySQL"],
-
-    image: "/images/portfolio/tamil-printer.png",
-
-    // PUT THE ACTUAL WEBSITE URL HERE
-    website: "https://your-tamil-printer-website.com",
-
-    isPlaceholder: false,
+      "An intelligent conversational assistant that answers questions, guides users, and automates customer support around the clock.",
+    technologies: ["React", "Node.js", "AI"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
     comingSoon: false,
   },
-
-  // ==========================================================
-  // 02 — KINGS MECHANICAL SYMPOSIUM
-  // ==========================================================
-
   {
-    slug: "kings-mechanical-symposium",
-    name: "Kings-Mechanical Symposium 2k25",
-    category: "Event Platform",
-
+    slug: "screenshot-application",
+    name: "Screenshot Application",
+    category: "Productivity",
     description:
-      "A registration and management platform built for a national-level technical symposium.",
-
-    technologies: ["React", "Node.js", "MongoDB"],
-
-    image: "/images/portfolio/mechancientz.png",
-
-    // PUT THE ACTUAL WEBSITE URL HERE
-    website: "https://your-mechanical-symposium-website.com",
-
-    isPlaceholder: true,
-
-    placeholderNote:
-      "Description simplified for the Products context — same underlying project as the Portfolio entry.",
-
+      "A lightweight desktop application for capturing screenshots, organizing visual references, and sharing screen content efficiently.",
+    technologies: ["React", "Electron", "Desktop"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
     comingSoon: false,
   },
-
-  // ==========================================================
-  // 03 — SM MANPOWER SERVICE
-  // ==========================================================
-
   {
-    slug: "sm-manpower-service",
-    name: "SM Manpower Service",
-    category: "HR & Staffing",
-
-    description:
-      "A platform supporting manpower and staffing service operations.",
-
-    technologies: ["React", "MongoDB", "Firebase"],
-
-    image: "/images/portfolio/sm-manpower.png",
-
-    // PUT THE ACTUAL WEBSITE URL HERE
-    website: "https://your-sm-manpower-website.com",
-
-    isPlaceholder: true,
-
-    comingSoon: false,
-  },
-
-  // ==========================================================
-  // 04 — KINGS HALL BOOKING
-  // ==========================================================
-
-  {
-    slug: "kings-hall-booking-software",
-    name: "Kings Hall Booking Software",
+    slug: "study-valet",
+    name: "Study Valet",
     category: "Education",
-
     description:
-      "A hall/venue booking management system built for an educational institution.",
-
-    technologies: ["React", "Node.js", "MongoDB"],
-
-    image: "/images/portfolio/kings-hall.png",
-
-    // PUT THE ACTUAL WEBSITE URL HERE
-    website: "https://your-kings-hall-booking-website.com",
-
-    isPlaceholder: true,
-
+      "A student productivity platform for organizing study schedules, tracking learning goals, managing notes, and staying on top of assignments.",
+    technologies: ["React", "Firebase", "Education"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
     comingSoon: false,
   },
-
+  {
+    slug: "freelancing-platform",
+    name: "Freelancing Platform",
+    category: "Freelancing",
+    description:
+      "A platform connecting clients with freelancers to discover projects, showcase skills, manage proposals, and coordinate work.",
+    technologies: ["React", "Node.js", "MongoDB"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
+    comingSoon: false,
+  },
+  {
+    slug: "finding-blood",
+    name: "Finding Blood",
+    category: "Healthcare",
+    description:
+      "A blood donor discovery system that helps people find compatible donor listings, locate nearby donation resources, and connect during urgent needs.",
+    technologies: ["React", "Firebase", "Maps"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
+    comingSoon: false,
+  },
+  {
+    slug: "attendance-system",
+    name: "Attendance Management System",
+    category: "Management",
+    description:
+      "A centralized attendance solution for recording attendance, monitoring participation, managing records, and generating attendance summaries.",
+    technologies: ["React", "Node.js", "Database"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
+    comingSoon: false,
+  },
+  {
+    slug: "report-system",
+    name: "Report Management System",
+    category: "Management",
+    description:
+      "A reporting platform for collecting records, organizing operational data, generating structured reports, and tracking important metrics.",
+    technologies: ["React", "Analytics", "Database"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
+    comingSoon: false,
+  },
+  {
+    slug: "invoice-management-system",
+    name: "Invoice Management System",
+    category: "Billing",
+    description:
+      "A business billing solution for creating invoices, managing customers, tracking payments, and maintaining organized financial records.",
+    technologies: ["React", "Node.js", "MySQL"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
+    comingSoon: false,
+  },
+  {
+    slug: "printer-invoice",
+    name: "Printer Invoice",
+    category: "Billing",
+    description:
+      "A dedicated invoicing solution for printing businesses to prepare customer bills, manage print orders, calculate charges, and maintain transaction history.",
+    technologies: ["React", "Electron", "MySQL"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
+    comingSoon: false,
+  },
+  {
+    slug: "email-automations",
+    name: "Email Automations",
+    category: "Email Automation",
+    description:
+      "An email workflow platform for automating scheduled messages, customer follow-ups, notifications, and personalized communication sequences.",
+    technologies: ["React", "Node.js", "Email API"],
+    image: "/images/portfolio/products.webp",
+    website: "#",
+    comingSoon: false,
+  },
   // ==========================================================
   // 05 — COMING SOON
   // ==========================================================

@@ -30,7 +30,7 @@ import Seo from '../lib/Seo'
 import Eyebrow from '../components/ui/Eyebrow'
 import CTABand from '../components/sections/CTABand'
 import { aboutContent, siteConfig } from '../data/siteConfig'
-
+import { FiArrowRight } from "react-icons/fi";
 /* ==========================================================================
    DATA
 ========================================================================== */
@@ -39,16 +39,19 @@ const cards = [
   {
     icon: FiCompass,
     key: 'vision',
+    description: "Building the future",
     ...aboutContent.vision,
   },
   {
     icon: FiTarget,
     key: 'mission',
+    description: "Turning ideas into impact",
     ...aboutContent.mission,
   },
   {
     icon: FiUsers,
     key: 'team',
+    description: "People behind innovation",
     ...aboutContent.team,
   },
 ]
@@ -82,8 +85,8 @@ const leadership = [
     clearance: 'L1',
     bio: 'What financial function and planning they oversee.',
     stat: {
-      label: 'Years in finance',
-      value: '15',
+      label: 'Years of Experience',
+      value: '4',
     },
     image: '/images/portfolio/swetha.jpeg',
     email: 'cfo@example.com',
@@ -98,8 +101,8 @@ const leadership = [
     clearance: 'L1',
     bio: 'What operational systems and teams they are responsible for.',
     stat: {
-      label: 'Team members',
-      value: '40+',
+      label: 'Years of Experience',
+      value: '4',
     },
     image: '/images/portfolio/akash.jpeg',
     email: 'coo@example.com',
@@ -114,8 +117,8 @@ const leadership = [
     clearance: 'L1',
     bio: 'What they run day-to-day and what they own across the business.',
     stat: {
-      label: 'Client accounts',
-      value: '30+',
+      label: 'Years of Experience',
+      value: '4',
     },
     image: '/images/portfolio/hariharan.jpeg',
     email: 'md@example.com',
@@ -127,12 +130,11 @@ const leadership = [
     id: 'emp-01',
     reportsTo: 'founder',
     name: 'TamilNangai',
-    title: 'Software Development Intern',
+    title: 'FullStack Developer',
     clearance: 'L2',
-    bio: 'Working with the development team to build practical digital products and gain hands-on experience in modern software development.',
-    stat: {
-      label: 'Focus',
-      value: 'Development',
+    bio: 'Building responsive websites with modern web technologies.', stat: {
+      label: 'Years of Experience',
+      value: '2',
     },
     image: '/images/portfolio/tamil.jpeg',
     email: 'intern1@example.com',
@@ -144,14 +146,14 @@ const leadership = [
     id: 'emp-02',
     reportsTo: 'founder',
     name: 'Atchayasri',
-    title: 'UI/UX Design Intern',
+    title: 'Android Developer',
     clearance: 'L2',
-    bio: 'Exploring user experience, interface design and creative problem-solving while contributing to real-world projects.',
+    bio: 'Building innovative Android apps with modern mobile technologies.',
     stat: {
-      label: 'Focus',
-      value: 'Design',
+      label: 'Years of Experience',
+      value: '2',
     },
-    image: '/images/portfolio/atchu.jpeg',
+    image: '/images/portfolio/atchayasri.jpeg',
     email: 'intern2@example.com',
     linkedin: '#',
   },
@@ -1355,7 +1357,7 @@ function OrbitalCore({
           />
 
           <img
-            src="/images/portfolio/logo.webp"
+            src="/images/portfolio/logo.png"
             alt="DESFLYER"
             className="
               relative
@@ -1499,6 +1501,10 @@ export default function About() {
 
   const activeCard = cards[active]
 
+  // Desktop section-by-section scrolling for the About page.
+  // Tall sections remain normally scrollable until their content reaches an edge.
+
+
   return (
     <>
       <Seo
@@ -1511,6 +1517,7 @@ export default function About() {
       ================================================================= */}
 
       <section
+        id="about-hero"
         ref={heroRef}
         className="
     relative
@@ -2048,6 +2055,7 @@ export default function About() {
       ================================================================= */}
 
       <section
+        id="about-core"
         className="
   relative
   overflow-hidden
@@ -2565,18 +2573,19 @@ sm:gap-5
                     />
 
                     <div className="relative">
-                      <div className="mb-2 flex items-center gap-3 sm:mb-3">                        <motion.span
-                        className="h-px bg-signal"
-                        animate={{
-                          width: [30, 55, 30],
-                          opacity: [0.5, 1, 0.5],
-                        }}
-                        transition={{
-                          duration: 3,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                      />
+                      <div className="mb-2 flex items-center gap-3 sm:mb-3">
+                        <motion.span
+                          className="h-px bg-signal"
+                          animate={{
+                            width: [30, 55, 30],
+                            opacity: [0.5, 1, 0.5],
+                          }}
+                          transition={{
+                            duration: 3,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                        />
 
                         <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-signal sm:text-[9px]">
                           0{active + 1} / 03
@@ -2605,30 +2614,31 @@ leading-5
 sm:mt-3
 sm:leading-6
               text-[var(--fg)]/55
-        
+         items-center justify-center 
             "
                       >
                         {activeCard.body}
                       </p>
 
-                      <div className="mt-3 flex items-center gap-3 sm:mt-4">                        <div className="flex gap-1">
-                        {[0, 1, 2].map((dot) => (
-                          <motion.span
-                            key={dot}
-                            className="h-1 w-1 rounded-full bg-signal"
-                            animate={{
-                              opacity: [0.2, 1, 0.2],
-                              scale: [0.7, 1.3, 0.7],
-                            }}
-                            transition={{
-                              duration: 1.5,
-                              delay: dot * 0.2,
-                              repeat: Infinity,
-                              ease: "easeInOut",
-                            }}
-                          />
-                        ))}
-                      </div>
+                      <div className="mt-3 flex items-center gap-3 sm:mt-4">
+                        <div className="flex gap-1">
+                          {[0, 1, 2].map((dot) => (
+                            <motion.span
+                              key={dot}
+                              className="h-1 w-1 rounded-full bg-signal"
+                              animate={{
+                                opacity: [0.2, 1, 0.2],
+                                scale: [0.7, 1.3, 0.7],
+                              }}
+                              transition={{
+                                duration: 1.5,
+                                delay: dot * 0.2,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                              }}
+                            />
+                          ))}
+                        </div>
 
                         <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-[var(--fg)]/25 sm:text-[8px]">
                           Active direction
@@ -2698,22 +2708,24 @@ sm:space-y-2
                           duration: 0.25,
                         }}
                         className="
-              group
-              relative
-              flex
-              w-full
-              items-center
-              gap-3
-              overflow-hidden
-              rounded-2xl
-              border
-p-2
-sm:gap-3
-sm:p-3              text-left
-              transition-all
-              duration-300
-             
-            "
+  group
+  relative
+  flex
+  w-full
+  items-center
+  gap-3
+  overflow-hidden
+  rounded-2xl
+  border
+  px-3
+  py-4
+  sm:gap-3
+  sm:px-4
+  sm:py-5
+  text-left
+  transition-all
+  duration-300
+"
                         style={{
                           borderColor: isActive
                             ? "rgba(46,111,255,0.35)"
@@ -2795,8 +2807,8 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                             {card.title}
                           </span>
 
-                          <span className="mt-1 block font-mono text-[7px] uppercase tracking-[0.14em] text-[var(--fg)]/25 sm:text-[8px]">
-                            0{index + 1} / Direction
+                          <span className="mt-1 block text-xs text-[var(--fg)]/40 sm:text-sm">
+                            {card.description}
                           </span>
                         </span>
 
@@ -2806,7 +2818,7 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                             y: isActive ? 0 : 3,
                           }}
                         >
-                          <FiArrowUpRight
+                          <FiArrowRight
                             size={15}
                             className={
                               isActive
@@ -2930,6 +2942,7 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
       ================================================================= */}
 
       <section
+        id="about-leadership"
         className="
           relative
           overflow-hidden
@@ -2989,7 +3002,7 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                 duration: 0.5,
               }}
               className="
-
+-mt-16
                 mb-4
                 flex
                 items-center
@@ -3100,21 +3113,29 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
           <div className="mx-auto max-w-6xl">
 
             <div
-              className="
-      mt-8
-      grid
-      grid-cols-1
-      gap-10
-      sm:mt-14
-      sm:grid-cols-2
-      sm:gap-14
-      lg:mt-0
-      lg:grid-cols-6
-      lg:gap-x-6
-      lg:gap-y-14
-      xl:gap-x-8
-    "
-            >
+  className="
+    mt-8
+    flex
+    w-full
+    gap-6
+    overflow-x-auto
+    overflow-y-hidden
+    scroll-smooth
+    snap-x
+    snap-mandatory
+    touch-pan-x
+    px-2
+    pb-8
+    sm:mt-14
+    sm:gap-8
+    sm:px-4
+    lg:mt-0
+    lg:gap-10
+    lg:pb-12
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden
+  "
+>
               {directReports.map((person, index) => (
                 <motion.div
                   key={person.id}
@@ -3288,334 +3309,17 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
               INTERNS
           =============================================================== */}
 
-          <div className="relative mt-32">
 
-
- <div className=" text-center sm:mb-14">
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 12,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: 0.5,
-                }}
-                className="
-                  mb-4
-                  flex
-                  items-center
-                  justify-center
-                  gap-2
-                  sm:gap-3
-                "
-              >
-                <span className="h-px w-7 bg-signal/60 sm:w-10" />
-
-                <span className="font-mono text-[8px] font-medium uppercase tracking-[0.22em] text-signal sm:text-[9px] sm:tracking-[0.28em]">
-                  Early Talent
-                </span>
-
-                <span className="h-px w-7 bg-signal/60 sm:w-10" />
-              </motion.div>
-
-              <motion.h2
-                initial={{
-                  opacity: 0,
-                  y: 18,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: 0.65,
-                  delay: 0.05,
-                }}
-                className="
-                  font-display
-                  text-3xl
-                  font-semibold
-                  tracking-tight
-                  text-[var(--fg)]
-                  sm:text-4xl
-                  md:text-5xl
-                "
-              >
-                Meet Our{' '}
-                <span className="text-signal">
-                  Interns
-                </span>
-              </motion.h2>
-
-              <motion.p
-                initial={{
-                  opacity: 0,
-                  y: 15,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.12,
-                }}
-                className="
-                  mx-auto
-                  mt-4
-                  max-w-xl
-                  text-sm
-                  leading-6
-                  text-[var(--fg)]/45
-                  sm:leading-7
-                "
-              >
-                The next generation
-                of builders,
-                designers and
-                problem-solvers
-                growing with us.
-              </motion.p>
-            </div>
-
-
-            <div
-              className="
-              relative
-              mx-auto
-              hidden
-              h-20
-              max-w-5xl
-              lg:block
-            "
-            >
-              <div className="absolute left-1/2 top-0 h-10 w-px -translate-x-1/2 bg-gradient-to-b from-signal/50 to-signal/15" />
-
-              <div className="absolute left-[25.66%] right-[25.66%] top-10 h-px bg-gradient-to-r from-transparent via-signal/20 to-transparent" />
-
-              <span className="absolute left-[12.66%] top-[37px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-signal shadow-[0_0_18px_rgba(46,111,255,0.7)]" />
-
-              <span className="absolute left-1/2 top-[37px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-signal shadow-[0_0_18px_rgba(46,111,255,0.7)]" />
-
-              <span className="absolute left-[83.33%] top-[37px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-signal shadow-[0_0_18px_rgba(46,111,255,0.7)]" />
-            </div>
-
-            {/* INTERN CARDS */}
-
-  <div
-  className="
-    mx-auto
-    grid
-    w-full
-    max-w-7xl
-    grid-cols-1
-    justify-items-center
-    gap-y-8
-    sm:grid-cols-2
-    sm:gap-x-8
-    lg:grid-cols-3
-    lg:gap-x-10
-  "
->
-              {interns.map(
-                (person, index) => (
-                  <motion.div
-                    key={person.id}
-                    initial={{
-                      opacity: 0,
-                      y: 35,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    viewport={{
-                      once: true,
-                      margin: '-50px',
-                    }}
-                    transition={{
-                      duration: 0.65,
-                      delay: index * 0.14,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className="
-                      group
-                      flex
-                      flex-col
-                      items-center
-                      text-center
-                    "
-                  >
-                    {/* IMAGE */}
-
-                    <div className="relative">
-                      <div className="pointer-events-none absolute inset-[-12px] rounded-full bg-signal/10 blur-[35px] opacity-0 transition-all duration-500 group-hover:opacity-100" />
-
-                      <motion.div
-                        whileHover={{
-                          y: -7,
-                          scale: 1.04,
-                        }}
-                        transition={{
-                          duration: 0.4,
-                          ease: [0.16, 1, 0.3, 1],
-                        }}
-                        className="
-                          relative
-                          h-32
-                          w-32
-                          overflow-hidden
-                          rounded-full
-                          border
-                          border-signal/20
-                          bg-[var(--bg)]
-                          shadow-[0_15px_45px_rgba(0,0,0,0.08)]
-                          sm:h-40
-                          sm:w-40
-                          md:h-44
-                          md:w-44
-                        "
-                      >
-                        <img
-                          src={person.image}
-                          alt={person.name}
-                          className="
-                            h-full
-                            w-full
-                            object-cover
-                            transition-transform
-                            duration-700
-                            group-hover:scale-110
-                          "
-                          onError={(event) => {
-                            event.currentTarget.style.display =
-                              'none'
-                          }}
-                        />
-
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-signal/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                      </motion.div>
-
-                      {/* STATUS */}
-
-                      <span className="absolute bottom-1 right-2 flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-[var(--bg)] bg-signal shadow-[0_0_16px_rgba(46,111,255,0.5)]">
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
-                      </span>
-                    </div>
-
-                    {/* NUMBER */}
-
-                    <span className="mt-5 font-mono text-[7px] uppercase tracking-[0.2em] text-signal/55">
-                      Intern / 0{index + 1}
-                    </span>
-
-                    {/* NAME */}
-
-                    <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-[var(--fg)] transition-colors duration-300 group-hover:text-signal sm:text-2xl">
-                      {person.name}
-                    </h3>
-
-                    {/* ROLE */}
-
-                    <p className="mt-1.5 text-sm font-medium text-signal">
-                      {person.title}
-                    </p>
-
-                    {/* BIO */}
-
-                    <p className="mt-3 max-w-sm text-[11px] leading-6 text-[var(--fg)]/40 sm:text-[12px]">
-                      {person.bio}
-                    </p>
-
-                    {/* META */}
-
-                    <div className="mt-5 flex items-center gap-3 sm:gap-4">
-                      <div className="text-left">
-                        <span className="block font-display text-sm font-bold text-[var(--fg)] sm:text-base">
-                          {person.stat.value}
-                        </span>
-
-                        <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.15em] text-[var(--fg)]/25">
-                          {person.stat.label}
-                        </span>
-                      </div>
-
-                      <div className="h-7 w-px bg-[var(--border)]" />
-
-                      <div className="flex gap-2">
-                        <a
-                          href={`mailto:${person.email}`}
-                          aria-label={`Email ${person.name}`}
-                          className="
-                            flex
-                            h-8
-                            w-8
-                            items-center
-                            justify-center
-                            rounded-full
-                            border
-                            border-[var(--border)]
-                            text-[var(--fg)]/30
-                            transition-all
-                            duration-300
-                            hover:border-signal/40
-                            hover:bg-signal/10
-                            hover:text-signal
-                          "
-                        >
-                          <FiMail size={12} />
-                        </a>
-
-                        <a
-                          href={person.linkedin}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`LinkedIn ${person.name}`}
-                          className="
-                            flex
-                            h-8
-                            w-8
-                            items-center
-                            justify-center
-                            rounded-full
-                            border
-                            border-[var(--border)]
-                            text-[var(--fg)]/30
-                            transition-all
-                            duration-300
-                            hover:border-signal/40
-                            hover:bg-signal/10
-                            hover:text-signal
-                          "
-                        >
-                          <FiLinkedin size={12} />
-                        </a>
-                      </div>
-                    </div>
-                  </motion.div>
-                )
-              )}
-            </div>
-          </div>
         </div>
       </section>
       {/* ================================================================
           CTA
       ================================================================= */}
-      <CTABand />
+      <section id="about-cta">
+        <CTABand />
+      </section>
+
     </>
   )
 }
+

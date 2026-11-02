@@ -1,61 +1,50 @@
-import { Suspense } from "react";
+
 import { Canvas } from "@react-three/fiber";
 import {
-  ContactShadows,
   Environment,
-  Html,
+  ContactShadows,
   OrbitControls,
-  useGLTF,
 } from "@react-three/drei";
+import RealisticAvatar from "./RealisticAvatar";
 
-function HumanAvatar() {
-  const { scene } = useGLTF("/models/avatar.glb");
-
+export default function AvatarScene({ motion }) {
   return (
-    <primitive
-      object={scene}
-      position={[0, -1.4, 0]}
-      scale={1.7}
-    />
+    <Canvas
+      camera={{ position: [0, 0, 4.5], fov: 35 }}
+      gl={{ antialias: true, alpha: true }}
+      dpr={[1, 2]}
+    >
+      <ambientLight intensity={1.2} />
+
+      <directionalLight
+        position={[3, 5, 4]}
+        intensity={2}
+      />
+
+      <spotLight
+        position={[-3, 3, 2]}
+        intensity={1.5}
+        color="#65D9FF"
+      />
+
+      <Environment preset="studio" />
+
+      <RealisticAvatar motion={motion} />
+
+      <ContactShadows
+        position={[0, -1.5, 0]}
+        opacity={0.35}
+        blur={2}
+        scale={5}
+      />
+
+      <OrbitControls
+        enablePan={false}
+        minDistance={3}
+        maxDistance={6}
+        minPolarAngle={Math.PI / 3}
+        maxPolarAngle={Math.PI / 1.8}
+      />
+    </Canvas>
   );
 }
-
-function LoadingAvatar() {
-  return (
-    <Html center>
-      <div style={{ color: "#9ccaff" }}>Loading avatar…</div>
-    </Html>
-  );
-}
-
-export default function AvatarScene() {
-  return (
-    <div className="ai-avatar-scene">
-      <Canvas camera={{ position: [0, 0.4, 4], fov: 35 }}>
-        <color attach="background" args={["#080d16"]} />
-        <ambientLight intensity={1.4} />
-        <directionalLight position={[2, 4, 3]} intensity={2} />
-
-        <Suspense fallback={<LoadingAvatar />}>
-          <HumanAvatar />
-          <Environment preset="city" />
-          <ContactShadows
-            position={[0, -1.4, 0]}
-            opacity={0.35}
-            scale={5}
-            blur={2}
-          />
-        </Suspense>
-
-        <OrbitControls
-          enablePan={false}
-          minDistance={2.5}
-          maxDistance={6}
-          target={[0, 0, 0]}
-        />
-      </Canvas>
-    </div>
-  );
-}
-
-useGLTF.preload("/models/avatar.glb");

@@ -21,6 +21,7 @@ import {
   FiUpload,
   FiX,
   FiCode,
+  FiUsers,
 } from 'react-icons/fi'
 
 import CTABand from '../../components/sections/CTABand'
@@ -92,43 +93,26 @@ function JobCard({
   onApply,
 }) {
   const cardRef = useRef(null)
-
   const isTouchDevice = useIsTouchDevice()
 
-  const [rotation, setRotation] = useState({
-    x: 0,
-    y: 0,
-  })
+  const [rotation, setRotation] = useState({ x: 0, y: 0 })
+  const [mouse, setMouse] = useState({ x: 50, y: 50 })
 
-  const [mouse, setMouse] = useState({
-    x: 50,
-    y: 50,
-  })
+  const isOpen = String(job.status ?? 'Open').trim().toLowerCase() === 'open'
 
   const handleMouseMove = (event) => {
-    if (isTouchDevice) return
-    if (!cardRef.current) return
+    if (isTouchDevice || !cardRef.current) return
 
-    const rect =
-      cardRef.current.getBoundingClientRect()
-
+    const rect = cardRef.current.getBoundingClientRect()
     const x = event.clientX - rect.left
     const y = event.clientY - rect.top
-
     const centerX = rect.width / 2
     const centerY = rect.height / 2
 
-    const rotateY =
-      ((x - centerX) / centerX) * 5
-
-    const rotateX =
-      ((centerY - y) / centerY) * 5
-
     setRotation({
-      x: rotateX,
-      y: rotateY,
+      x: ((centerY - y) / centerY) * 4,
+      y: ((x - centerX) / centerX) * 4,
     })
-
     setMouse({
       x: (x / rect.width) * 100,
       y: (y / rect.height) * 100,
@@ -136,16 +120,21 @@ function JobCard({
   }
 
   const handleMouseLeave = () => {
-    setRotation({
-      x: 0,
-      y: 0,
-    })
-
-    setMouse({
-      x: 50,
-      y: 50,
-    })
+    setRotation({ x: 0, y: 0 })
+    setMouse({ x: 50, y: 50 })
   }
+
+  const MetaItem = ({ icon: Icon, label, value }) => (
+    <div className="min-w-0">
+      <div className="flex items-center gap-1.5 font-mono text-[7px] uppercase tracking-wider text-[var(--fg)]/35 sm:text-[8px]">
+        <Icon size={10} className="shrink-0 text-signal sm:h-[11px] sm:w-[11px]" />
+        <span className="truncate">{label}</span>
+      </div>
+      <p className="mt-1.5 truncate text-[10px] text-[var(--fg)]/70 sm:mt-2 sm:text-xs">
+        {value || 'Not specified'}
+      </p>
+    </div>
+  )
 
   return (
     <motion.article
@@ -153,420 +142,141 @@ function JobCard({
       variants={fadeUp}
       initial="hidden"
       whileInView="show"
-      viewport={{
-        once: true,
-        amount: 0.1,
-      }}
+      viewport={{ once: true, amount: 0.1 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        perspective: 1200,
-      }}
+      style={{ perspective: 1200 }}
       className="h-full w-full"
     >
       <motion.div
         animate={{
-          rotateX: isTouchDevice
-            ? 0
-            : rotation.x,
-
-          rotateY: isTouchDevice
-            ? 0
-            : rotation.y,
+          rotateX: isTouchDevice ? 0 : rotation.x,
+          rotateY: isTouchDevice ? 0 : rotation.y,
         }}
-        transition={{
-          type: 'spring',
-          stiffness: 180,
-          damping: 22,
-        }}
-        style={{
-          transformStyle: 'preserve-3d',
-        }}
+        transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+        style={{ transformStyle: 'preserve-3d' }}
         className={`
-          group
-          relative
-          flex
-          h-full
-          min-h-[330px]
-          flex-col
-          overflow-hidden
-          rounded-[22px]
-          border
-          p-5
-          transition-colors
-          duration-500
-
-          sm:min-h-[340px]
-          sm:rounded-[26px]
-          sm:p-6
-
-          lg:min-h-[360px]
-          lg:rounded-[30px]
-          lg:p-8
-
-          ${active
-            ? 'border-signal/50 bg-[var(--card)]'
-            : 'border-[var(--border)] bg-[var(--card)]/70'
-          }
+          group relative flex h-full min-h-[390px] flex-col overflow-hidden
+          rounded-[22px] border bg-[var(--card)] p-5
+          shadow-[0_25px_70px_-45px_rgba(46,111,255,0.5)]
+          transition-colors duration-300 sm:min-h-[410px] sm:rounded-[28px] sm:p-7
+          lg:rounded-[30px] lg:p-8
+          md:hover:-translate-y-1
+          ${active ? 'border-signal/50' : 'border-[var(--border)]'}
         `}
       >
-        {/* CURSOR GLOW */}
-
         {!isTouchDevice && (
           <motion.div
-            animate={{
-              left: `${mouse.x}%`,
-              top: `${mouse.y}%`,
-            }}
-            transition={{
-              type: 'spring',
-              stiffness: 100,
-              damping: 25,
-            }}
-            className="
-              pointer-events-none
-              absolute
-              h-40
-              w-40
-              -translate-x-1/2
-              -translate-y-1/2
-              rounded-full
-              bg-signal/10
-              blur-[60px]
-
-              sm:h-48
-              sm:w-48
-
-              lg:h-56
-              lg:w-56
-              lg:blur-[70px]
-            "
+            animate={{ left: `${mouse.x}%`, top: `${mouse.y}%` }}
+            transition={{ type: 'spring', stiffness: 100, damping: 25 }}
+            className="pointer-events-none absolute h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/10 blur-[60px] sm:h-48 sm:w-48 lg:h-56 lg:w-56"
           />
         )}
 
-        {/* GRID */}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--fg)_1px,transparent_1px),linear-gradient(90deg,var(--fg)_1px,transparent_1px)] bg-[size:32px_32px] opacity-[0.035]" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-signal/10 blur-[70px]" />
 
-        <div
-          className="
-            pointer-events-none
-            absolute
-            inset-0
-            bg-[linear-gradient(var(--fg)_1px,transparent_1px),linear-gradient(90deg,var(--fg)_1px,transparent_1px)]
-            bg-[size:28px_28px]
-            opacity-[0.035]
-
-            sm:bg-[size:32px_32px]
-            sm:opacity-[0.045]
-          "
-        />
-
-        {/* NUMBER */}
-
-        <div
-          className="
-            absolute
-            right-4
-            top-4
-            flex
-            h-9
-            w-9
-            items-center
-            justify-center
-            rounded-lg
-            border
-            border-signal/20
-            bg-signal/5
-            font-mono
-            text-[10px]
-            text-signal
-
-            sm:right-5
-            sm:top-5
-            sm:h-10
-            sm:w-10
-
-            lg:right-6
-            lg:top-6
-            lg:h-11
-            lg:w-11
-          "
-        >
-          {String(index + 1).padStart(2, '0')}
-        </div>
-
-        {/* ICON */}
-
-        <motion.div
-          animate={{
-            y: [0, -4, 0],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="
-            relative
-            flex
-            h-12
-            w-12
-            items-center
-            justify-center
-            rounded-xl
-            border
-            border-signal/25
-            bg-signal/10
-            text-signal
-
-            sm:h-14
-            sm:w-14
-            sm:rounded-2xl
-          "
-        >
-          <FiLayers
-            size={20}
-            className="sm:h-[22px] sm:w-[22px]"
-          />
-
-          <span
-            className="
-              absolute
-              -inset-1
-              rounded-xl
-              border
-              border-signal/10
-
-              sm:rounded-2xl
-            "
-          />
-        </motion.div>
-
-        {/* CONTENT */}
-
-        <div
-          className="
-            relative
-            z-10
-            mt-6
-
-            sm:mt-7
-
-            lg:mt-8
-          "
-        >
-          <div
-            className="
-              flex
-              flex-wrap
-              items-center
-              gap-x-3
-              gap-y-2
-              font-mono
-              text-[9px]
-              uppercase
-              tracking-[0.12em]
-              text-[var(--fg)]/40
-
-              sm:text-[10px]
-              sm:tracking-[0.15em]
-            "
-          >
-            <span className="flex items-center gap-1.5">
-              <FiBriefcase
-                size={11}
-                className="text-signal sm:h-3 sm:w-3"
-              />
-
-              <span className="max-w-[130px] truncate sm:max-w-none">
-                {job.department}
-              </span>
+        <div className="relative z-10 flex h-full flex-col">
+          {/* STATUS + CARD NUMBER */}
+          <div className="flex items-start justify-between gap-3">
+            <span
+              className={`
+                inline-flex items-center gap-2 rounded-full border px-3 py-1.5
+                font-mono text-[8px] uppercase tracking-wider sm:text-[9px]
+                ${isOpen
+                  ? 'border-emerald-400/20 bg-emerald-400/[0.07] text-emerald-400'
+                  : 'border-white/10 bg-white/[0.03] text-[var(--fg)]/45'}
+              `}
+            >
+              <span className={`h-1.5 w-1.5 rounded-full ${isOpen ? 'animate-pulse bg-emerald-400' : 'bg-white/30'}`} />
+              {String(job.status ?? 'Open').trim()}
             </span>
 
-            <span className="flex items-center gap-1.5">
-              <FiMapPin
-                size={11}
-                className="text-signal sm:h-3 sm:w-3"
-              />
-
-              <span className="max-w-[130px] truncate sm:max-w-none">
-                {job.location}
-              </span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-signal/20 bg-signal/5 font-mono text-[10px] text-signal sm:h-10 sm:w-10">
+              {String(index + 1).padStart(2, '0')}
             </span>
           </div>
 
-          <h3
-            className="
-              mt-4
-              max-w-lg
-              font-display
-              text-xl
-              font-bold
-              leading-tight
-              text-[var(--fg)]
-              transition-colors
-              duration-300
-              group-hover:text-signal
-
-              sm:mt-5
-              sm:text-2xl
-
-              lg:text-3xl
-            "
+          {/* ICON */}
+          <motion.div
+            animate={{ y: [0, -4, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            className="relative mt-5 flex h-12 w-12 items-center justify-center rounded-xl border border-signal/25 bg-signal/10 text-signal sm:mt-6 sm:h-14 sm:w-14 sm:rounded-2xl"
           >
-            {job.title}
-          </h3>
+            <FiLayers size={21} className="sm:h-[23px] sm:w-[23px]" />
+            <span className="absolute -inset-1 rounded-xl border border-signal/10 sm:rounded-2xl" />
+          </motion.div>
 
-          <p
-            className="
-              mt-3
-              max-w-xl
-              text-sm
-              leading-6
-              text-[var(--fg)]/55
-
-              sm:mt-4
-              sm:leading-7
-            "
-          >
-            {job.description}
-          </p>
-        </div>
-
-        {/* BOTTOM */}
-
-        <div
-          className="
-            relative
-            z-10
-            mt-auto
-            pt-6
-
-            sm:pt-8
-          "
-        >
-          <div
-            className="
-              mb-5
-              h-px
-              w-full
-              bg-gradient-to-r
-              from-signal/30
-              via-[var(--border)]
-              to-transparent
-
-              sm:mb-6
-            "
-          />
-
-          <div
-            className="
-              flex
-              flex-col
-              gap-4
-
-              sm:flex-row
-              sm:items-center
-              sm:justify-between
-            "
-          >
-            <div>
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-2
-                  font-mono
-                  text-[8px]
-                  uppercase
-                  tracking-[0.15em]
-                  text-[var(--fg)]/30
-
-                  sm:text-[9px]
-                "
-              >
-                <FiClock size={11} />
-
-                Employment
-              </div>
-
-              <div
-                className="
-                  mt-1
-                  text-sm
-                  font-medium
-                  text-[var(--fg)]/70
-                "
-              >
-                {job.employmentType}
-              </div>
+          {/* ROLE DETAILS */}
+          <div className="mt-5 sm:mt-6">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[var(--fg)]/45 sm:text-[9px] sm:tracking-[0.15em]">
+              <span className="flex min-w-0 items-center gap-1.5">
+                <FiBriefcase size={11} className="shrink-0 text-signal" />
+                <span className="max-w-[150px] truncate">{job.department || 'Technology'}</span>
+              </span>
+              <span className="flex min-w-0 items-center gap-1.5">
+                <FiMapPin size={11} className="shrink-0 text-signal" />
+                <span className="max-w-[150px] truncate">{job.location || 'Hybrid'}</span>
+              </span>
             </div>
 
-            {/* APPLY */}
+            <h3 className="mt-3 font-display text-xl font-bold leading-tight text-[var(--fg)] transition-colors duration-300 group-hover:text-signal sm:mt-4 sm:text-2xl lg:text-3xl">
+              {job.title}
+            </h3>
 
-            <button
-              type="button"
-              onClick={() => onApply(job)}
-              className="
-                group/button
-                inline-flex
-                w-full
-                items-center
-                justify-center
-                gap-2.5
-                rounded-full
-                bg-signal
-                px-5
-                py-3
-                text-sm
-                font-semibold
-                text-white
-                shadow-[0_12px_35px_rgba(46,111,255,0.25)]
-                transition-all
-                duration-300
-                hover:-translate-y-0.5
-                hover:shadow-[0_18px_45px_rgba(46,111,255,0.35)]
+            <p className="mt-3 text-[13px] leading-6 text-[var(--fg)]/55 sm:mt-4 sm:text-sm sm:leading-7">
+              {job.description || 'Join the DesFlyer team and help us build thoughtful digital products and experiences.'}
+            </p>
+          </div>
 
-                sm:w-auto
-              "
-            >
-              Apply
+          {/* ROLE METADATA */}
+          <div className="mt-auto pt-6 sm:pt-7">
+            <div className="mb-4 h-px bg-[var(--border)] sm:mb-5" />
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <MetaItem icon={FiClock} label="Duration" value={job.duration || job.employmentType || 'Flexible'} />
+              <MetaItem icon={FiUsers} label="Openings" value={job.openings || 'Multiple'} />
+              <MetaItem icon={FiZap} label="Work mode" value={job.workMode || job.location || 'Hybrid'} />
+            </div>
 
-              <FiArrowUpRight
-                size={16}
-                className="
-                  transition-transform
-                  duration-300
-                  group-hover/button:translate-x-0.5
-                  group-hover/button:-translate-y-0.5
-                "
-              />
-            </button>
+            <div className="mt-5 flex flex-col gap-3 border-t border-[var(--border)]/80 pt-4 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:pt-5">
+              <div className="min-w-0">
+                <p className="font-mono text-[8px] uppercase tracking-[0.15em] text-[var(--fg)]/35 sm:text-[9px]">
+                  Employment type
+                </p>
+                <p className="mt-1 text-sm font-medium text-[var(--fg)]/75">
+                  {job.employmentType || 'Full-time'}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                disabled={!isOpen}
+                onClick={() => isOpen && onApply(job)}
+                className={`
+                  group/button inline-flex w-full items-center justify-center gap-2.5
+                  rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300
+                  sm:w-auto
+                  ${isOpen
+                    ? 'bg-signal text-white shadow-[0_12px_35px_rgba(46,111,255,0.25)] hover:-translate-y-0.5 hover:shadow-[0_18px_45px_rgba(46,111,255,0.35)]'
+                    : 'cursor-not-allowed border border-[var(--border)] bg-white/5 text-[var(--fg)]/35'}
+                `}
+              >
+                {isOpen ? 'Apply for Job' : 'Applications Closed'}
+                {isOpen && (
+                  <FiArrowUpRight
+                    size={16}
+                    className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
+                  />
+                )}
+              </button>
+            </div>
           </div>
         </div>
-
-        {/* ACTIVE INDICATOR */}
 
         <motion.div
           initial={false}
-          animate={{
-            opacity: active ? 1 : 0,
-            scaleX: active ? 1 : 0,
-          }}
-          className="
-            absolute
-            bottom-0
-            left-5
-            right-5
-            h-[2px]
-            origin-left
-            bg-signal
-
-            sm:left-6
-            sm:right-6
-
-            lg:left-8
-            lg:right-8
-          "
+          animate={{ opacity: active ? 1 : 0, scaleX: active ? 1 : 0 }}
+          className="absolute bottom-0 left-5 right-5 h-[2px] origin-left bg-signal sm:left-7 sm:right-7 lg:left-8 lg:right-8"
         />
       </motion.div>
     </motion.article>
@@ -2477,9 +2187,9 @@ function ApplicationSection({
 export default function JobsPage() {
   const allOpenings = useJobOpenings()
 
-  const jobs = allOpenings.filter(
-    (opening) => opening.status === 'Open'
-  )
+  // Display every job opening, including closed roles.
+  // JobCard disables applications automatically when status is not Open.
+  const jobs = allOpenings
 
   const [selectedJob, setSelectedJob] =
     useState(null)
@@ -3291,7 +3001,6 @@ export default function JobsPage() {
         className="
           px-4
           pb-12
-          pt-40
 
           sm:px-6
           sm:pb-16
@@ -3476,10 +3185,11 @@ export default function JobsPage() {
                 grid
                 grid-cols-1
                 gap-5
-
+                sm:grid-cols-2
                 sm:gap-6
-
-                lg:grid-cols-2
+                lg:grid-cols-3
+                xl:gap-7
+                auto-rows-fr
               "
             >
               {jobs.map(

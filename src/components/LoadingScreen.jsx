@@ -12,7 +12,7 @@ export default function LoadingScreen({ onComplete }) {
   useEffect(() => {
     const wordTimer = setInterval(() => {
       setActiveWord((current) => (current + 1) % words.length)
-    }, 850)
+    }, 950)
 
     const exitTimer = setTimeout(() => {
       setExiting(true)

@@ -16,20 +16,37 @@ import {
 } from "../data/products";
 
 /* =========================================================
-   COMING SOON IMAGES
+   PRODUCT IMAGES
+   Keep this array in the same order as the products array
+   in src/data/products.js. Each product uses its own image.
 ========================================================= */
 
-const comingSoonImages = [
-  "/images/portfolio/job.webp",
-  "/images/portfolio/job.webp",
-  "/images/portfolio/job.webp",
+const productImages = [
+  "/images/portfolio/chatbot.webp",
+  "/images/portfolio/screenshot.webp",
+  "/images/portfolio/study.webp",
+  "/images/portfolio/freelance.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
+  "/images/portfolio/logo.webp",
 ];
 
 /* =========================================================
    SHIPPED PRODUCT CARD
 ========================================================= */
 
-function ProductCard({ product, index }) {
+function ProductCard({ product, index, image }) {
   return (
     <motion.div
       layout
@@ -170,9 +187,9 @@ function ProductCard({ product, index }) {
           }}
         />
 
-        {product.image && (
+        {image && (
           <motion.img
-            src={product.image}
+            src={image}
             alt={`${product.name} logo`}
             loading="lazy"
             className="
@@ -811,7 +828,7 @@ export default function Products() {
 
   const [selectedMystery, setSelectedMystery] =
     useState(null);
-
+const [showAllProducts, setShowAllProducts] = useState(false);
   /* =======================================================
      SEPARATE SHIPPED PRODUCTS
   ======================================================= */
@@ -849,7 +866,9 @@ export default function Products() {
     category,
     availableProducts,
   ]);
-
+const displayedProducts = showAllProducts
+  ? filteredProducts
+  : filteredProducts.slice(0, 9);
   return (
     <>
       <Seo />
@@ -2170,47 +2189,89 @@ export default function Products() {
 
           {/* GRAND PRODUCT GRID */}
 
-          {filteredProducts.length > 0 ? (
-            <motion.div
-              layout
-              className="
-                grid
-                min-w-0
-                grid-cols-1
-                gap-5
-                sm:grid-cols-2
-                sm:gap-6
-                lg:grid-cols-3
-                lg:gap-7
-                xl:gap-8
-              "
-            >
-              <AnimatePresence mode="popLayout">
-                {filteredProducts.map(
-                  (product, index) => (
-                    <ProductCard
-                      key={product.slug}
-                      product={product}
-                      index={index}
-                    />
-                  )
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-[var(--border)] p-8 text-center sm:p-12">
-              <p
-                className="text-sm sm:text-base"
-                style={{
-                  color: "var(--fg)",
-                  opacity: 0.5,
-                }}
-              >
-                No products found in this
-                category.
-              </p>
-            </div>
-          )}
+          {/* GRAND PRODUCT GRID */}
+
+
+{/* =====================================================
+    GRAND PRODUCT GRID
+====================================================== */}
+
+{filteredProducts.length > 0 ? (
+  <>
+    {/* PRODUCT CARDS GRID */}
+
+    <motion.div
+      layout
+      className="
+        grid
+        min-w-0
+        grid-cols-1
+        gap-5
+        sm:grid-cols-2
+        sm:gap-6
+        lg:grid-cols-3
+        lg:gap-7
+        xl:gap-8
+      "
+    >
+      <AnimatePresence mode="popLayout">
+        {displayedProducts.map((product, index) => (
+          <ProductCard
+            key={product.slug}
+            product={product}
+            index={index}
+            image={productImages[products.indexOf(product)]}
+          />
+        ))}
+      </AnimatePresence>
+    </motion.div>
+
+    {/* VIEW ALL / SHOW LESS BELOW THE CARDS */}
+
+    {filteredProducts.length > 9 && (
+      <div className="mt-5 flex w-full justify-center">
+        <button
+          type="button"
+          onClick={() => setShowAllProducts((prev) => !prev)}
+          className="
+            inline-flex
+            items-center
+            justify-center
+            p-0
+            text-sm
+            leading-5
+            text-cyan-400
+            transition-colors
+            duration-300
+            hover:text-cyan-300
+            focus-visible:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-cyan-400
+            focus-visible:ring-offset-4
+            focus-visible:ring-offset-[var(--bg)]
+          "
+        >
+          {showAllProducts
+            ? "Show Less ↑"
+            : "View All Products ↓"}
+        </button>
+      </div>
+    )}
+  </>
+) : (
+  <div className="rounded-2xl border border-dashed border-[var(--border)] p-8 text-center sm:p-12">
+    <p
+      className="text-sm sm:text-base"
+      style={{
+        color: "var(--fg)",
+        opacity: 0.5,
+      }}
+    >
+      No products found in this category.
+    </p>
+  </div>
+)}
+
         </div>
       </section>
 
@@ -2319,7 +2380,7 @@ export default function Products() {
                     key={product.slug}
                     product={product}
                     index={index}
-                    image={comingSoonImages[index]}
+                    image={productImages[products.indexOf(product)]}
                     onGuess={setSelectedMystery}
                   />
                 ))}
