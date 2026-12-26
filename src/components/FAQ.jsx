@@ -127,7 +127,10 @@ const visibleRightItems = items.slice(3, 6)
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-5 text-center font-display text-[clamp(2rem,4vw,3rem)] font-bold text-[var(--fg)]"
+                          style={{fontFamily: '"Iceberg", sans-serif'}}
+          // className="mt-5 text-center font-display text-[clamp(2rem,4vw,3rem)] font-bold text-[var(--fg)]"
+                        className="mt-5 text-center font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
+
         >
           {title}
         </motion.h2>
@@ -137,7 +140,7 @@ const visibleRightItems = items.slice(3, 6)
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-4 w-full text-center text-sm leading-relaxed text-[var(--fg)] opacity-60 sm:text-base"
+          className="mt-4 w-full text-center text-sm leading-relaxed text-[var(--fg)] opacity-60 sm:text-base font-mono"
         >
           Great digital experiences start with the right questions.
           Find the answers you need and see how we turn complex ideas into
@@ -162,6 +165,7 @@ const visibleRightItems = items.slice(3, 6)
                   animationId={animationId}
                   onClick={() => handleQuestionClick(index)}
                   side="left"
+                  
                 />
               )
             })}
@@ -214,6 +218,8 @@ const visibleRightItems = items.slice(3, 6)
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 12 }}
                   transition={{ duration: 0.3 }}
+                                  style={{fontFamily: '"Iceberg", sans-serif'}}
+
                   className="mt-3 text-base leading-relaxed text-white sm:text-xl"
                 >
                   &gt; {current?.q ?? ''}

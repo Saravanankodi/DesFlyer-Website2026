@@ -12,7 +12,7 @@ export const services = [
     slug: 'custom-software-development',
     title: 'Custom Software Development',
     icon: 'FiCode',
-    body: 'We develop custom software and mobile applications for Android and iOS, combining intuitive design, reliable performance, and secure functionality to bring your ideas to life with scalable solutions tailored to your needs.',
+    body: 'We build fast, modern and responsive websites that look great on every screen, combining clean code, smooth motion and solid SEO basics so that people can find you easily and stay longer, whether you need a simple landing page or a full web application that we plan, design, build and support as your business grows.',
     benefits: [
       'Tailored to your exact workflow',
       'Built to scale as you grow',
@@ -28,7 +28,7 @@ export const services = [
     slug: 'mobile-app-development',
     title: 'Mobile App Development',
     icon: 'FiSmartphone',
-    body: 'We develop intuitive, secure, and feature-rich mobile applications for Android and iOS, combining seamless performance and user-friendly design to turn your ideas into reliable digital experiences.',
+    body: 'We design and develop mobile apps that feel simple from the very first tap, planning the user journey, building for both Android and iOS, testing on real devices and handling the store launch, and then continuing to fix, refine and improve your app after release so that it stays quick, stable and useful for your customers.',
     benefits: [
       'Native-quality performance',
       'Android & iOS from one codebase',
@@ -42,7 +42,7 @@ export const services = [
     slug: 'web-development',
     title: 'Web Development',
     icon: 'FiGlobe',
-    body: 'We create responsive, modern, and high-performance websites tailored to your needs, delivering seamless user experiences, reliable functionality, and scalable solutions for individuals, startups, and organizations.',
+    body: 'We create thoughtful interfaces by studying how your users think, mapping their journeys and sketching the key screens before any code is written, then sharing clickable prototypes so you can try ideas early and give feedback, resulting in a clear, consistent design that is easy to learn, pleasant to use and true to your brand.',
     benefits: [
       'Fully responsive, every device',
       'Fast load times by default',
@@ -56,7 +56,7 @@ export const services = [
     slug: 'database-management',
     title: 'Data Base Management',
     icon: 'FiDatabase',
-    body: 'We provide reliable database management solutions to organize, secure, and maintain your data efficiently, ensuring data integrity, optimized performance, and seamless access whenever you need it.',
+    body: 'We help your brand reach the right people at the right time by combining search optimisation, paid advertising, social media and useful content, tracking what works, dropping what does not and reporting progress in plain language, so that every part of your budget goes where it can make a real difference to your growth.',
     benefits: [
       'Secure by design',
       'Scales with your data growth',

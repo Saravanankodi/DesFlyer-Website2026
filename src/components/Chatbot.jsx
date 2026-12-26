@@ -20,13 +20,35 @@ export default function Chatbot() {
   const [typing, setTyping] = useState(false)
   const scrollRef = useRef(null)
   const navigate = useNavigate()
+  useEffect(() => {
+    const handleOpenChat = (event) => {
+      if (event.detail?.source === 'hero') {
+        setOpen(true)
+      }
+    }
 
+    window.addEventListener('open-chat', handleOpenChat)
+
+    return () => {
+      window.removeEventListener('open-chat', handleOpenChat)
+    }
+  }, [])
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight
     }
   }, [messages, typing])
+  useEffect(() => {
+    const handleOpenChat = () => {
+      setOpen(true);
+    };
 
+    window.addEventListener("open-chat", handleOpenChat);
+
+    return () => {
+      window.removeEventListener("open-chat", handleOpenChat);
+    };
+  }, []);
   function send(text) {
     const clean = text.trim()
     if (!clean) return
@@ -92,7 +114,7 @@ export default function Chatbot() {
               {messages.map((m, i) => (
                 <div key={i} className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
                   <div
-                    className={`max-w-[85%] rounded-xl px-4 py-2.5 text-sm whitespace-pre-line leading-relaxed ${ m.role === 'user' ? 'bg-signal text-white rounded-br-sm' : 'bg-[var(--surface-2)] text-[var(--fg)] rounded-bl-sm' }`}
+                    className={`max-w-[85%] rounded-xl px-4 py-2.5 text-sm whitespace-pre-line leading-relaxed ${m.role === 'user' ? 'bg-signal text-white rounded-br-sm' : 'bg-[var(--surface-2)] text-[var(--fg)] rounded-bl-sm'}`}
                   >
                     {m.text}
                   </div>

@@ -83,7 +83,7 @@ const leadership = [
     name: 'Swetha',
     title: 'Chief Financial Officer',
     clearance: 'L1',
-    bio: 'What financial function and planning they oversee.',
+    bio: 'What financial functions, strategic planning, and budget management they oversee.',
     stat: {
       label: 'Years of Experience',
       value: '4',
@@ -1508,6 +1508,7 @@ export default function About() {
   return (
     <>
       <Seo
+
         title="About"
         description={aboutContent.intro}
       />
@@ -1633,7 +1634,7 @@ export default function About() {
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="
-          mb-5
+          mb-4
           flex
           justify-center
           sm:mb-6
@@ -1650,11 +1651,10 @@ export default function About() {
             <RevealHeading
               text={aboutContent.heading}
               className="
+              font-thin
           mx-auto
           max-w-4xl
-          font-display
           text-[42px]
-          font-black
           leading-[0.92]
           text-white
           drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]
@@ -1663,7 +1663,10 @@ export default function About() {
           lg:mx-0
           lg:text-[64px]
           xl:text-[70px]
+          font-iceberg
         "
+            // style={{ fontFamily: '"Iceberg", sans-serif' }}
+
             />
 
             {/* SIGNAL LINE */}
@@ -1684,7 +1687,7 @@ export default function About() {
               }}
               className="
           mx-auto
-          mt-6
+          mt-4
           h-[2px]
           rounded-full
           bg-signal
@@ -1724,7 +1727,9 @@ export default function About() {
           lg:mx-0
           lg:text-lg
           lg:leading-8
+          font-mono
         "
+
             >
               {aboutContent.intro}
             </motion.p>
@@ -2365,19 +2370,20 @@ export default function About() {
 
           {/* SECTION HEADING */}
 
-          <div className="mb-4 flex flex-col items-center text-center sm:mb-7">            <motion.div
-            initial={{
-              opacity: 0,
-              y: 10,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            className="
+          <div className="mb-4 flex flex-col items-center text-center sm:mb-7">
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 10,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              className="
                 mb-2
                 flex
                 items-center
@@ -2391,26 +2397,26 @@ export default function About() {
                 sm:text-[9px]
                 sm:tracking-[0.22em]
               "
-          >
-            <motion.span
-              animate={{
-                scale: [1, 1.5, 1],
-                opacity: [0.5, 1, 0.5],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
             >
-              <FiZap
-                className="text-signal"
-                size={11}
-              />
-            </motion.span>
+              <motion.span
+                animate={{
+                  scale: [1, 1.5, 1],
+                  opacity: [0.5, 1, 0.5],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              >
+                <FiZap
+                  className="text-signal"
+                  size={11}
+                />
+              </motion.span>
 
-            DESFLYER CORE SYSTEM
-          </motion.div>
+              DESFLYER CORE SYSTEM
+            </motion.div>
 
             <motion.h2
               initial={{
@@ -2456,7 +2462,9 @@ export default function About() {
                 }}
               />
 
-              <span className="relative">
+              <span className="relative font-thin"
+                style={{ fontFamily: '"Iceberg", sans-serif' }}
+              >
                 What drives us
               </span>
             </motion.h2>
@@ -2508,7 +2516,10 @@ sm:gap-5
     lg:gap-6
     xl:grid-cols-[minmax(0,1fr)_500px_minmax(0,1fr)]
     xl:gap-8
+    font-thin
   "
+              style={{ fontFamily: '"Iceberg", sans-serif' }}
+
             >
               {/* ==========================================================
       DESCRIPTION
@@ -2518,9 +2529,11 @@ sm:gap-5
 
               <div
                 className="
-      order-1
-      lg:order-2
-    "
+    order-1
+    lg:order-2
+    font-mono
+    text-center
+  "
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -2544,23 +2557,24 @@ sm:gap-5
                       duration: 0.4,
                     }}
                     className="
-          relative
-          mx-auto
-          w-full
-          max-w-sm
-          px-1
-          sm:px-0
-        "
+        relative
+        mx-auto
+        w-full
+        max-w-sm
+        px-1
+        text-center
+        sm:px-0
+      "
                   >
                     <motion.div
                       className="
-            pointer-events-none
-            absolute
-            -inset-10
-            rounded-[40px]
-            bg-signal/[0.035]
-            blur-[60px]
-          "
+          pointer-events-none
+          absolute
+          -inset-10
+          rounded-[40px]
+          bg-signal/[0.035]
+          blur-[60px]
+        "
                       animate={{
                         opacity: [0.25, 0.55, 0.25],
                         scale: [0.95, 1.05, 0.95],
@@ -2572,8 +2586,8 @@ sm:gap-5
                       }}
                     />
 
-                    <div className="relative">
-                      <div className="mb-2 flex items-center gap-3 sm:mb-3">
+                    <div className="relative flex flex-col items-center">
+                      <div className="mb-2 flex items-center justify-center gap-3 sm:mb-3">
                         <motion.span
                           className="h-px bg-signal"
                           animate={{
@@ -2594,14 +2608,15 @@ sm:gap-5
 
                       <h3
                         className="
-              font-display
-              text-2xl
-              font-semibold
-              tracking-tight
-              text-[var(--fg)]
-              sm:text-3xl
-              md:text-4xl
-            "
+            font-display
+            text-2xl
+            font-thin
+            tracking-tight
+            text-[var(--fg)]
+            sm:text-3xl
+            md:text-4xl
+          "
+                        style={{ fontFamily: '"Iceberg", sans-serif' }}
                       >
                         {activeCard.title}
                       </h3>
@@ -2609,18 +2624,17 @@ sm:gap-5
                       <p
                         className="
             mt-2
-text-sm
-leading-5
-sm:mt-3
-sm:leading-6
-              text-[var(--fg)]/55
-         items-center justify-center 
-            "
+            text-sm
+            leading-5
+            text-[var(--fg)]/55
+            sm:mt-3
+            sm:leading-6
+          "
                       >
                         {activeCard.body}
                       </p>
 
-                      <div className="mt-3 flex items-center gap-3 sm:mt-4">
+                      <div className="mt-3 flex items-center justify-center gap-3 sm:mt-4">
                         <div className="flex gap-1">
                           {[0, 1, 2].map((dot) => (
                             <motion.span
@@ -3036,16 +3050,10 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                 duration: 0.65,
                 delay: 0.05,
               }}
-              className="
-                font-display
-                text-3xl
-                font-semibold
-                tracking-tight
-                text-[var(--fg)]
-                sm:text-4xl
-                md:text-5xl
-                lg:text-6xl
-              "
+                          className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
+
+              style={{ fontFamily: '"Iceberg", sans-serif' }}
+
             >
               Meet Our{' '}
               <span className="text-signal">
@@ -3113,29 +3121,27 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
           <div className="mx-auto max-w-6xl">
 
             <div
-  className="
+              className="
     mt-8
-    flex
+    grid
     w-full
-    gap-6
-    overflow-x-auto
-    overflow-y-hidden
-    scroll-smooth
-    snap-x
-    snap-mandatory
-    touch-pan-x
+    grid-cols-1
+    gap-x-8
+    gap-y-12
     px-2
     pb-8
     sm:mt-14
-    sm:gap-8
+    sm:grid-cols-2
+    sm:gap-x-6
+    sm:gap-y-14
     sm:px-4
     lg:mt-0
-    lg:gap-10
+    lg:grid-cols-6
+    lg:gap-x-8
+    lg:gap-y-16
     lg:pb-12
-    [scrollbar-width:none]
-    [&::-webkit-scrollbar]:hidden
   "
->
+            >
               {directReports.map((person, index) => (
                 <motion.div
                   key={person.id}
@@ -3157,19 +3163,18 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   className={`
-          group
-          flex
-          flex-col
-          items-center
-          text-center
-
-          ${index < 3
+  group
+  flex
+  flex-col
+  items-center
+  text-center
+  ${index < 3
                       ? 'lg:col-span-2'
                       : index === 3
                         ? 'lg:col-span-2 lg:col-start-2'
                         : 'lg:col-span-2 lg:col-start-4'
                     }
-        `}
+`}
                 >
                   <div className="relative">
 
@@ -3315,7 +3320,8 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
       {/* ================================================================
           CTA
       ================================================================= */}
-      <section id="about-cta">
+      <section id="about-cta"
+        className='-mt-16'>
         <CTABand />
       </section>
 

@@ -209,8 +209,8 @@ export default function Contact() {
             {/* <Eyebrow>Get In Touch</Eyebrow> */}
 
 
-            <h1 className=" whitespace-nowrap font-display text-[clamp(2.2rem,4.5vw,4.5rem)] font-bold leading-[0.92] tracking-tight text-[var(--fg)]">
-
+            <h1
+             className=" whitespace-nowrap font-thin font-iceberg text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.99] -tracking-wide text-[var(--fg)]">
               Let&rsquo;s build{' '}
 
               <motion.span
@@ -322,12 +322,13 @@ export default function Contact() {
 
 
                   <p className="mt-2 max-w-sm text-[11px] leading-5 text-[var(--fg)]/45 lg:text-xs">
-                    Give us the context. We&rsquo;ll bring the strategy,
-                    design, engineering, and execution.
-                    <br />
-                    <br />
-                    design, engineering, and execution.
+                   Give us the context. We&rsquo;ll bring the strategy,
+design, engineering, and execution.
+<br /><br />
 
+From the first idea to launch day, we build alongside you.
+
+                  
                   </p>
 
                 </div>

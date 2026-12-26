@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   motion,
+  useInView,
   useMotionValue,
   useSpring,
   useTransform,
@@ -429,8 +430,8 @@ function FloatingChip({
         once: true,
       }}
       transition={{
-        delay,
-        duration: 0.7,
+        delay: delay * 0.25,
+        duration: 0.4,
         ease: [0.16, 1, 0.3, 1],
       }}
       animate={{
@@ -718,7 +719,7 @@ function ContactForm() {
       }}
       transition={{
         duration: 0.9,
-        delay: 0.15,
+        delay: 0.3,
         ease: [0.16, 1, 0.3, 1],
       }}
       className="
@@ -761,7 +762,7 @@ function ContactForm() {
             </span>
           </div>
 
-          <h3 className="text-2xl font-semibold tracking-[-0.04em] text-white sm:text-[28px]">
+          <h3 className="text-2xl font-thin font-iceberg tracking-[-0.04em] text-white sm:text-[28px]">
             Tell us about
             <span className="ml-2 bg-gradient-to-r from-[#65D9FF] to-[#3d49f7] bg-clip-text text-transparent">
               your project.
@@ -906,7 +907,7 @@ function ContactForm() {
 
 export default function CTABand() {
   const sectionRef = useRef(null)
-
+  const inView = useInView(sectionRef, { margin: '100px' })
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
 
@@ -1136,14 +1137,15 @@ export default function CTABand() {
                 once: true,
               }}
               transition={{
-                delay: 0.25,
+                delay: 0.6,
                 duration: 0.9,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="
                 mt-2
                 text-[clamp(2.6rem,13vw,4rem)]
-                font-semibold
+                font-thin
+                font-iceberg
                 leading-[0.84]
                 tracking-[-0.06em]
                 text-white
@@ -1200,12 +1202,13 @@ export default function CTABand() {
                 once: true,
               }}
               transition={{
-                delay: 0.4,
+                delay: 0.9,
                 duration: 0.7,
               }}
               className="
                 mx-auto
                 mt-3
+                xl:mt-10
                 max-w-lg
                 text-[11px]
                 leading-[1.35rem]
@@ -1235,7 +1238,7 @@ export default function CTABand() {
                 once: true,
               }}
               transition={{
-                delay: 0.55,
+                delay: 0.12,
                 duration: 0.7,
               }}
               className="
@@ -1282,6 +1285,7 @@ export default function CTABand() {
                     group relative
                     flex items-center
                     gap-2
+                    xl:mt-5
                     overflow-hidden
                     rounded-lg
                     border border-[#65D9FF]/60
@@ -1330,7 +1334,7 @@ export default function CTABand() {
                       pointer-events-none
                       absolute
                       left-[-45%]
-                      top-[-60%]
+                      top-[-90%]
                       h-[220%]
                       w-[18px]
                       rotate-[25deg]
@@ -1362,35 +1366,35 @@ export default function CTABand() {
 
           <FloatingChip
             className="left-[7%] top-[27%] rotate-[-5deg]"
-            delay={0.4}
+            // delay={0.4}
           >
             Digital Products
           </FloatingChip>
 
           <FloatingChip
-            className="right-[7%] top-[31%] rotate-[5deg]"
-            delay={0.55}
+            className="right-[7%] top-[27%] rotate-[5deg]"
+            // delay={0.55}
           >
             Creative Systems
           </FloatingChip>
 
           <FloatingChip
-            className="left-[9%] top-[60%] rotate-[4deg]"
-            delay={0.7}
+            className="left-[6%] top-[60%] rotate-[4deg]"
+            // delay={0.7}
           >
             Scalable Tech
           </FloatingChip>
 
           <FloatingChip
             className="right-[6%] top-[60%] rotate-[-4deg]"
-            delay={0.85}
+            // delay={0.85}
           >
             Human Experience
           </FloatingChip>
 
           <FloatingChip
-            className="right-[39%] top-[70%] rotate-[-4deg]"
-            delay={0.85}
+            className="right-[37%] top-[70%] rotate-[-4deg]"
+            // delay={0.85}
           >
             Trustable Products
           </FloatingChip>
@@ -1421,7 +1425,7 @@ export default function CTABand() {
               once: true,
             }}
             transition={{
-              delay: 0.7,
+              delay: 0.15,
               duration: 0.7,
             }}
           >

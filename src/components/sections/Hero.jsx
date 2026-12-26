@@ -5,7 +5,7 @@ import {
   FiPlus,
 } from "react-icons/fi";
 import { useTheme } from "../../hooks/useTheme";
-
+import { useNavigate } from 'react-router-dom'
 const headlineLines = [
   "Innovative Software",
   "Solutions for",
@@ -29,7 +29,7 @@ export default function Hero() {
   const isDark = theme === "dark";
   const pageBg = isDark ? "#05070b" : "#f6f8fb";
   const primaryText = isDark ? "#ffffff" : "#0a0d12";
-
+const navigate = useNavigate()
   const scrollToPortfolio = () => {
     const section = document.getElementById("portfolio-projects");
 
@@ -165,7 +165,7 @@ export default function Hero() {
               {/* Heading */}
               <h1
                 className="mx-auto max-w-[850px] text-center font-lighter tracking-[-0.06em] sm:mx-0 sm:text-left"
-                style={{                fontFamily: '"Iceberg", sans-serif'}}
+                style={{fontFamily: '"Iceberg", sans-serif'}}
               >
                 {headlineLines.map((line, index) => (
                   <motion.div
@@ -308,31 +308,29 @@ export default function Hero() {
               >
                 {/* Portfolio */}
                 <motion.button
-                  type="button"
-                  onClick={scrollToPortfolio}
-                  whileHover={{ scale: 1.025, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="group relative flex min-h-[58px] items-center justify-between gap-5 overflow-hidden rounded-xl border border-blue-400/40 bg-blue-500/[0.10] px-4 py-3 text-left backdrop-blur-md transition-colors hover:border-blue-300/80 hover:bg-blue-500/[0.16] hover:shadow-[0_0_35px_rgba(46,111,255,.16)] sm:px-5"
-                >
-                  <span className="flex flex-col">
-                    <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-blue-200/65">
-                      Selected Work
-                    </span>
+  type="button"
+  onClick={() => navigate('/portfolio')}
+  whileHover={{ scale: 1.025, y: -2 }}
+  whileTap={{ scale: 0.98 }}
+  className="group relative flex min-h-[58px] items-center justify-between gap-5 overflow-hidden rounded-xl border border-blue-400/40 bg-blue-500/[0.10] px-4 py-3 text-left backdrop-blur-md transition-colors hover:border-blue-300/80 hover:bg-blue-500/[0.16] hover:shadow-[0_0_35px_rgba(46,111,255,.16)] sm:px-5"
+>
+  <span className="flex flex-col">
+    <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-blue-200/65">
+      Selected Work
+    </span>
 
-                    <span
-                      className="mt-1 text-sm font-semibold tracking-wide text-white sm:text-base"
-                      style={{
-                        fontFamily: '"Chakra Petch", sans-serif',
-                      }}
-                    >
-                      Explore Portfolio
-                    </span>
-                  </span>
+    <span
+      className="mt-1 text-sm font-lighter tracking-wide text-white sm:text-base"
+      style={{ fontFamily: '"Iceberg", sans-serif' }}
+    >
+      Explore Portfolio
+    </span>
+  </span>
 
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blue-300/30 bg-blue-500/10 text-blue-200 transition-transform group-hover:rotate-45">
-                    <FiArrowUpRight size={16} />
-                  </span>
-                </motion.button>
+  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blue-300/30 bg-blue-500/10 text-blue-200 transition-transform group-hover:rotate-45">
+    <FiArrowUpRight size={16} />
+  </span>
+</motion.button>
 
                 {/* Let's Talk */}
                 <motion.button
@@ -363,7 +361,9 @@ export default function Hero() {
                       Start a Conversation
                     </span>
 
-                    <span className="mt-1 text-sm font-medium text-white/80 transition-colors group-hover:text-white">
+                    <span
+                     style={{ fontFamily: '"Iceberg", sans-serif' }}
+                      className="mt-1 text-sm font-medium text-white/80 transition-colors group-hover:text-white">
                       Let&apos;s Talk
                     </span>
                   </span>

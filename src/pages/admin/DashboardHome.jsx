@@ -30,9 +30,6 @@ import { db } from '../../firebase'
 
 import StatCard from '../../components/admin/StatCard'
 
-import {
-  getWebsiteAnalytics,
-} from '../../analytics/GetAnalytics'
 
 export default function DashboardHome() {
   const [summary, setSummary] = useState(null)
@@ -139,8 +136,8 @@ export default function DashboardHome() {
         //
         // --------------------------------
 
-        const websiteAnalytics =
-          await getWebsiteAnalytics()
+        // const websiteAnalytics =
+        //   await getWebsiteAnalytics()
 
         // --------------------------------
         // SUMMARY

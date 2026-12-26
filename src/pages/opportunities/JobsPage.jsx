@@ -2578,11 +2578,11 @@ export default function JobsPage() {
                   relative
                   mx-auto
                   max-w-[760px]
-                  font-display
+                  font-iceberg
                   text-4xl
-                  font-semibold
+                  font-thin
                   leading-[0.88]
-                  tracking-[-0.055em]
+                  tracking-normal
 
                   sm:text-5xl
 
@@ -2593,10 +2593,10 @@ export default function JobsPage() {
 
                   xl:text-75px
                 "
-                style={{
-                  fontFamily:
-                    '"Chakra Petch", sans-serif',
-                }}
+                // style={{
+                //   fontFamily:
+                //     '"Chakra Petch", sans-serif',
+                // }}
               >
                 Start where
 
@@ -2769,7 +2769,7 @@ export default function JobsPage() {
                         text-[7px]
                         uppercase
                         tracking-[0.2em]
-                        text-white/45
+                        text-white
                       "
                     >
                       {item}
@@ -3046,9 +3046,10 @@ export default function JobsPage() {
               <h2
                 className="
                   mt-3
-                  font-display
+                  font-iceberg
+                  font-thin
                   text-2xl
-                  font-bold
+                 
                   text-[var(--fg)]
 
                   sm:mt-4

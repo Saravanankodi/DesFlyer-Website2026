@@ -434,38 +434,38 @@ export default function ProcessTimeline() {
   ======================================================= */
 
   const checkProcessPosition = useCallback(() => {
-  const stage = stageRef.current;
+    const stage = stageRef.current;
 
-  if (!stage) return false;
+    if (!stage) return false;
 
-  const rect = stage.getBoundingClientRect();
+    const rect = stage.getBoundingClientRect();
 
-  const viewportHeight = window.innerHeight;
-  const stageCenter = rect.top + rect.height / 2;
-  const viewportCenter = viewportHeight / 2;
+    const viewportHeight = window.innerHeight;
+    const stageCenter = rect.top + rect.height / 2;
+    const viewportCenter = viewportHeight / 2;
 
-  // Keep the card stage near the center of the viewport.
-  const stageReachedCenter =
-    Math.abs(stageCenter - viewportCenter) <= 85;
+    // Keep the card stage near the center of the viewport.
+    const stageReachedCenter =
+      Math.abs(stageCenter - viewportCenter) <= 85;
 
-  const stageVisible =
-    rect.top >= 0 &&
-    rect.bottom <= viewportHeight + 20;
+    const stageVisible =
+      rect.top >= 0 &&
+      rect.bottom <= viewportHeight + 20;
 
-  let shouldLock =
-    stageReachedCenter && stageVisible;
+    let shouldLock =
+      stageReachedCenter && stageVisible;
 
-  if (Date.now() < releaseCooldownUntilRef.current) {
-    shouldLock = false;
-  }
+    if (Date.now() < releaseCooldownUntilRef.current) {
+      shouldLock = false;
+    }
 
-  if (processLockedRef.current !== shouldLock) {
-    processLockedRef.current = shouldLock;
-    setProcessLocked(shouldLock);
-  }
+    if (processLockedRef.current !== shouldLock) {
+      processLockedRef.current = shouldLock;
+      setProcessLocked(shouldLock);
+    }
 
-  return shouldLock;
-}, []);
+    return shouldLock;
+  }, []);
 
   /* =======================================================
      SCROLL POSITION WATCHER
@@ -591,60 +591,60 @@ export default function ProcessTimeline() {
   ======================================================= */
 
   useEffect(() => {
-  const onWheel = (e) => {
-    if (!processLockedRef.current) return;
-    if (releaseLockRef.current) return;
+    const onWheel = (e) => {
+      if (!processLockedRef.current) return;
+      if (releaseLockRef.current) return;
 
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
-    if (wheelLock.current) {
-      e.preventDefault();
-      return;
-    }
-
-    if (e.deltaY > 0) {
-      if (active < total - 1) {
+      if (wheelLock.current) {
         e.preventDefault();
-
-        wheelLock.current = true;
-        next();
-
-        window.setTimeout(() => {
-          wheelLock.current = false;
-        }, 650);
-      } else {
-        // Last card: allow the page to scroll down.
-        releaseProcess();
+        return;
       }
 
-      return;
-    }
+      if (e.deltaY > 0) {
+        if (active < total - 1) {
+          e.preventDefault();
 
-    if (e.deltaY < 0) {
-      if (active > 0) {
-        e.preventDefault();
+          wheelLock.current = true;
+          next();
 
-        wheelLock.current = true;
-        prev();
+          window.setTimeout(() => {
+            wheelLock.current = false;
+          }, 650);
+        } else {
+          // Last card: allow the page to scroll down.
+          releaseProcess();
+        }
 
-        window.setTimeout(() => {
-          wheelLock.current = false;
-        }, 650);
-      } else {
-        // First card: allow the page to scroll up.
-        releaseProcess();
+        return;
       }
-    }
-  };
 
-  window.addEventListener("wheel", onWheel, {
-    passive: false,
-  });
+      if (e.deltaY < 0) {
+        if (active > 0) {
+          e.preventDefault();
 
-  return () => {
-    window.removeEventListener("wheel", onWheel);
-  };
-}, [active, total, next, prev, releaseProcess]);;
+          wheelLock.current = true;
+          prev();
+
+          window.setTimeout(() => {
+            wheelLock.current = false;
+          }, 650);
+        } else {
+          // First card: allow the page to scroll up.
+          releaseProcess();
+        }
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, {
+      passive: false,
+    });
+
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+    };
+  }, [active, total, next, prev, releaseProcess]);;
 
   /* =======================================================
      KEYBOARD
@@ -908,6 +908,7 @@ export default function ProcessTimeline() {
       onTouchEnd={onTouchEnd}
       className="
     relative
+  
     min-h-0
     overflow-hidden
     bg-[#03070D]
@@ -1062,16 +1063,11 @@ export default function ProcessTimeline() {
           transition={{
             duration: 0.7,
           }}
-          className="
-            mt-2
-            font-display
-            text-4xl
-            font-bold
-            tracking-tight
-            md:mt-5
-            md:text-5xl
-            lg:text-6xl
-          "
+          style={{ fontFamily: '"Iceberg", sans-serif' }}
+
+          className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
+
+
         >
           How We Build
         </motion.h2>
@@ -1092,13 +1088,14 @@ export default function ProcessTimeline() {
           }}
           className="
             mx-auto
-            mt-2
+            mt-1
             max-w-xl
             text-sm
             leading-6
-            text-white/40
+            text-white/90
             md:mt-4
             md:leading-7
+            font-mono
           "
         >
           Scroll through our process and watch
@@ -1215,79 +1212,75 @@ top-2
               PROCESS CARDS
           =============================================== */}
 
-{/* =================================================
-    PROCESS CARD ARROWS
-================================================= */}
+         
 
-<div className="pointer-events-none absolute inset-0 z-50 flex items-center justify-between px-3 sm:px-6 lg:px-10">
+          <div className="pointer-events-none absolute inset-0 z-50 flex items-center justify-between px-3 sm:px-6 lg:px-10">
 
-  {/* PREVIOUS CARD */}
-  <motion.button
-    type="button"
-    aria-label="Previous process card"
-    disabled={active === 0}
-    onClick={(e) => {
-      e.stopPropagation();
-      if (!wheelLock.current && active > 0) {
-        prev();
-      }
-    }}
-    whileHover={
-      active > 0 ? { scale: 1.12, x: -3 } : {}
-    }
-    whileTap={
-      active > 0 ? { scale: 0.92 } : {}
-    }
-    className={`
+            {/* PREVIOUS CARD */}
+            <motion.button
+              type="button"
+              aria-label="Previous process card"
+              disabled={active === 0}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!wheelLock.current && active > 0) {
+                  prev();
+                }
+              }}
+              whileHover={
+                active > 0 ? { scale: 1.12, x: -3 } : {}
+              }
+              whileTap={
+                active > 0 ? { scale: 0.92 } : {}
+              }
+              className={`
       pointer-events-auto
       flex h-11 w-11 sm:h-12 sm:w-12
       shrink-0 items-center justify-center
       rounded-full border backdrop-blur-xl
       transition-all duration-300
-      ${
-        active === 0
-          ? "cursor-not-allowed border-white/10 bg-black/30 text-white/20"
-          : "border-teal-300/40 bg-[#07151D]/90 text-teal-300 hover:border-teal-300 hover:bg-teal-300/10 hover:shadow-[0_0_24px_rgba(94,234,212,0.25)]"
-      }
+      ${active === 0
+                  ? "cursor-not-allowed border-white/10 bg-black/30 text-white/20"
+                  : "border-teal-300/40 bg-[#07151D]/90 text-teal-300 hover:border-teal-300 hover:bg-teal-300/10 hover:shadow-[0_0_24px_rgba(94,234,212,0.25)]"
+                }
     `}
-  >
-    <FiChevronLeft size={25} />
-  </motion.button>
+            >
+              <FiChevronLeft size={25} />
+            </motion.button>
 
-  {/* NEXT CARD */}
-  <motion.button
-    type="button"
-    aria-label="Next process card"
-    disabled={active === total - 1}
-    onClick={(e) => {
-      e.stopPropagation();
-      if (!wheelLock.current && active < total - 1) {
-        next();
-      }
-    }}
-    whileHover={
-      active < total - 1 ? { scale: 1.12, x: 3 } : {}
-    }
-    whileTap={
-      active < total - 1 ? { scale: 0.92 } : {}
-    }
-    className={`
+            {/* NEXT CARD */}
+            <motion.button
+              type="button"
+              aria-label="Next process card"
+              disabled={active === total - 1}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!wheelLock.current && active < total - 1) {
+                  next();
+                }
+              }}
+              whileHover={
+                active < total - 1 ? { scale: 1.12, x: 3 } : {}
+              }
+              whileTap={
+                active < total - 1 ? { scale: 0.92 } : {}
+              }
+              className={`
       pointer-events-auto
       flex h-11 w-11 sm:h-12 sm:w-12
       shrink-0 items-center justify-center
       rounded-full border backdrop-blur-xl
       transition-all duration-300
-      ${
-        active === total - 1
-          ? "cursor-not-allowed border-white/10 bg-black/30 text-white/20"
-          : "border-teal-300/40 bg-[#07151D]/90 text-teal-300 hover:border-teal-300 hover:bg-teal-300/10 hover:shadow-[0_0_24px_rgba(94,234,212,0.25)]"
-      }
+      ${active === total - 1
+                  ? "cursor-not-allowed border-white/10 bg-black/30 text-white/20"
+                  : "border-teal-300/40 bg-[#07151D]/90 text-teal-300 hover:border-teal-300 hover:bg-teal-300/10 hover:shadow-[0_0_24px_rgba(94,234,212,0.25)]"
+                }
     `}
-  >
-    <FiChevronRight size={25} />
-  </motion.button>
+            >
+              <FiChevronRight size={25} />
+            </motion.button>
 
-</div>
+          </div>
 
           <AnimatePresence
             initial={false}
@@ -1606,7 +1599,7 @@ top-2
                         <h3
                           className="
                             mt-6
-                            font-display
+                            font-iceberg
                             text-3xl
                             font-semibold
                             leading-tight
@@ -1622,6 +1615,7 @@ top-2
                         <p
                           className="
                             mt-5
+                            font-display
                             text-sm
                             leading-7
                             text-white

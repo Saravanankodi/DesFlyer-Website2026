@@ -2038,11 +2038,11 @@ export default function InternshipPage() {
                 <h1
                   className="
                     mt-5
-                    font-display
+                    font-iceberg
                     text-[42px]
-                    font-bold
+                    font-thin
                     leading-[0.88]
-                    tracking-[-0.06em]
+                    tracking-tight
                     text-white
                     xs:text-[46px]
                     sm:mt-8
@@ -2144,7 +2144,7 @@ export default function InternshipPage() {
                   max-w-[490px]
                   text-[12px]
                   leading-6
-                  text-white/50
+                  text-white
                   sm:mt-6
                   sm:text-[13px]
                   sm:leading-7
@@ -2604,9 +2604,10 @@ export default function InternshipPage() {
               <div className="min-w-0">
                 <h2
                   className="
-                    font-display
-                    text-2xl
-                    font-bold
+                    font-iceberg
+                    text-3xl
+                    tracking-tight
+                    font-thin
                     leading-tight
                     text-[var(--fg)]
                     sm:text-3xl

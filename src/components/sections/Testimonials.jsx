@@ -467,10 +467,8 @@ export default function Testimonials() {
               ease: [0.22, 1, 0.36, 1],
             }}
             className="relative mt-5 max-w-[450px] text-[42px] leading-[0.9] tracking-[-0.055em] sm:text-[52px] lg:text-[58px] xl:text-[60px]"
-            style={{
-              fontFamily:
-                '"Chakra Petch", sans-serif',
-            }}
+                           style={{fontFamily: '"Iceberg", sans-serif'}}
+
           >
 
             {/* HEADING GLOW */}
@@ -490,7 +488,7 @@ export default function Testimonials() {
 
             <div className="whitespace-nowrap">
               <motion.span
-                className="relative mr-5 inline-block bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-600 bg-[length:200%_auto] bg-clip-text text-transparent"
+              className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
                 animate={{
                   backgroundPosition: ["0% center", "100% center", "0% center"],
                 }}
@@ -504,7 +502,7 @@ export default function Testimonials() {
               </motion.span>
 
               <motion.span
-                className="inline-block"
+              className="xl:pl-5 mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
                 initial={{
                   opacity: 0,
                   x: 25,
@@ -526,7 +524,7 @@ export default function Testimonials() {
             </div>
 
             <motion.span
-              className="inline-block bg-gradient-to-r from-white via-blue-300 to-cyan-400 bg-[length:200%_auto] bg-clip-text text-transparent"
+              className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
               animate={{
                 backgroundPosition: [
                   "0% center",
@@ -544,7 +542,7 @@ export default function Testimonials() {
             </motion.span>
 
             <motion.span
-              className="ml-2 inline-block text-cyan-300"
+              className="xl:pl-5 mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
               animate={{
                 opacity: [0.5, 1, 0.5],
                 scale: [1, 1.1, 1],
@@ -591,7 +589,7 @@ export default function Testimonials() {
               className="h-px bg-gradient-to-r from-blue-400 to-cyan-400"
             />
 
-            <span className="font-mono text-[7px] uppercase tracking-[0.25em] text-[var(--fg)]/20">
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--fg)]/20">
               Human experience / digital systems
             </span>
           </motion.div>
@@ -614,7 +612,7 @@ export default function Testimonials() {
               duration: 0.7,
               delay: 0.6,
             }}
-            className="mt-7 max-w-[410px] text-sm leading-6 text-[var(--fg)]/50 sm:text-[15px] sm:leading-7"
+            className="mt-7 max-w-[410px] text-sm leading-6 text-[var(--fg)]/50 sm:text-[15px] sm:leading-7 font-mono"
           >
             Great digital products are not only about how they
             look. They are about how people feel when they use

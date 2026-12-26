@@ -1,3 +1,6 @@
+
+
+
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 
@@ -16,7 +19,6 @@ import {
 } from "react-icons/fi";
 
 import { motion, AnimatePresence } from "framer-motion";
-
 import { navLinks } from "../../data/nav";
 
 /* =========================================================
@@ -34,36 +36,26 @@ const serviceItems = [
     label: "Web Development",
     desc: "Responsive websites and modern web applications.",
   },
-
   {
     to: "/services#service-enterprise-software-solutions",
     label: "Enterprise Software Solutions",
     desc: "Scalable software for business operations.",
   },
-
   {
     to: "/services#service-business-automation",
     label: "Cloud Database Management",
-    desc: " Database Management for your business.",
+    desc: "Database Management for your business.",
   },
-
-
-
   {
     to: "/services#service-uiux-design",
     label: "UI/UX Design",
     desc: "Intuitive interfaces and user experiences.",
   },
-
-
-
-
   {
     to: "/services#service-digital-marketing",
     label: "Digital Marketing",
     desc: "Digital campaigns to grow your business.",
   },
-
   {
     to: "/services",
     label: "View All Services",
@@ -129,7 +121,6 @@ function DesktopDropdown({ link }) {
   return (
     <div
       className="relative flex items-center"
-
       onMouseEnter={show}
       onMouseLeave={hide}
     >
@@ -138,15 +129,18 @@ function DesktopDropdown({ link }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="true"
-        className={`group relative flex items-center gap-2 text-sm font-medium transition-colors duration-300 ${isActive || open
+        className={`group relative flex items-center gap-2 text-[15px] font-medium transition-colors duration-300 ${
+          isActive || open
             ? "text-blue-300"
             : "text-white/80 hover:text-blue-300"
-          }`}
-
+        }`}
       >
         <span className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-xl bg-blue-400/10 opacity-0 blur-lg transition-opacity group-hover:opacity-100" />
 
-        <span className="relative z-10" >
+        <span
+          className="relative z-10"
+          style={{ fontFamily: '"Iceberg", sans-serif' }}
+        >
           {getNavLabel(link.label)}
         </span>
 
@@ -172,7 +166,6 @@ function DesktopDropdown({ link }) {
             className="absolute left-1/2 top-full z-[100] w-[min(760px,calc(100vw-32px))] -translate-x-1/2 pt-4"
           >
             <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-[#07111c]/95 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
-              {/* Ambient lighting */}
               <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-500/15 blur-[70px]" />
               <div className="pointer-events-none absolute -bottom-20 -left-12 h-44 w-44 rounded-full bg-cyan-400/10 blur-[70px]" />
               <div className="pointer-events-none absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/50 to-transparent" />
@@ -180,20 +173,13 @@ function DesktopDropdown({ link }) {
               {/* Heading */}
               <div className="relative z-10 mb-3 flex items-center justify-between px-1">
                 <div>
-                  {/* <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-blue-300/70">
-                    What We Do
-                  </p> */}
-                  <h3 className="mt-1 text-sm font-semibold tracking-wide text-white">
+                  <h3 className="mt-1 text-[15px] font-semibold tracking-wide text-white">
                     Services & Solutions
                   </h3>
                 </div>
-
-                {/* <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[9px] tracking-wider text-white/40">
-                  06 CATEGORIES
-                </span> */}
               </div>
 
-              {/* Service cards — no scroll container */}
+              {/* Service Cards */}
               <div className="relative z-10 grid grid-cols-3 gap-2">
                 {link.dropdown?.map((item, index) => {
                   if (item.viewAll) {
@@ -210,10 +196,11 @@ function DesktopDropdown({ link }) {
                           </span>
 
                           <span>
-                            <span className="block text-xs font-semibold ">
+                            <span className="block text-[15px] font-semibold">
                               {item.label}
                             </span>
-                            <span className="mt-0.5 block text-[10px] text-white/40">
+
+                            <span className="mt-0.5 block text-[15px] text-white/40">
                               Explore our complete range of services
                             </span>
                           </span>
@@ -234,7 +221,6 @@ function DesktopDropdown({ link }) {
                       onClick={() => setOpen(false)}
                       className="group relative min-h-[112px] overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.025] p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400/30 hover:bg-blue-500/[0.08]"
                     >
-                      {/* Hover accent */}
                       <span className="absolute left-0 top-0 h-full w-[2px] origin-bottom scale-y-0 bg-gradient-to-b from-blue-300 to-cyan-400 transition-transform duration-300 group-hover:scale-y-100" />
 
                       <div className="mb-2 flex items-center justify-between">
@@ -248,11 +234,11 @@ function DesktopDropdown({ link }) {
                         />
                       </div>
 
-                      <p className="text-[11px] font-semibold leading-snug text-white/85 transition-colors group-hover:text-blue-200">
+                      <p className="text-[15px] font-semibold leading-snug text-white/85 transition-colors group-hover:text-blue-200">
                         {item.label}
                       </p>
 
-                      <p className="mt-1.5 text-[10px] leading-relaxed text-white/40 transition-colors group-hover:text-white/60">
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-white/40 transition-colors group-hover:text-white/60">
                         {item.desc}
                       </p>
                     </NavLink>
@@ -280,12 +266,11 @@ function MobileAccordionItem({ link, onNavigate }) {
 
   const isActive = hasDropdown
     ? link.dropdown.some((item) => {
-      const itemPath = item.to.split("#")[0];
-
-      return location.pathname === itemPath;
-    }) ||
-    (String(link.label).toLowerCase() === "services" &&
-      location.pathname === "/services")
+        const itemPath = item.to.split("#")[0];
+        return location.pathname === itemPath;
+      }) ||
+      (String(link.label).toLowerCase() === "services" &&
+        location.pathname === "/services")
     : false;
 
   useEffect(() => {
@@ -301,22 +286,24 @@ function MobileAccordionItem({ link, onNavigate }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="true"
-        className={`group relative flex w-full items-center justify-between overflow-hidden rounded-xl border px-3 py-2 transition-all duration-300 ${open || isActive
+        className={`group relative flex w-full items-center justify-between overflow-hidden rounded-xl border px-3 py-2 transition-all duration-300 ${
+          open || isActive
             ? "border-blue-400/20 bg-blue-500/[0.08] text-blue-300"
             : "border-transparent text-white/70 hover:border-white/[0.10] hover:bg-white/[0.045] hover:text-white"
-          }`}
+        }`}
       >
         <span className="flex items-center gap-3">
           <span
-            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 ${open || isActive
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 ${
+              open || isActive
                 ? "border-blue-400/30 bg-blue-400/[0.12] text-blue-300"
                 : "border-white/[0.08] bg-white/[0.04] text-blue-300/80"
-              }`}
+            }`}
           >
             <FiLayers size={14} />
           </span>
 
-          <span className="text-[16px] font-medium">
+          <span className="text-[15px] font-medium">
             {getNavLabel(link.label)}
           </span>
         </span>
@@ -324,8 +311,9 @@ function MobileAccordionItem({ link, onNavigate }) {
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.25 }}
-          className={`shrink-0 ${open ? "text-blue-300" : "text-white/35"
-            }`}
+          className={`shrink-0 ${
+            open ? "text-blue-300" : "text-white/35"
+          }`}
         >
           <FiChevronDown size={16} />
         </motion.span>
@@ -362,7 +350,7 @@ function MobileAccordionItem({ link, onNavigate }) {
                       <NavLink
                         to={item.to}
                         onClick={onNavigate}
-                        className="group flex min-h-[40px] w-full items-center justify-between rounded-lg border border-blue-400/20 bg-blue-500/[0.08] px-3 py-2 text-[12px] font-semibold text-blue-300 transition-all duration-300 hover:border-blue-400/40 hover:bg-blue-500/[0.14]"
+                        className="group flex min-h-[40px] w-full items-center justify-between rounded-lg border border-blue-400/20 bg-blue-500/[0.08] px-3 py-2 text-[15px] font-semibold text-blue-300 transition-all duration-300 hover:border-blue-400/40 hover:bg-blue-500/[0.14]"
                       >
                         <span className="flex items-center gap-2">
                           <span>➡️</span>
@@ -393,24 +381,15 @@ function MobileAccordionItem({ link, onNavigate }) {
                       onClick={onNavigate}
                       className={({ isActive }) =>
                         `
-                          group
-                          relative
-                          flex
-                          min-h-[55px]
-                          w-full
-                          items-center
-                          overflow-hidden
-                          rounded-lg
-                          border
-                          px-3
-                          py-2
-                          text-[12px]
-                          transition-all
-                          duration-300
-                          ${isActive
-                          ? "border-blue-400/20 bg-blue-500/20 text-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.08)]"
-                          : "border-transparent text-white/55 hover:border-white/[0.08] hover:bg-white/[0.05] hover:text-white"
-                        }
+                          group relative flex min-h-[55px] w-full
+                          items-center overflow-hidden rounded-lg
+                          border px-3 py-2 text-[15px]
+                          transition-all duration-300
+                          ${
+                            isActive
+                              ? "border-blue-400/20 bg-blue-500/20 text-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.08)]"
+                              : "border-transparent text-white/55 hover:border-white/[0.08] hover:bg-white/[0.05] hover:text-white"
+                          }
                         `
                       }
                     >
@@ -422,7 +401,7 @@ function MobileAccordionItem({ link, onNavigate }) {
                         </span>
 
                         {item.desc && (
-                          <span className="mt-0.5 block text-[9px] leading-relaxed text-white/30">
+                          <span className="mt-0.5 block text-[15px] leading-relaxed text-white/30">
                             {item.desc}
                           </span>
                         )}
@@ -467,8 +446,13 @@ function getMobileIcon(label) {
 ========================================================= */
 
 function openChat() {
-  window.dispatchEvent(new CustomEvent("open-chat"));
+  window.dispatchEvent(
+    new CustomEvent("open-chat", {
+      detail: { source: "navigation" },
+    })
+  );
 }
+
 /* =========================================================
    MOBILE MENU
 ========================================================= */
@@ -522,27 +506,17 @@ function MobileOrbitMenu({ open, onNavigate }) {
             ease: [0.16, 1, 0.3, 1],
           }}
           className="
-            fixed
-            left-3
-            right-3
-            top-[76px]
-            z-[60]
-            h-auto
-            max-h-[calc(100dvh-92px)]
-            overflow-hidden
-            rounded-[26px]
-            border
-            border-white/[0.12]
+            fixed left-3 right-3 top-[76px] z-[60]
+            h-auto max-h-[calc(100dvh-92px)]
+            overflow-hidden rounded-[26px]
+            border border-white/[0.12]
             bg-[#050d17]/[0.97]
             shadow-[0_30px_120px_rgba(0,0,0,0.7)]
-            backdrop-blur-3xl
-            backdrop-saturate-150
+            backdrop-blur-3xl backdrop-saturate-150
             sm:max-h-[calc(100dvh-104px)]
             lg:hidden
           "
-          style={{
-            perspective: 1200,
-          }}
+          style={{ perspective: 1200 }}
         >
           {/* STRONG BLUE GLOW */}
 
@@ -644,14 +618,8 @@ function MobileOrbitMenu({ open, onNavigate }) {
 
           <div className="relative z-[200] flex h-[48px] shrink-0 items-center justify-end border-b border-white/[0.07] px-4">
             <motion.div
-              initial={{
-                opacity: 0,
-                x: 10,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{
                 delay: 0.12,
                 duration: 0.3,
@@ -666,28 +634,16 @@ function MobileOrbitMenu({ open, onNavigate }) {
 
           <div
             className="
-              relative
-              z-[100]
-              flex
-              max-h-[calc(100dvh-140px)]
-              flex-col
-              overflow-hidden
-              px-3
-              pb-3
-              pt-3
+              relative z-[100] flex max-h-[calc(100dvh-140px)]
+              flex-col overflow-hidden px-3 pb-3 pt-3
               sm:max-h-[calc(100dvh-152px)]
             "
           >
             <div
               className="
-                min-h-0
-                overflow-y-auto
-                overscroll-contain
-                pr-1
-                pb-3
-                scrollbar-thin
-                scrollbar-track-transparent
-                scrollbar-thumb-white/10
+                min-h-0 overflow-y-auto overscroll-contain
+                pr-1 pb-3 scrollbar-thin
+                scrollbar-track-transparent scrollbar-thumb-white/10
               "
             >
               <div className="flex flex-col gap-1">
@@ -724,23 +680,15 @@ function MobileOrbitMenu({ open, onNavigate }) {
                           onClick={onNavigate}
                           className={({ isActive }) =>
                             `
-                              group
-                              relative
-                              flex
-                              min-h-[42px]
-                              items-center
-                              justify-between
-                              overflow-hidden
-                              rounded-xl
-                              border
-                              px-3
-                              py-2
-                              transition-all
-                              duration-300
-                              ${isActive
-                              ? "border-blue-400/20 bg-blue-500/[0.10]"
-                              : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.045]"
-                            }
+                              group relative flex min-h-[42px]
+                              items-center justify-between overflow-hidden
+                              rounded-xl border px-3 py-2
+                              transition-all duration-300
+                              ${
+                                isActive
+                                  ? "border-blue-400/20 bg-blue-500/[0.10]"
+                                  : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.045]"
+                              }
                             `
                           }
                         >
@@ -749,7 +697,7 @@ function MobileOrbitMenu({ open, onNavigate }) {
                               <Icon size={14} />
                             </span>
 
-                            <span className="text-[13px] font-medium text-white/70 transition-colors duration-300 group-hover:text-white">
+                            <span className="text-[15px] font-medium text-white/70 transition-colors duration-300 group-hover:text-white">
                               {getNavLabel(link.label)}
                             </span>
                           </span>
@@ -769,14 +717,8 @@ function MobileOrbitMenu({ open, onNavigate }) {
             {/* CTA */}
 
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 15,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 delay: 0.45,
                 duration: 0.4,
@@ -790,7 +732,7 @@ function MobileOrbitMenu({ open, onNavigate }) {
                   openChat();
                   onNavigate();
                 }}
-                className="group relative flex h-10 w-full items-center justify-center overflow-hidden rounded-xl border border-blue-400/25 bg-gradient-to-r from-white/[0.04] via-blue-500/[0.10] to-cyan-400/[0.04] text-[13px] font-semibold text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,.10),0_0_35px_rgba(59,130,246,.10)] backdrop-blur-xl transition-all duration-300 hover:border-blue-400/50 hover:text-white"
+                className="group relative flex h-10 w-full items-center justify-center overflow-hidden rounded-xl border border-blue-400/25 bg-gradient-to-r from-white/[0.04] via-blue-500/[0.10] to-cyan-400/[0.04] text-[15px] font-semibold text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,.10),0_0_35px_rgba(59,130,246,.10)] backdrop-blur-xl transition-all duration-300 hover:border-blue-400/50 hover:text-white"
               >
                 <span className="relative z-10 flex items-center gap-2.5">
                   Let's Talk
@@ -825,13 +767,12 @@ function MobileOrbitMenu({ open, onNavigate }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-
-  /* SCROLL DIRECTION */
-
   const [showNavbar, setShowNavbar] = useState(true);
 
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
+
+  /* SCROLL DIRECTION */
 
   useEffect(() => {
     lastScrollY.current = window.scrollY;
@@ -903,42 +844,22 @@ export default function Navbar() {
           ease: [0.16, 1, 0.3, 1],
         }}
         className="
-          fixed
-          left-0
-          right-0
-          top-3
-          z-50
-          mx-auto
-          w-[calc(100%-24px)]
-          max-w-[1400px]
-          overflow-visible
-          sm:top-4
+          fixed left-0 right-0 top-3 z-50 mx-auto
+          w-[calc(100%-24px)] max-w-[1400px]
+          overflow-visible sm:top-4
           sm:w-[calc(100%-32px)]
           lg:w-[calc(100%-48px)]
         "
       >
         <nav
           className="
-            relative
-            flex
-            h-14
-            w-full
-            items-center
-            justify-between
-            overflow-visible
-            rounded-[18px]
-            bg-gradient-to-r
-            from-gray-400/30
-            via-blue-500/40
-            to-gray-400/30
-            px-3
-            shadow-[0_15px_60px_rgba(0,0,0,0.45)]
-            backdrop-blur-2xl
-            backdrop-saturate-150
-            sm:h-[60px]
-            sm:px-5
-            lg:h-[68px]
-            lg:px-7
+            relative flex h-14 w-full items-center justify-between
+            overflow-visible rounded-[18px]
+            bg-gradient-to-r from-gray-400/30 via-blue-500/40 to-gray-400/30
+            px-3 shadow-[0_15px_60px_rgba(0,0,0,0.45)]
+            backdrop-blur-2xl backdrop-saturate-150
+            sm:h-[60px] sm:px-5
+            lg:h-[68px] lg:px-7
           "
         >
           {/* TOP GLASS REFLECTION */}
@@ -953,12 +874,8 @@ export default function Navbar() {
             className="group relative z-10 flex items-center"
           >
             <motion.div
-              whileHover={{
-                scale: 1.035,
-              }}
-              transition={{
-                duration: 0.25,
-              }}
+              whileHover={{ scale: 1.035 }}
+              transition={{ duration: 0.25 }}
               className="relative flex items-center"
             >
               <div className="pointer-events-none absolute -inset-5 rounded-full bg-blue-400/25 blur-2xl opacity-100 transition-opacity duration-500 group-hover:opacity-100" />
@@ -973,9 +890,10 @@ export default function Navbar() {
 
           {/* DESKTOP LINKS */}
 
-          <div className="relative z-10 hidden items-center gap-7 lg:flex xl:gap-9 " style={{
-            fontFamily: '"Iceberg", sans-serif',
-          }}>
+          <div
+            className="relative z-10 hidden items-center gap-7 lg:flex xl:gap-9"
+            style={{ fontFamily: '"Iceberg", sans-serif' }}
+          >
             {navLinks.map((rawLink) => {
               const link = getNavItem(rawLink);
 
@@ -990,16 +908,13 @@ export default function Navbar() {
                   to={link.to}
                   className={({ isActive }) =>
                     `
-                      group
-                      relative
-                      text-sm
-                      font-medium
-                      transition-all
-                      duration-300
-                      ${isActive
-                      ? "text-blue-400"
-                      : "text-white/75 hover:text-blue-300"
-                    }
+                      group relative text-[15px] font-medium
+                      transition-all duration-300
+                      ${
+                        isActive
+                          ? "text-blue-400"
+                          : "text-white/75 hover:text-blue-300"
+                      }
                     `
                   }
                 >
@@ -1008,13 +923,14 @@ export default function Navbar() {
                       <span className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-lg bg-blue-500/10 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
 
                       <span
-                        className="relative z-10 text-[16px]"
+                        className="relative z-10 text-[15px]"
                         style={{
                           fontFamily: '"Iceberg", sans-serif',
                         }}
                       >
                         {getNavLabel(link.label)}
                       </span>
+
                       {isActive && (
                         <motion.span
                           layoutId="navbarActive"
@@ -1035,22 +951,12 @@ export default function Navbar() {
               type="button"
               onClick={openChat}
               className="
-                group
-                relative
-                overflow-hidden
-                rounded-xl
-                border
-                border-blue-400/70
-                bg-blue-500/[0.06]
-                px-5
-                py-2.5
-                text-white
+                group relative overflow-hidden rounded-xl
+                border border-blue-400/70 bg-blue-500/[0.06]
+                px-5 py-2.5 text-[15px] text-white
                 shadow-[0_0_12px_rgba(59,130,246,0.35),inset_0_1px_0_rgba(96,165,250,0.15)]
-                backdrop-blur-xl
-                transition-all
-                duration-500
-                hover:border-blue-300
-                hover:bg-blue-500/15
+                backdrop-blur-xl transition-all duration-500
+                hover:border-blue-300 hover:bg-blue-500/15
                 hover:text-blue-200
                 hover:shadow-[0_0_25px_rgba(59,130,246,0.65),0_0_50px_rgba(59,130,246,0.2)]
               "

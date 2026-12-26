@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Eyebrow from '../ui/Eyebrow'
@@ -348,7 +349,8 @@ function ServiceCard({
               }}
             >
               <h3
-                className="font-display font-semibold text-2xl sm:text-xl md:text-[22px] leading-tight m-0" style={{
+                className="text-2xl sm:text-xl md:text-[22px] font-medium leading-tight m-0" style={{
+                  fontFamily: '"Iceberg", sans-serif',
                   color: FG,
                 }}
               >
@@ -367,7 +369,7 @@ function ServiceCard({
           {isHovered && (
             <motion.div
               key="hover-content"
-              className="absolute left-6 right-6 top-[28px] bottom-6 z-30 flex flex-col overflow-hidden"
+              className="absolute left-4 right-4 top-5 bottom-4 z-30 flex flex-col overflow-hidden"
               initial={{
                 opacity: 0,
               }}
@@ -401,7 +403,8 @@ function ServiceCard({
                   duration: 0.8,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="font-display font-bold text-2xl sm:text-xl md:text-[23px] leading-tight m-0 pr-4" style={{
+                className="text-2xl sm:text-xl md:text-[23px] font-medium leading-tight m-0 pr-2" style={{
+                  fontFamily: '"Iceberg", sans-serif',
                   color: BLUE_LIGHT,
                   textShadow:
                     '0 0 25px rgba(94,162,255,0.3)',
@@ -431,7 +434,7 @@ function ServiceCard({
                   delay: 0.15,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-3 sm:mt-1 m-0 text-sm sm:text-[12px] md:text-[13px] leading-[1.7] max-w-full" style={{
+               className="line-clamp-[10] mt-4 m-0 w-full text-md sm:text-[12px] md:text-[13px] leading-[1.55] max-w-none" style={{
                   color:
                     'rgba(245,248,255,0.88)',
                 }}
@@ -495,7 +498,7 @@ function ServiceRail() {
         amount: 0.3,
       }}
       transition={{
-        duration: 0.8,   
+        duration: 0.8,
         ease: [0.16, 1, 0.3, 1],
       }}
       className="relative hidden lg:flex items-center justify-end min-h-[180px] -mt-24"
@@ -777,10 +780,11 @@ export default function ServicesTeaser() {
         relative
         overflow-hidden
         px-6
-        pt-24
-        pb-10
+        pt-16
+        pb-3
         lg:px-10
-        lg:py-32
+        lg:pt-20
+        lg:pb-10
       "
       style={{
         background: INK,
@@ -856,7 +860,7 @@ export default function ServicesTeaser() {
               LEFT HEADING
           ================================================= */}
 
-          <div className="-mt-32">
+          <div className="-mt-12">
 
             <Eyebrow>
               What We Do
@@ -878,10 +882,12 @@ export default function ServicesTeaser() {
               transition={{
                 duration: 0.8,
               }}
-              className="mt-4 max-w-full whitespace-nowrap font-display text-[clamp(1.1rem,3.5vw,3rem)]   font-bold leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
-              style={{
-                color: FG,
-              }}
+              className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
+              // style={{
+              //   color: FG,
+              // }}
+              style={{ fontFamily: '"Iceberg", sans-serif' }}
+
             >
               Solutions Designed Around Your Needs
             </motion.h2>
@@ -903,7 +909,7 @@ export default function ServicesTeaser() {
                 duration: 0.7,
                 delay: 0.15,
               }}
-              className="mt-4 mb-6 text-base md:text-sm leading-7 md:leading-6 text-white/55"            >
+              className="mt-4 mb-10 text-base md:text-sm leading-7 md:leading-6 text-white/65 font-mono w-full">
               We combine technology, design, and strategy to create scalable, practical, and user-friendly digital solutions tailored to the needs of individuals, startups, and organizations.
             </motion.p>
 
@@ -925,7 +931,7 @@ export default function ServicesTeaser() {
 
         <div className="lg:hidden">
 
-          <motion.div
+          {/* <motion.div
             initial={{
               opacity: 0,
               y: 15,
@@ -970,7 +976,7 @@ export default function ServicesTeaser() {
               Explore →
             </a>
 
-          </motion.div>
+          </motion.div> */}
 
         </div>
 
@@ -986,7 +992,8 @@ export default function ServicesTeaser() {
             className="relative w-full overflow-hidden"
           >
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait"
+            >
 
               {featured.map((s, i) => {
 
@@ -1026,6 +1033,7 @@ export default function ServicesTeaser() {
                       ],
                     }}
                     className="w-full"
+                    
                   >
 
                     <div
@@ -1052,16 +1060,19 @@ export default function ServicesTeaser() {
             {/* MOBILE DOTS */}
 
             <div
-              className="mt-5 flex items-center justify-center gap-2"
+              className="mt-3 flex items-center justify-center gap-2"
+              
             >
 
               {featured.map((_, index) => (
 
                 <button
+                
                   key={index}
                   type="button"
                   onClick={() =>
                     setMobileIndex(index)
+                    
                   }
                   className={`
                     h-1.5
@@ -1099,7 +1110,9 @@ export default function ServicesTeaser() {
             sm:grid
             sm:grid-cols-2
             lg:grid-cols-4
+            font-mono
           "
+          
         >
 
           {featured.map((s, i) => (
@@ -1129,3 +1142,5 @@ export default function ServicesTeaser() {
     </section>
   )
 }
+
+
