@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Eyebrow from './ui/Eyebrow'
 import { faqs as defaultFaqs } from '../data/faqs'
@@ -73,13 +73,22 @@ export default function FAQ({
   const handleQuestionClick = (index) => {
     setActive(index)
 
-    // Increment on EVERY click, even on the already-active question.
     setAnimationId((previous) => previous + 1)
+
+    // Mobile only: scroll to the answer container
+    if (window.innerWidth < 1024) {
+      setTimeout(() => {
+        answerRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        })
+      }, 150)
+    }
   }
 
- const visibleLeftItems = items.slice(0, 3)
-const visibleRightItems = items.slice(3, 6)
-
+  const visibleLeftItems = items.slice(0, 3)
+  const visibleRightItems = items.slice(3, 6)
+  const answerRef = useRef(null)
   return (
     <section
       className="
@@ -127,9 +136,9 @@ const visibleRightItems = items.slice(3, 6)
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-                          style={{fontFamily: '"Iceberg", sans-serif'}}
+          style={{ fontFamily: '"Iceberg", sans-serif' }}
           // className="mt-5 text-center font-display text-[clamp(2rem,4vw,3rem)] font-bold text-[var(--fg)]"
-                        className="mt-5 text-center font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
+          className="text-3xl font-iceberg leading-none sm:text-[2.5rem] sm:leading-tight lg:text-[clamp(2rem,3vw,3rem)] text-center"
 
         >
           {title}
@@ -149,7 +158,7 @@ const visibleRightItems = items.slice(3, 6)
 
         {/* QUESTIONS + ANSWER */}
 
-        <div className="mt-12 grid items-center gap-5 lg:grid-cols-[0.72fr_1.8fr_0.72fr]">
+        <div className="mt-12 grid items-center gap-5 lg:grid-cols-[0.72fr_1.8fr_0.72fr] font-iceberg font-thin  ">
           {/* LEFT QUESTIONS */}
 
           <div className="flex flex-col gap-4">
@@ -165,7 +174,7 @@ const visibleRightItems = items.slice(3, 6)
                   animationId={animationId}
                   onClick={() => handleQuestionClick(index)}
                   side="left"
-                  
+
                 />
               )
             })}
@@ -174,8 +183,9 @@ const visibleRightItems = items.slice(3, 6)
           {/* CENTRAL ANSWER CARD */}
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+
+            ref={answerRef}
+            initial={{ opacity: 0, scale: 0.95, y: 20 }} whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
             className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-black/40 shadow-2xl backdrop-blur-xl"
@@ -218,7 +228,7 @@ const visibleRightItems = items.slice(3, 6)
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 12 }}
                   transition={{ duration: 0.3 }}
-                                  style={{fontFamily: '"Iceberg", sans-serif'}}
+                  style={{ fontFamily: '"Iceberg", sans-serif' }}
 
                   className="mt-3 text-base leading-relaxed text-white sm:text-xl"
                 >
@@ -294,29 +304,28 @@ function QuestionCard({
         y: -3,
       }}
       whileTap={{ scale: 0.98 }}
-      className={`group relative w-full overflow-hidden rounded-2xl border p-4 text-left transition-colors duration-300 ${
-        active
+      className={`group relative w-full overflow-hidden rounded-2xl border p-4 text-left transition-colors duration-300 ${active
           ? 'border-signal bg-signal/10 shadow-[0_0_30px_rgba(46,111,255,0.12)]'
           : 'border-[var(--border)] bg-black/20 hover:border-blue-400/30 hover:bg-white/[0.06]'
-      }`}
+        }`}
     >
       {/* TOP-TO-BOTTOM GLOW
           A new key is created on every click.
           This also works when clicking the same active question again.
       */}
 
-      
-{/* TOP-TO-BOTTOM SCAN ANIMATION */}
-{active && (
-  <motion.div
-    key={`scan-${animationId}`}
-    initial={{ top: '-2px' }}
-    animate={{ top: '100%' }}
-    transition={{
-      duration: 0.2,
-      ease: 'linear',
-    }}
-    className="
+
+      {/* TOP-TO-BOTTOM SCAN ANIMATION */}
+      {active && (
+        <motion.div
+          key={`scan-${animationId}`}
+          initial={{ top: '-2px' }}
+          animate={{ top: '100%' }}
+          transition={{
+            duration: 0.2,
+            ease: 'linear',
+          }}
+          className="
       pointer-events-none
       absolute
       left-0
@@ -326,8 +335,8 @@ function QuestionCard({
       bg-blue-400
       shadow-[0_0_8px_2px_rgba(46,111,255,0.65)]
     "
-  />
-)}
+        />
+      )}
 
 
       {/* QUESTION CONTENT */}
@@ -339,22 +348,20 @@ function QuestionCard({
           </span>
 
           <span
-            className={`font-mono text-[9px] transition-colors ${
-              active
+            className={`font-mono text-[9px] transition-colors ${active
                 ? 'text-blue-300'
                 : 'text-white/20 group-hover:text-white/40'
-            }`}
+              }`}
           >
             {active ? 'ACTIVE' : 'OPEN'}
           </span>
         </div>
 
         <p
-          className={`mt-3 text-sm leading-5 transition-colors ${
-            active
+          className={`mt-3 text-sm leading-5 transition-colors ${active
               ? 'text-white'
               : 'text-[var(--fg)]/70 group-hover:text-white'
-          }`}
+            }`}
         >
           {item?.q ?? ''}
         </p>
@@ -374,9 +381,8 @@ function QuestionCard({
           style={{
             transformOrigin: side === 'left' ? 'right' : 'left',
           }}
-          className={`absolute bottom-0 ${
-            side === 'left' ? 'right-0' : 'left-0'
-          } z-10 h-[2px] w-full bg-signal`}
+          className={`absolute bottom-0 ${side === 'left' ? 'right-0' : 'left-0'
+            } z-10 h-[2px] w-full bg-signal`}
         />
       )}
     </motion.button>

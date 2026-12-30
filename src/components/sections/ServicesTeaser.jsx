@@ -181,18 +181,24 @@ function ServiceCard({
     s.description ||
     'We create thoughtful digital solutions designed around your goals.'
 
-  function handleMouseEnter() {
-    setHoveredCard(i)
+  function handlePointerEnter(e) {
+    if (e.pointerType === 'mouse') setHoveredCard(i)
   }
 
-  function handleMouseLeave() {
-    setHoveredCard(null)
+  function handlePointerLeave(e) {
+    if (e.pointerType === 'mouse') setHoveredCard(null)
+  }
+
+  // phones have no cursor: tap to open, tap again to close
+  function handleTap(e) {
+    if (e.pointerType !== 'mouse') setHoveredCard(isHovered ? null : i)
   }
 
   return (
     <motion.div
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onTap={handleTap}
       className="relative w-full h-full min-h-[300px] rounded-[22px] overflow-hidden outline-none"
       initial={{
         opacity: 0,
@@ -349,8 +355,8 @@ function ServiceCard({
               }}
             >
               <h3
-                className="text-2xl sm:text-xl md:text-[22px] font-medium leading-tight m-0" style={{
-                  fontFamily: '"Iceberg", sans-serif',
+                className="text-2xl sm:text-xl md:text-[22px] font-iceberg font-medium leading-tight m-0"
+                style={{
                   color: FG,
                 }}
               >
@@ -403,11 +409,10 @@ function ServiceCard({
                   duration: 0.8,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="text-2xl sm:text-xl md:text-[23px] font-medium leading-tight m-0 pr-2" style={{
-                  fontFamily: '"Iceberg", sans-serif',
+                className="font-iceberg text-xl sm:text-[5px] md:text-[21px] font-medium leading-tight m-0 pr-2"
+                style={{
                   color: BLUE_LIGHT,
-                  textShadow:
-                    '0 0 25px rgba(94,162,255,0.3)',
+                  textShadow: '0 0 25px rgba(94,162,255,0.3)',
                 }}
               >
                 {s.title}
@@ -434,9 +439,9 @@ function ServiceCard({
                   delay: 0.15,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-               className="line-clamp-[10] mt-4 m-0 w-full text-md sm:text-[12px] md:text-[13px] leading-[1.55] max-w-none" style={{
-                  color:
-                    'rgba(245,248,255,0.88)',
+                className="font-mono line-clamp-[10] mt-4 m-0 w-full text-[12px] sm:text-[5px] md:text-[13px] leading-[1.55] max-w-none"
+                style={{
+                  color: 'rgba(245,248,255,0.88)',
                 }}
               >
                 <TypingText
@@ -746,25 +751,28 @@ export default function ServicesTeaser() {
      MOBILE SLIDER
   ========================================================= */
 
-  const [mobileIndex, setMobileIndex] = useState(0)
-  const [isMobileCardHovered, setIsMobileCardHovered] = useState(false)
+  const [[mobileIndex, direction], setSlide] = useState([0, 1])
 
-  useEffect(() => {
-    if (featured.length <= 1 || isMobileCardHovered) {
-      return
+  function goTo(index, dir) {
+    setHoveredCard(null)
+    setSlide([(index + featured.length) % featured.length, dir])
+  }
+
+  function handleDragEnd(event, info) {
+    const { offset, velocity } = info
+
+    if (offset.x < -50 || velocity.x < -500) {
+      goTo(mobileIndex + 1, 1)   // swipe left: next
+    } else if (offset.x > 50 || velocity.x > 500) {
+      goTo(mobileIndex - 1, -1)  // swipe right: previous
     }
+  }
 
-    const timer = setInterval(() => {
-      setMobileIndex((previous) => {
-        return (previous + 1) % featured.length
-      })
-    }, 4000)
-
-    return () => {
-      clearInterval(timer)
-    }
-  }, [featured.length, isMobileCardHovered])
-
+  const slideVariants = {
+    enter: (dir) => ({ opacity: 0, x: dir * 80 }),
+    center: { opacity: 1, x: 0 },
+    exit: (dir) => ({ opacity: 0, x: dir * -80 }),
+  }
   /* =========================================================
      EMPTY STATE
   ========================================================= */
@@ -882,8 +890,7 @@ export default function ServicesTeaser() {
               transition={{
                 duration: 0.8,
               }}
-              className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
-              // style={{
+              className="mt-4 max-w-full text-3xl font-medium leading-tight sm:whitespace-nowrap sm:text-xl lg:text-[clamp(2rem,3vw,3rem)]"              // style={{
               //   color: FG,
               // }}
               style={{ fontFamily: '"Iceberg", sans-serif' }}
@@ -909,7 +916,7 @@ export default function ServicesTeaser() {
                 duration: 0.7,
                 delay: 0.15,
               }}
-              className="mt-4 mb-10 text-base md:text-sm leading-7 md:leading-6 text-white/65 font-mono w-full">
+              className="text-sm leading-7 text-white sm:text-[15px] sm:leading-7 md:text-base font-mono font-lighterm sm:-mt-4 sm:-mb-3 xl:mb-9 xl:mt-7"              >
               We combine technology, design, and strategy to create scalable, practical, and user-friendly digital solutions tailored to the needs of individuals, startups, and organizations.
             </motion.p>
 
@@ -919,7 +926,6 @@ export default function ServicesTeaser() {
           {/* =================================================
               DESKTOP VIEW MORE
           ================================================= */}
-
           <ServiceRail />
 
         </div>
@@ -987,113 +993,46 @@ export default function ServicesTeaser() {
         ================================================= */}
 
         <div className="mt-10 sm:hidden">
+          <div className="relative w-full overflow-hidden">
 
-          <div
-            className="relative w-full overflow-hidden"
-          >
-
-            <AnimatePresence mode="wait"
-            >
-
-              {featured.map((s, i) => {
-
-                if (i !== mobileIndex) {
-                  return null
-                }
-
-                return (
-                  <motion.div
-                    key={
-                      s.slug ||
-                      s.id ||
-                      i
-                    }
-                    initial={{
-                      opacity: 0,
-                      x: 45,
-                      scale: 0.98,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      x: 0,
-                      scale: 1,
-                    }}
-                    exit={{
-                      opacity: 0,
-                      x: -45,
-                      scale: 0.98,
-                    }}
-                    transition={{
-                      duration: 0.65,
-                      ease: [
-                        0.16,
-                        1,
-                        0.3,
-                        1,
-                      ],
-                    }}
-                    className="w-full"
-                    
-                  >
-
-                    <div
-                      onMouseEnter={() => setIsMobileCardHovered(true)}
-                      onMouseLeave={() => setIsMobileCardHovered(false)}
-                      onTouchStart={() => setIsMobileCardHovered(true)}
-                      onTouchEnd={() => setIsMobileCardHovered(false)}
-                    >
-                      <ServiceCard
-                        s={s}
-                        i={i}
-                        isHovered={hoveredCard === i}
-                        setHoveredCard={setHoveredCard}
-                      />
-                    </div>
-
-                  </motion.div>
-                )
-              })}
-
+            <AnimatePresence mode="wait" initial={false} custom={direction}>
+              <motion.div
+                key={mobileIndex}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.6}
+                onDragEnd={handleDragEnd}
+                className="w-full"
+              >
+                <ServiceCard
+                  s={featured[mobileIndex]}
+                  i={mobileIndex}
+                  isHovered={hoveredCard === mobileIndex}
+                  setHoveredCard={setHoveredCard}
+                />
+              </motion.div>
             </AnimatePresence>
 
-
             {/* MOBILE DOTS */}
-
-            <div
-              className="mt-3 flex items-center justify-center gap-2"
-              
-            >
-
+            <div className="mt-3 flex items-center justify-center gap-2">
               {featured.map((_, index) => (
-
                 <button
-                
                   key={index}
                   type="button"
-                  onClick={() =>
-                    setMobileIndex(index)
-                    
-                  }
-                  className={`
-                    h-1.5
-                    rounded-full
-                    transition-all
-                    duration-300
-                    ${mobileIndex === index
-                      ? 'w-7 bg-blue-400'
-                      : 'w-1.5 bg-blue-400/25'
-                    }
-                  `}
-                  aria-label={`Show service ${index + 1
+                  onClick={() => goTo(index, index > mobileIndex ? 1 : -1)}
+                  aria-label={`Show service ${index + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${mobileIndex === index ? 'w-7 bg-blue-400' : 'w-1.5 bg-blue-400/25'
                     }`}
                 />
-
               ))}
-
             </div>
-
           </div>
-
         </div>
 
 
@@ -1112,7 +1051,7 @@ export default function ServicesTeaser() {
             lg:grid-cols-4
             font-mono
           "
-          
+
         >
 
           {featured.map((s, i) => (

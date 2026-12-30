@@ -203,14 +203,30 @@ export default function Contact() {
               duration: 0.7,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="mt-5 max-w-5xl"
+            className="mt-6"
           >
 
             {/* <Eyebrow>Get In Touch</Eyebrow> */}
 
 
             <h1
-             className=" whitespace-nowrap font-thin font-iceberg text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.99] -tracking-wide text-[var(--fg)]">
+              // className=" whitespace-nowrap font-thin font-iceberg text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.99] -tracking-wide text-[var(--fg)]">
+         className="
+  font-thin
+  whitespace-normal
+  text-[55px]
+  leading-[1.05]
+  text-white
+  drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]
+  sm:whitespace-nowrap
+  sm:text-[50px]
+  md:text-[58px]
+  lg:mx-0
+  lg:text-[64px]
+  xl:text-[70px]
+  font-iceberg
+"
+>
               Let&rsquo;s build{' '}
 
               <motion.span
@@ -247,7 +263,7 @@ export default function Contact() {
                 delay: 0.35,
                 duration: 0.6,
               }}
-              className="mb-4 mt-3 max-w-3xl text-xs leading-5 text-[var(--fg)]/55 sm:text-sm lg:text-base"
+              className="mb-4  mt-4  text-sm leading-5 text-[var(--fg)]/55 sm:text-[15px] lg:text-base font-mono"
             >
               Have an idea, product, website, or digital experience in mind?
               Tell us what you are working on and let&rsquo;s turn it into
@@ -316,19 +332,19 @@ export default function Contact() {
                   </div>
 
 
-                  <h2 className="mt-4 max-w-sm font-display text-xl font-semibold leading-tight text-[var(--fg)] lg:text-2xl">
+                  <h2 className="mt-4 max-w-sm font-iceberg text-xl font-thin leading-tight text-[var(--fg)] lg:text-2xl">
                     Your idea starts with a conversation.
                   </h2>
 
 
-                  <p className="mt-2 max-w-sm text-[11px] leading-5 text-[var(--fg)]/45 lg:text-xs">
-                   Give us the context. We&rsquo;ll bring the strategy,
-design, engineering, and execution.
-<br /><br />
+                  <p className="mt-2 max-w-sm text-[11px] leading-5 text-[var(--fg)]/45 lg:text-xs font-mono"> 
+                    Give us the context. We&rsquo;ll bring the strategy,
+                    design, engineering, and execution.
+                    <br /><br />
 
-From the first idea to launch day, we build alongside you.
+                    From the first idea to launch day, we build alongside you.
 
-                  
+
                   </p>
 
                 </div>
@@ -446,14 +462,14 @@ From the first idea to launch day, we build alongside you.
                       </h2>
 
 
-                      <p className="mt-1 max-w-md text-[10px] leading-5 text-blue-100/50 lg:text-xs">
+                      <p className="mt-1 max-w-md text-[10px] leading-5 text-blue-100/50 lg:text-xs font-mono">
                         Share the essentials. We&rsquo;ll take it from there.
                       </p>
 
                     </div>
 
 
-                    <div className="hidden rounded-full border border-blue-400/[0.12] bg-blue-400/[0.06] px-3 py-1.5 font-mono text-[8px] text-blue-300/50 sm:block" />
+                    <div className="hidden rounded-full border border-blue-400/[0.12] bg-blue-400/[0.06] px-3 py-1.5 font-mono text-[8px] text-white sm:block" />
 
                   </div>
 
@@ -563,7 +579,7 @@ From the first idea to launch day, we build alongside you.
                         onFocus={() => setActiveField('details')}
                         onBlur={() => setActiveField(null)}
                         placeholder="What are you building? Tell us about your goals, timeline, or anything else that matters..."
-                        className="relative w-full resize-none rounded-2xl border border-blue-400/[0.10] bg-blue-400/[0.06] px-4 py-3 text-xs leading-5 text-white outline-none placeholder:text-blue-100/25 transition-all duration-300 focus:border-blue-400/[0.25] focus:bg-blue-400/[0.10]"
+                        className="relative w-full resize-none rounded-2xl font-iceberg font-thin border border-blue-400/[0.10] bg-blue-400/[0.06] px-4 py-3 text-xs leading-5 text-white outline-none placeholder:text-white transition-all duration-300 focus:border-blue-400/[0.25] focus:bg-blue-400/[0.10]"
                       />
 
 
@@ -815,7 +831,7 @@ function HumanCommunicationCard() {
         delay: 0.3,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="order-3 relative min-h-[400px] overflow-hidden rounded-[30px] border border-blue-400/[0.10] bg-gradient-to-br from-blue-500/[0.08] via-[#06152f] to-cyan-950/[0.12] shadow-[0_30px_100px_rgba(0,20,80,0.35)] lg:min-h-[400px]"
+      className="order-3  relative min-h-[400px] overflow-hidden rounded-[30px] border border-blue-400/[0.10] bg-gradient-to-br from-blue-500/[0.08] via-[#06152f] to-cyan-950/[0.12] shadow-[0_30px_100px_rgba(0,20,80,0.35)] lg:min-h-[400px]"
     >
       <motion.div
         animate={{
@@ -855,8 +871,8 @@ function HumanCommunicationCard() {
       <div className="relative z-10 flex min-h-[400px] flex-col items-center justify-center px-4 py-6">
         {/* HEADING */}
 
-        <div className="mb-5 rounded-full border border-blue-400/[0.12] bg-blue-500/[0.06] px-4 py-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.20em] text-blue-300 sm:text-sm">
+        <div className="mb-4 rounded-full border border-blue-400/[0.12] bg-blue-500/[0.06] px-4 py-1">
+          <span className="font-mono text-[10px] uppercase tracking-[0.20em] text-blue-300 sm:text-xs">
             Human Communication
           </span>
         </div>
@@ -967,7 +983,7 @@ function HumanCommunicationCard() {
 
         <div className="mt-3 flex items-center gap-2">
           <div className="rounded-2xl rounded-br-md border border-blue-400/15 bg-blue-500/[0.07] px-4 py-3">
-            <p className="font-display text-xs font-medium text-blue-100/90 sm:text-sm">
+            <p className="font-mono text-xs font-medium text-blue-100/90 sm:text-sm">
               “I have an idea...”
             </p>
           </div>
@@ -1001,7 +1017,7 @@ function HumanCommunicationCard() {
           }}
           className="mt-3 rounded-2xl rounded-bl-md border border-cyan-400/15 bg-cyan-400/[0.05] px-4 py-3"
         >
-          <p className="font-display text-xs font-medium text-cyan-100/85 sm:text-sm">
+          <p className="font-mono text-xs font-thin text-white/95 sm:text-sm">
             “Let&rsquo;s build it together.”
           </p>
         </motion.div>
@@ -1009,15 +1025,15 @@ function HumanCommunicationCard() {
         {/* DESCRIPTION */}
 
         <div className="mt-3 text-center">
-          <p className="font-display text-base font-semibold text-white/90 sm:text-md">
+          <p className="font-iceberg text-[14px] font-thin text-white/90 sm:text-[18px]">
             Human ideas.
           </p>
 
-          <p className="mt-1 font-display text-sm font-semibold text-cyan-300 sm:text-base">
+          <p className="mt-1 font-mono text-sm font-thin text-cyan-300 sm:text-sm">
             Meaningful digital conversations.
           </p>
 
-          <p className="mt-3 max-w-[270px] text-xs leading-5 text-blue-100/50 sm:text-xs sm:leading-6">
+          <p className="mt-2 max-w-[270px] text-xs leading-5 text-white/90 sm:text-sm sm:leading-6 font-mono">
             No complicated process. Just talk to us,
             share your idea, and let&rsquo;s create something useful.
           </p>
@@ -1026,11 +1042,35 @@ function HumanCommunicationCard() {
 
       {/* BOTTOM TAGLINE */}
 
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-blue-400/[0.08] bg-blue-500/[0.06] px-3 py-1.5 backdrop-blur-md sm:bottom-4">
-        <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-blue-300/70 sm:text-[10px]">
-          You speak • We listen • We create
-        </span>
-      </div>
+     <div className="
+  relative
+  mx-auto
+  w-fit
+  mb-4
+  max-w-full
+  whitespace-nowrap
+  rounded-full
+  border border-blue-400/[0.08]
+  bg-blue-500/[0.06]
+  px-3 py-2
+  backdrop-blur-md 
+  sm:absolute 
+  sm:bottom-4
+  sm:left-1/2
+  sm:mt-0
+  sm:-translate-x-1/2
+">
+  <span className="
+    font-iceberg
+    text-[10px]
+    uppercase
+    tracking-[0.12em]
+    text-blue-300/70
+    sm:text-[12px]
+  ">
+    You speak • We listen • We create
+  </span>
+</div>
     </motion.div>
   );
 }
@@ -1063,11 +1103,11 @@ function ContactItem({
 
       <span className="min-w-0 flex-1">
 
-        <span className="block font-mono text-[9px] uppercase tracking-[0.15em] text-blue-300/35">
+        <span className="block font-mono text-[10px] uppercase tracking-[0.15em] text-white">
           {label}
         </span>
 
-        <span className="mt-0.5 block truncate text-xs text-blue-100/75 transition-colors group-hover:text-blue-200">
+        <span className="mt-0.5 block truncate text-xs text-white transition-colors group-hover:text-blue-200">
           {value}
         </span>
 
@@ -1149,9 +1189,9 @@ function AnimatedInput({
         className={`mb-1.5 flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.16em] text-blue-300/45 ${labelClassName}`}
       >
 
-        <span>{label}</span>
+        <span>{label}</span>  
 
-        <span className="text-blue-300/60">
+        <span className="text-white">
           {number}
         </span>
 
@@ -1182,7 +1222,7 @@ function AnimatedInput({
           onFocus={onFocus}
           onBlur={onBlur}
           placeholder={placeholder}
-          className={`relative w-full rounded-xl border border-blue-400/[0.10] bg-blue-400/[0.06] px-4 py-2.5 text-xs text-blue-50 outline-none placeholder:text-blue-100/25 transition-all duration-300 focus:border-blue-400/[0.25] focus:bg-blue-400/[0.10] focus:shadow-[0_0_30px_rgba(37,99,235,0.10)] ${className}`}
+          className={`relative w-full rounded-xl border font-iceberg font-thin border-blue-400/[0.10] bg-blue-400/[0.06] px-4 py-2.5 text-xs text-white outline-none placeholder:text-white/80 transition-all duration-300 focus:border-blue-400/[0.25] focus:bg-blue-400/[0.10] focus:shadow-[0_0_30px_rgba(37,99,235,0.10)] ${className}`}
         />
 
 

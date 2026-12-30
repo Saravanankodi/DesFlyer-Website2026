@@ -283,14 +283,7 @@ export default function Footer() {
         {/* MAIN GRID */}
 
         <div
-          className="
-            grid
-            grid-cols-1
-            items-stretch
-            gap-3
-            lg:grid-cols-[1.35fr_0.8fr_0.8fr_0.9fr]
-            lg:gap-7
-          "
+          className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-[1.35fr_0.8fr_0.8fr_0.9fr] lg:gap-7"
         >
 
           {/* =================================================
@@ -298,7 +291,7 @@ export default function Footer() {
           ================================================== */}
 
           <motion.div
-            className="order-1 lg:order-2"
+            className="order-2 col-span-2 lg:order-2 lg:col-span-1 "
             initial={{
               opacity: 0,
               y: 25,
@@ -351,10 +344,11 @@ export default function Footer() {
                   blur-2xl
                   sm:h-28
                   sm:w-28
+                  
                 "
               />
 
-              <div className="relative z-10">
+              <div className="relative z-10 ">
 
                 {/* Header */}
 
@@ -365,7 +359,7 @@ export default function Footer() {
                   <span
                     className="
                       font-iceberg
-                      text-[8px]
+                      text-[12px]
                       font-semibold
                       uppercase
                       tracking-[0.18em]
@@ -381,7 +375,7 @@ export default function Footer() {
 
                 </div>
 
-                <div className="space-y-2 sm:space-y-3 p-5 ">
+                <div className="space-y-2 sm:space-y-6 p-5 ">
 
                   {/* Email */}
 
@@ -407,15 +401,14 @@ export default function Footer() {
 
                       <span
                         className="
-                          font-mono
-                          text-[8px]
-                          uppercase
-                          tracking-[0.1em]
-                          text-[var(--fg)]/25
-                          sm:text-[12px]
-                          sm:tracking-[0.12em]
-                          
-                        "
+  font-mono
+  text-[10px]
+  uppercase
+  tracking-[0.1em]
+  text-[var(--fg)]/35
+  sm:text-[12px]
+  sm:tracking-[0.12em]
+"
                       >
                         Email
                       </span>
@@ -426,13 +419,18 @@ export default function Footer() {
                       className="
                         block
                         break-all
-                        text-[11px]
-                        leading-4
+                       
                         text-[var(--fg)]/60
                         transition-colors
                         group-hover/item:text-signal
-                        sm:text-sm
-                        sm:leading-5
+                       
+                        font-mono
+
+                        text-[12px]
+  leading-5
+  text-[var(--fg)]/60
+  sm:text-[13px]
+  sm:leading-5
                       "
                     >
                       {siteConfig.email}
@@ -464,14 +462,14 @@ export default function Footer() {
 
                       <span
                         className="
-                          font-mono
-                          text-[7px]
-                          uppercase
-                          tracking-[0.1em]
-                          text-[var(--fg)]/25
-                          sm:text-[12px]
-                          sm:tracking-[0.12em]
-                        "
+  font-mono
+  text-[10px]
+  uppercase
+  tracking-[0.1em]
+  text-[var(--fg)]/35
+  sm:text-[12px]
+  sm:tracking-[0.12em]
+"
                       >
                         Phone
                       </span>
@@ -480,12 +478,17 @@ export default function Footer() {
 
                     <span
                       className="
-                        text-[11px]
-                        text-[var(--fg)]/60
-                        transition-colors
-                        group-hover/item:text-signal
-                        sm:text-sm
-                      "
+  
+  text-[var(--fg)]/60
+ 
+
+font-mono
+  text-[12px]
+  leading-5
+  text-[var(--fg)]/60
+  sm:text-sm
+  sm:leading-5
+"
                     >
                       {siteConfig.phone}
                     </span>
@@ -505,14 +508,14 @@ export default function Footer() {
 
                       <span
                         className="
-                          font-mono
-                          text-[7px]
-                          uppercase
-                          tracking-[0.1em]
-                          text-[var(--fg)]/25
-                          sm:text-[12px]
-                          sm:tracking-[0.12em]
-                        "
+  font-mono
+  text-[10px]
+  uppercase
+  tracking-[0.1em]
+  text-[var(--fg)]/35
+  sm:text-[12px]
+  sm:tracking-[0.12em]
+"
                       >
                         Location
                       </span>
@@ -521,12 +524,17 @@ export default function Footer() {
 
                     <p
                       className="
-                        text-[11px]
-                        leading-4
-                        text-[var(--fg)]/50
-                        sm:text-sm
-                        sm:leading-5
-                      "
+
+  text-[var(--fg)]/60
+  
+font-mono
+
+  text-[12px]
+  leading-5
+  text-[var(--fg)]/60
+  sm:text-sm
+  sm:leading-5
+"
                     >
                       {siteConfig.location}
                     </p>
@@ -546,7 +554,7 @@ export default function Footer() {
           ================================================== */}
 
           <motion.div
-            className="order-2 lg:order-1"
+            className="order-1 col-span-2 lg:order-1 lg:col-span-1"
             initial={{
               opacity: 0,
               y: 25,
@@ -770,6 +778,7 @@ export default function Footer() {
                         className="
                           relative
                           z-10
+
                           w-28
                          
                           object-contain
@@ -785,18 +794,20 @@ export default function Footer() {
 
                 {/* Description */}
 
-               <p
-  ref={(el) => el?.style.setProperty('font-size', '15px', 'important')}
-  className="
+                <p
+                  className="
+                  font-mono
     mt-1.5
-    max-w-sm
-    leading-7
-    text-[var(--fg)]/60
     mb-2
+    max-w-sm
+    text-[13px]
+    leading-6
+    text-[var(--fg)]/60
+    sm:text-[15px]
+    sm:leading-7
   "
->
-                  Creating thoughtful digital experiences and innovative products that blend creativity and technology to empower businesses and transform ideas into impactful solutions.
-                </p>
+                >
+                  Creating thoughtful digital experiences and innovative solutions that blend creativity, technology, and strategy to turn ideas into meaningful impact.             </p>
 
                 {/* Availability */}
 
@@ -885,7 +896,7 @@ sm:mt-2                    inline-flex
                         uppercase
                         tracking-[0.16em]
                         text-blue-400
-                        sm:text-[9px]
+                        sm:text-[12px]
                         sm:tracking-[0.2em]
                         
                       "
@@ -895,7 +906,7 @@ sm:mt-2                    inline-flex
 
                   </div>
 
-                  <div className="flex items-center gap-1.5 sm:gap-2 mt-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2 mt-2 space-x-5">
 
                     {siteConfig.socials.map((social) => {
                       const Icon = socialIcons[social.name]
@@ -926,8 +937,7 @@ sm:mt-2                    inline-flex
                           className="
                             group
                             flex
-                            h-8
-                            w-8
+h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12
                             items-center
                             justify-center
                             rounded-lg
@@ -942,20 +952,13 @@ sm:mt-2                    inline-flex
                             hover:bg-blue-500/20
                             hover:text-blue-400
                             hover:shadow-[0_0_20px_rgba(46,111,255,0.2)]
-                            sm:h-9
-                            sm:w-9
                             sm:rounded-xl
+                            mt-3
                           "
                         >
                           <Icon
-                            size={11}
-                            className="
-                              transition-transform
-                              duration-300
-                              group-hover:scale-110
-                              sm:h-3.5
-                              sm:w-3.5
-                            "
+                            size={16}
+                            className="h-5 w-5 sm:h-10 sm:w-10 lg:h-7 lg:w-7"
                           />
                         </motion.a>
                       )
@@ -976,7 +979,7 @@ sm:mt-2                    inline-flex
           ================================================== */}
 
           <motion.div
-            className="order-3 lg:order-3"
+            className="order-3 col-span-2 lg:order-3 lg:col-span-1"
             initial={{
               opacity: 0,
               y: 25,
@@ -996,22 +999,23 @@ sm:mt-2                    inline-flex
 
             <TiltCard
               className="
-                group
-                relative
-                h-full
-                overflow-hidden
-                rounded-2xl
-                border
-                border-[var(--border)]/60
-                bg-[var(--fg)]/[0.012]
-p-2
-sm:p-2.5                transition-all
-                duration-500
-                hover:-translate-y-1
-                hover:border-signal/25
-                sm:rounded-3xl
-                
-              "
+  group
+  relative
+  h-full
+  min-w-0
+  overflow-hidden
+  rounded-2xl
+  border
+  border-[var(--border)]/60
+  bg-[var(--fg)]/[0.012]
+  p-2
+  transition-all
+  duration-500
+  hover:-translate-y-1
+  hover:border-signal/25
+  sm:rounded-3xl
+  sm:p-2.5
+"
             >
 
               <div className="relative z-10">
@@ -1023,7 +1027,7 @@ sm:p-2.5                transition-all
                   <span
                     className="
                       font-iceberg
-                      text-[8px]
+                      text-[12px]
                       font-semibold
                       uppercase
                       tracking-[0.18em]
@@ -1056,7 +1060,7 @@ sm:p-2.5                transition-all
                         border-transparent
                         px-2 py-0.5
 sm:px-2.5 sm:py-1
-                        text-[18px]
+                        text-[20px]
                         text-[var(--fg)]/50
                         transition-all
                         duration-300
@@ -1065,34 +1069,14 @@ sm:px-2.5 sm:py-1
                         hover:text-[var(--fg)]
                         sm:gap-3
                         sm:rounded-xl
-                       
                         sm:text-xl
                       "
                     >
-
-                      <span
-                        className="
-                          font-mono
-                          text-[7px]
-                          text-[var(--fg)]/15
-                          transition-colors
-                          group-hover/item:text-signal
-                          sm:text-[10px]
-                        "
-                      >
+                      <span className="shrink-0 pl-5 font-mono text-[12px] text-[var(--fg)]/30 transition-colors group-hover/item:text-signal sm:text-[10px]">
                         0{index + 1}
                       </span>
 
-                      <span
-                        className="
-                          font-mono
-                          text-[7px]
-                          text-[var(--fg)]/15
-                          transition-colors
-                          group-hover/item:text-signal
-                          sm:text-[13px]
-                        "
-                      >
+                      <span className="min-w-0 pl-5 font-mono text-[12px] leading-5 text-[var(--fg)]/60 transition-colors group-hover/item:text-signal sm:text-[13px]">
                         {link.label}
                       </span>
 
@@ -1128,8 +1112,7 @@ sm:px-2.5 sm:py-1
           ================================================== */}
 
           <motion.div
-            className="order-4 lg:order-4"
-            initial={{
+            className="order-4 col-span-2 lg:order-4 lg:col-span-1" initial={{
               opacity: 0,
               y: 25,
             }}
@@ -1148,22 +1131,23 @@ sm:px-2.5 sm:py-1
 
             <TiltCard
               className="
-                group
-                relative
-                h-full
-                overflow-hidden
-                rounded-2xl
-                border
-                border-[var(--border)]/60
-                bg-[var(--fg)]/[0.012]
-                p-2.5
-                transition-all
-                duration-500
-                hover:-translate-y-1
-                hover:border-signal/25
-                sm:rounded-3xl
-                sm:p-3
-              "
+  group
+  relative
+  h-full
+  min-w-0
+  overflow-hidden
+  rounded-2xl
+  border
+  border-[var(--border)]/60
+  bg-[var(--fg)]/[0.012]
+  p-2
+  transition-all
+  duration-500
+  hover:-translate-y-1
+  hover:border-signal/25
+  sm:rounded-3xl
+  sm:p-2.5
+"
             >
 
               <div className="relative z-10">
@@ -1175,7 +1159,7 @@ sm:px-2.5 sm:py-1
                   <span
                     className="
                       font-iceberg
-                      text-[8px]
+                      text-[12px]
                       font-semibold
                       uppercase
                       tracking-[0.18em]
@@ -1192,7 +1176,7 @@ sm:px-2.5 sm:py-1
                 </div>
 
 
-              <div className="space-y-3 sm:space-y-4">
+                <div className="space-y-3 sm:space-y-2">
 
                   {footerLinks.services.map((link) => (
                     <Link
@@ -1242,10 +1226,17 @@ sm:px-2.5 sm:py-1
                       />
 
                       <span
-  ref={(el) => el?.style.setProperty('font-size', '13px', 'important')}
->
-  {link.label}
-</span>
+                        className="
+    min-w-0
+    text-[12px]
+    leading-5
+    text-[var(--fg)]/60
+    sm:text-[13px]
+    font-mono
+  "
+                      >
+                        {link.label}
+                      </span>
 
                       <FiArrowUpRight
                         size={10}
@@ -1338,14 +1329,7 @@ sm:w-24
             <div className="flex items-center gap-2.5 sm:gap-3">
 
               <motion.div
-                animate={{
-                  rotate: [0, 90, 180, 270, 360],
-                }}
-                transition={{
-                  duration: 10,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
+
                 className="
                   flex
                   h-7
@@ -1358,13 +1342,13 @@ sm:w-24
                   border
                   border-signal/15
                   bg-signal/[0.04]
-                  sm:h-8
-                  sm:w-8
+                  sm:h-14
+                  sm:w-14
                 "
               >
 
                 <motion.img
-                  src="/images/portfolio/logo.png"
+                  src="/images/portfolio/wpng.webp"
                   alt="DesFlyer"
                   className="
                     h-5
@@ -1372,8 +1356,8 @@ sm:w-24
                    
                     object-contain
                     drop-shadow-[0_0_6px_rgba(46,111,255,0.8)]
-                    sm:h-6
-                    sm:w-6
+                    sm:h-10
+                    sm:w-10
                   "
                 />
 
@@ -1402,8 +1386,12 @@ sm:w-24
                     inline-flex
                     items-center
                     gap-1
+                    font-iceberg
+                    text-sm
+                    lg:text-lg
                     transition-colors
                     hover:text-signal
+                    font-thin
                   "
                 >
                   Designed by DesFlyer

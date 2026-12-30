@@ -13,21 +13,29 @@ import { testimonials } from "../../data/testimonials";
 export default function Testimonials() {
   const items = testimonials?.slice(0, 3) || [];
   const [activeIndex, setActiveIndex] = useState(0);
-
+  const [direction, setDirection] = useState(1);
   if (!items.length) return null;
 
   const active = items[activeIndex];
 
-  const nextCard = () => {
-    setActiveIndex((prev) => (prev + 1) % items.length);
+  const goTo = (index, dir) => {
+    setDirection(dir);
+    setActiveIndex((index + items.length) % items.length);
   };
 
-  const prevCard = () => {
-    setActiveIndex(
-      (prev) => (prev - 1 + items.length) % items.length
-    );
+  const nextCard = () => goTo(activeIndex + 1, 1);
+  const prevCard = () => goTo(activeIndex - 1, -1);
+
+  const handleDragEnd = (event, { offset, velocity }) => {
+    if (offset.x < -50 || velocity.x < -500) nextCard();
+    else if (offset.x > 50 || velocity.x > 500) prevCard();
   };
 
+  const slideVariants = {
+    enter: (dir) => ({ opacity: 0, x: dir * 80 }),
+    center: { opacity: 1, x: 0 },
+    exit: (dir) => ({ opacity: 0, x: dir * -80 }),
+  };
   /* =========================================================
      SECTION ENTRANCE
      LEFT SIDE COMES FROM LEFT
@@ -445,118 +453,10 @@ export default function Testimonials() {
           <Eyebrow>Client Experience</Eyebrow>
 
           {/* HEADING */}
-
-          <motion.h2
-            initial={{
-              opacity: 0,
-              y: 35,
-              filter: "blur(8px)",
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-              filter: "blur(0px)",
-            }}
-            viewport={{
-              once: true,
-              amount: 0.15,
-            }}
-            transition={{
-              duration: 0.9,
-              delay: 0.18,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="relative mt-5 max-w-[450px] text-[42px] leading-[0.9] tracking-[-0.055em] sm:text-[52px] lg:text-[58px] xl:text-[60px]"
-                           style={{fontFamily: '"Iceberg", sans-serif'}}
-
-          >
-
-            {/* HEADING GLOW */}
-
-            <motion.div
-              animate={{
-                opacity: [0.35, 0.75, 0.35],
-                scale: [0.9, 1.15, 0.9],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="pointer-events-none absolute -left-8 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-blue-500/[0.08] blur-[60px]"
-            />
-
-            <div className="whitespace-nowrap">
-              <motion.span
-              className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
-                animate={{
-                  backgroundPosition: ["0% center", "100% center", "0% center"],
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-              >
-                Experiences
-              </motion.span>
-
-              <motion.span
-              className="xl:pl-5 mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
-                initial={{
-                  opacity: 0,
-                  x: 25,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  x: 0,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  delay: 0.35,
-                  duration: 0.7,
-                }}
-              >
-                people
-              </motion.span>
-            </div>
-
-            <motion.span
-              className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
-              animate={{
-                backgroundPosition: [
-                  "0% center",
-                  "100% center",
-                  "0% center",
-                ],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            >
-              remember
-            </motion.span>
-
-            <motion.span
-              className="xl:pl-5 mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
-              animate={{
-                opacity: [0.5, 1, 0.5],
-                scale: [1, 1.1, 1],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              !
-            </motion.span>
-
-          </motion.h2>
+          <div className="text-3xl font-iceberg leading-none sm:text-[2.5rem] sm:leading-tight lg:text-[clamp(2rem,3vw,3rem)]">
+            <span className="block whitespace-nowrap">Experiences people</span>
+            <span className="block whitespace-nowrap text-blue-600 ">remember !</span>
+          </div>
 
           {/* DECORATIVE UNDERLINE */}
 
@@ -664,7 +564,7 @@ export default function Testimonials() {
                 10
               </div>
 
-              <div className="mt-1 text-[7px] uppercase tracking-[0.16em] text-[var(--fg)]/25">
+              <div className="mt-1 text-[8px] uppercase tracking-[0.16em] text-[var(--fg)]/25">
                 Reviews
               </div>
             </motion.div>
@@ -688,11 +588,12 @@ export default function Testimonials() {
                 }}
               />
 
-              <div className="font-mono text-lg text-cyan-400">
-                4.0 ⭐
+              <div className="flex items-center gap-1 whitespace-nowrap font-mono text-base text-cyan-400 sm:text-lg">
+                <span>4.0</span>
+                <FiStar size={14} className="shrink-0 fill-current text-yellow-400" />
               </div>
 
-              <div className="mt-1 text-[7px] uppercase tracking-[0.16em] text-[var(--fg)]/25">
+              <div className="mt-1 whitespace-nowrap text-[8px] uppercase tracking-[0.08em] text-[var(--fg)]/25 sm:tracking-[0.16em]">
                 Rating
               </div>
             </motion.div>
@@ -720,7 +621,7 @@ export default function Testimonials() {
                 100%
               </div>
 
-              <div className="mt-1 text-[7px] uppercase tracking-[0.16em] text-[var(--fg)]/25">
+              <div className="mt-1 text-[8px] uppercase tracking-[0.16em] text-[var(--fg)]/25">
                 Verified
               </div>
             </motion.div>
@@ -1248,45 +1149,44 @@ export default function Testimonials() {
 
           <div className="relative flex w-full flex-col items-center lg:hidden">
 
-            <div className="w-full max-w-[420px] overflow-hidden">
-
-              <AnimatePresence mode="wait">
-
+            <div className="w-full max-w-[340px] overflow-hidden">
+              <AnimatePresence mode="wait" initial={false} custom={direction}>
                 <motion.div
                   key={activeIndex}
-                  initial={{
-                    opacity: 0,
-                    x: 40,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    x: 0,
-                  }}
-                  exit={{
-                    opacity: 0,
-                    x: -40,
-                  }}
-                  transition={{
-                    duration: 0.35,
-                    ease: "easeOut",
-                  }}
+                  custom={direction}
+                  variants={slideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.6}
+                  onDragEnd={handleDragEnd}
+                  className="w-full touch-pan-y select-none cursor-grab active:cursor-grabbing"
                 >
-
-                  <TestimonialCard
-                    item={active}
-                    index={activeIndex}
-                    isActive
-                  />
-
+                  <TestimonialCard item={active} index={activeIndex} isActive />
                 </motion.div>
-
               </AnimatePresence>
+            </div>
 
+            {/* DOTS ONLY */}
+            <div className="mt-5 flex items-center justify-center gap-1.5">
+              {items.map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  aria-label={`Show review ${index + 1}`}
+                  onClick={() => goTo(index, index > activeIndex ? 1 : -1)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${activeIndex === index ? "w-7 bg-blue-400" : "w-1.5 bg-[var(--fg)]/15"
+                    }`}
+                />
+              ))}
             </div>
 
             {/* MOBILE CONTROLS */}
 
-            <div className="mt-5 flex items-center gap-3">
+            {/* <div className="mt-5 flex items-center gap-3">
 
               <button
                 type="button"
@@ -1302,9 +1202,7 @@ export default function Testimonials() {
                   <button
                     key={index}
                     type="button"
-                    onClick={() =>
-                      setActiveIndex(index)
-                    }
+                    onClick={() => goTo(index, index > activeIndex ? 1 : -1)}
                     className={`h-1.5 rounded-full transition-all duration-300 ${activeIndex === index
                       ? "w-7 bg-blue-400"
                       : "w-1.5 bg-[var(--fg)]/15"
@@ -1322,7 +1220,7 @@ export default function Testimonials() {
                 <FiChevronRight size={15} />
               </button>
 
-            </div>
+            </div> */}
 
           </div>
 
@@ -1337,162 +1235,75 @@ export default function Testimonials() {
    CARD DESIGN / FUNCTIONALITY PRESERVED
 ============================================================ */
 
-function TestimonialCard({
-  item,
-  index,
-  isActive,
-}) {
+function TestimonialCard({ item, index, isActive }) {
+  const cardNumber = String(index + 1).padStart(2, "0");
+  const names = ["DesFlyer", "Innovation", "Excellence"];
 
-  const cardNumber =
-    ["01", "02", "03"][index] ||
-    String(index + 1).padStart(2, "0");
-  const names = {
-    1: "DesFlyer",
-    2: "Innovation",
-    3: "Excellence",
-  };
   return (
     <div
-      className={`relative min-h-[290px] overflow-hidden rounded-[24px] border border-blue-400/20 bg-[#0D192B] p-5 shadow-[0_25px_70px_rgba(0,0,0,.35)] transition-all duration-500 ${isActive
+      className={`relative overflow-hidden rounded-[20px] border bg-[#0D192B] p-4 transition-all duration-500 lg:min-h-[290px] lg:rounded-[24px] lg:p-5 ${isActive
         ? "border-blue-400/40 shadow-[0_30px_90px_rgba(37,99,235,.22)]"
-        : ""
+        : "border-blue-400/20 shadow-[0_25px_70px_rgba(0,0,0,.35)]"
         }`}
     >
-
-      {/* GLOW */}
-
-      <div
-        className={`pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-blue-500/[0.08] blur-3xl transition-opacity duration-500 ${isActive
-          ? "opacity-100"
-          : "opacity-0"
-          }`}
-      />
-
       {/* TOP */}
-
-      <div className="relative flex items-center justify-between">
-
-        <div className="flex items-center gap-3">
-
-          {/* CARD NUMBER */}
-          <div
-            className={`flex h-11 w-11 items-center justify-center rounded-xl border text-[10px] font-semibold transition-colors ${isActive
-              ? "border-blue-400/20 bg-blue-500/10 text-blue-400"
-              : "border-[var(--border)] bg-[var(--bg)] text-[var(--fg)]/30"
-              }`}
-          >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2 lg:gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-400/20 bg-blue-500/10 text-[10px] font-semibold text-blue-400 lg:h-11 lg:w-11 lg:rounded-xl">
             {cardNumber}
           </div>
 
-          {/* NAME + STARS */}
-          <div className="flex flex-col gap-1">
-
-            <span className="text-xs font-semibold tracking-wide text-[var(--fg)]">
-              {names[cardNumber]}
-            </span>
-
-            <div className="flex gap-1">
+          {/* NAME + STARS IN ONE LINE */}
+          <div className="flex items-center gap-2 whitespace-nowrap">
+            {/* <span className="font-mono text-xs font-semibold text-[var(--fg)]">
+              {names[index]}
+            </span> */}
+            <div className="flex gap-0.5">
               {Array.from({ length: 5 }).map((_, star) => (
-                <FiStar
-                  key={star}
-                  size={11}
-                  className="fill-current text-yellow-400"
-                />
+                <FiStar key={star} size={10} className="shrink-0 fill-current text-yellow-400" />
               ))}
             </div>
-
           </div>
-
         </div>
 
-        {/* ARROW */}
-
         <motion.span
-          animate={{
-            rotate: isActive ? 45 : 0,
-          }}
-          className={`flex h-10 w-10 items-center justify-center rounded-full border ${isActive
-            ? "border-blue-400/20 text-blue-400"
-            : "border-[var(--border)] text-[var(--fg)]/25"
-            }`}
+          animate={{ rotate: isActive ? 45 : 0 }}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-400/20 text-blue-400 lg:h-10 lg:w-10"
         >
-          <FiArrowUpRight size={15} />
+          <FiArrowUpRight size={14} />
         </motion.span>
-
       </div>
 
       {/* QUOTE */}
-
-      <div className="relative mt-7">
-
-        <span className="absolute -left-1 -top-7 font-serif text-7xl leading-none text-blue-400/20">
-          “
-        </span>
-
-        <p
-          className={`relative mt-16 pl-4 leading-7 transition-all duration-300 ${isActive
-            ? "text-[16px] text-[var(--fg)]/75"
-            : "line-clamp-3 text-sm text-[var(--fg)]/45"
-            }`}
-        >
-          {item.quote}
-        </p>
-
-      </div>
+      <p
+        className={`mt-4 font-mono lg:mt-8 ${isActive
+          ? "text-[13px] leading-6 text-[var(--fg)]/75 lg:text-[16px] lg:leading-7"
+          : "line-clamp-3 text-sm leading-7 text-[var(--fg)]/45"
+          }`}
+      >
+        “{item.quote}”
+      </p>
 
       {/* CLIENT */}
-
-      <div className="relative mt-7 border-t border-[var(--border)] pt-5">
-
-        <div className="flex items-center justify-between gap-3">
-
-          <div className="min-w-0">
-
-            <p className="truncate text-sm font-semibold text-[var(--fg)]">
-              {item.name ||
-                item.client ||
-                "Client"}
-            </p>
-
-            <p className="mt-1 truncate text-[9px] uppercase tracking-[0.16em] text-[var(--fg)]/30">
-              {item.role ||
-                item.company ||
-                "Client"}
-            </p>
-
-          </div>
-
-          {/* VERIFIED */}
-
-          {isActive && (
-            <motion.div
-              initial={{
-                opacity: 0,
-                scale: 0.7,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/10 bg-emerald-400/[0.05] px-2.5 py-1.5"
-            >
-
-              <FiCheck
-                size={9}
-                className="text-emerald-400"
-              />
-
-              <span className="text-[7px] uppercase tracking-[0.12em] text-emerald-400/70">
-                Verified
-              </span>
-
-            </motion.div>
-          )}
-
+      <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3 lg:mt-7 lg:pt-5">
+        <div className="min-w-0">
+          <p className="truncate font-mono text-xs font-semibold text-[var(--fg)] lg:text-sm">
+            {item.name || item.client || "Client"}
+          </p>
+          <p className="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--fg)]/30">
+            {item.role || item.company || "Client"}
+          </p>
         </div>
 
+        {isActive && (
+          <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/10 bg-emerald-400/[0.05] px-2.5 py-1">
+            <FiCheck size={9} className="text-emerald-400" />
+            <span className="font-mono text-[7px] uppercase tracking-[0.12em] text-emerald-400/70">
+              Verified
+            </span>
+          </div>
+        )}
       </div>
-
     </div>
   );
 }

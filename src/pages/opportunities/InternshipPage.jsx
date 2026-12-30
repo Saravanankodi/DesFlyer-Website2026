@@ -1163,6 +1163,7 @@ export default function InternshipPage() {
   const [showApplication, setShowApplication] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [resumeLink, setResumeLink] = useState('')
 
@@ -1437,26 +1438,27 @@ export default function InternshipPage() {
 
 
   const handleSubmit = async () => {
-    if (!validateStep()) return
+  if (!validateStep()) return
 
-    try {
-      setIsSubmitting(true)
-      setErrorMessage('')
+  try {
+    setIsSubmitting(true)
+    setErrorMessage('')
 
-      await submitInternshipApplication(form)
+    await submitInternshipApplication(form)
 
-      setSubmitted(true)
-    } catch (error) {
-      console.error('Firestore submission error:', error)
+    setSubmitted(true)
+    setShowSuccessPopup(true)
+  } catch (error) {
+    console.error('Firestore submission error:', error)
 
-      setErrorMessage(
-        error?.message ||
-        'Something went wrong while submitting your application. Please try again.'
-      )
-    } finally {
-      setIsSubmitting(false)
-    }
+    setErrorMessage(
+      error?.message ||
+      'Something went wrong while submitting your application. Please try again.'
+    )
+  } finally {
+    setIsSubmitting(false)
   }
+}
 
   const progress = Math.round(
     (currentStep / steps.length) *
@@ -1950,8 +1952,7 @@ export default function InternshipPage() {
               min-h-[500px]
               items-center
               lg:min-h-[560px]
-              lg:grid-cols-[1fr_0.9fr]
-            "
+lg:grid-cols-[1fr_1fr]            "
           >
             {/* LEFT */}
 
@@ -1972,13 +1973,15 @@ export default function InternshipPage() {
                   duration: 0.5,
                 }}
                 className="
-                  mb-6
+                  // mb-10
+                  mt-5
                   flex
                   min-w-0
                   items-center
                   gap-3
-                  sm:mb-8
+                  sm:mb-4
                   sm:gap-4
+                  xl:-mb-5
                 "
               >
                 <div className="h-px w-7 shrink-0 bg-blue-400/50 sm:w-12" />
@@ -1987,11 +1990,11 @@ export default function InternshipPage() {
                   className="
                     truncate
                     font-mono
-                    text-[7px]
+                    text-[10px]
                     uppercase
                     tracking-[0.13em]
-                    text-white/40
-                    sm:text-[9px]
+                    text-white/90
+                    sm:text-[12px]
                     sm:tracking-[0.2em]
                   "
                 >
@@ -2039,7 +2042,9 @@ export default function InternshipPage() {
                   className="
                     mt-5
                     font-iceberg
-                    text-[42px]
+                    text-[55px]
+                    text-center 
+                    sm:text-left
                     font-thin
                     leading-[0.88]
                     tracking-tight
@@ -2141,14 +2146,15 @@ export default function InternshipPage() {
                 }}
                 className="
                   mt-5
-                  max-w-[490px]
-                  text-[12px]
+                  // max-w-[490px]
+                  text-sm
                   leading-6
                   text-white
                   sm:mt-6
                   sm:text-[13px]
                   sm:leading-7
                   xl:text-[15px]
+                  font-mono
                 "
               >
                 Work alongside our team on real products,
@@ -2254,259 +2260,135 @@ export default function InternshipPage() {
 
             {/* DESKTOP STATS */}
 
-            <div className="relative hidden h-[570px] lg:block">
-              <div
-                className="
-                  absolute
-                  right-0
-                  top-[80px]
-                  z-30
-                  flex
-                  flex-col
-                  gap-3
-                  xl:right-[-20px]
-                "
-              >
-                {[
-                  {
-                    value: allOpenings.filter(
-                      (opening) => opening.status === 'Open'
-                    ).length,
-                    label: 'Open Tracks',
-                    icon: FiUsers,
-                    delay: 0.3,
-                  },
-                  {
-                    value: '01',
-                    label: 'Real Projects',
-                    icon: FiCode,
-                    delay: 0.4,
-                  },
-                  {
-                    value: '360°',
-                    label: 'Hands-on Learning',
-                    icon: FiTrendingUp,
-                    delay: 0.5,
-                  },
-                ].map((item) => {
-                  const Icon = item.icon
+            
+{/* DESKTOP HERO SHOWCASE */}
 
-                  return (
-                    <motion.div
-                      key={item.label}
-                      initial={{
-                        opacity: 0,
-                        x: 40,
-                        filter: 'blur(8px)',
-                      }}
-                      animate={{
-                        opacity: 1,
-                        x: 0,
-                        filter: 'blur(0px)',
-                      }}
-                      transition={{
-                        duration: 0.7,
-                        delay: item.delay,
-                        ease: [
-                          0.22,
-                          1,
-                          0.36,
-                          1,
-                        ],
-                      }}
-                      whileHover={{
-                        x: -6,
-                        scale: 1.025,
-                        transition: {
-                          duration: 0.25,
-                        },
-                      }}
-                      className="
-                        group
-                        relative
-                        mt-3
-                        w-[190px]
-                        overflow-hidden
-                        rounded-xl
-                        border
-                        border-blue-400/70
-                        bg-blue-900/90
-                        shadow-[0_0_40px_rgba(37,99,235,0.18)]
-                        px-4
-                        py-3
-                        transition-all
-                        duration-500
-                        hover:border-blue-400/70
-                        hover:bg-blue-500/10
-                        hover:shadow-[0_0_40px_rgba(37,99,235,0.18)]
-                        sm:px-6
-                        sm:py-3.5
-                        xl:w-[210px]
-                      "
-                    >
-                      <div
-                        className="
-                          pointer-events-none
-                          absolute
-                          -right-8
-                          -top-8
-                          h-24
-                          w-24
-                          rounded-full
-                          bg-blue-400/10
-                          blur-2xl
-                          transition-all
-                          duration-500
-                          group-hover:bg-blue-400/20
-                        "
-                      />
+<div className="relative hidden h-[570px] lg:block">
+  {/* Ambient glow */}
+  <div className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/[0.09] blur-[100px]" />
 
-                      <div
-                        className="
-                          absolute
-                          left-0
-                          top-0
-                          h-[2px]
-                          w-0
-                          bg-gradient-to-r
-                          from-blue-400
-                          via-blue-300
-                          to-transparent
-                          transition-all
-                          duration-500
-                          group-hover:w-full
-                        "
-                      />
+  {/* Main showcase */}
+  {/* <motion.div
+    initial={{ opacity: 0, y: 35, scale: 0.96 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    transition={{ duration: 0.8, delay: 0.3 }}
+    className="absolute left-4 top-[105px] w-[340px] overflow-hidden rounded-2xl border border-blue-400/30 bg-[#06152b]/90 p-6 shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl xl:left-0 xl:w-[370px]"
+  >
+    <div className="flex items-center justify-between">
+      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-blue-300/60">
+        DESFLYER / CAREERS
+      </span>
+      <span className="flex items-center gap-2 text-[9px] font-mono uppercase text-green-400">
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
+        Opportunities
+      </span>
+    </div>
 
-                      <div className="relative flex items-center gap-3">
-                        <div
-                          className="
-                            flex
-                            h-10
-                            w-10
-                            shrink-0
-                            items-center
-                            justify-center
-                            rounded-xl
-                            border
-                            border-blue-400/30
-                            bg-blue-200/10
-                            text-blue-300
-                            transition-all
-                            duration-300
-                            group-hover:border-blue-400/60
-                            group-hover:bg-blue-400/[0.15]
-                            group-hover:shadow-[0_0_20px_rgba(37,99,235,0.18)]
-                          "
-                        >
-                          <Icon
-                            className="
-                              h-5
-                              w-5
-                              transition-transform
-                              duration-300
-                              group-hover:scale-110
-                              
-                            "
-                          />
-                        </div>
+    <div className="mt-8">
+      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-blue-400">
+        Your journey starts here
+      </div>
 
-                        <div className="min-w-0">
-                          <div
-                            className="
-                              text-[24px]
-                              font-semibold
-                              leading-none
-                              tracking-[-0.04em]
-                              text-white
-                              transition-colors
-                              duration-300
-                              group-hover:text-blue-200
-                            "
-                            style={{
-                              fontFamily:
-                                '"Chakra Petch", sans-serif',
-                            }}
-                          >
-                            {item.value}
-                          </div>
+      <h2 className="mt-3 font-iceberg text-[38px] leading-[1.05] text-white">
+        Learn.
+        <br />
+        Build.
+        <br />
+        <span className="bg-gradient-to-r from-blue-300 to-blue-600 bg-clip-text text-transparent">
+          Experience.
+        </span>
+      </h2>
 
-                          <div
-                            className="
-                              mt-1
-                              text-[9px]
-                              font-medium
-                              uppercase
-                              tracking-[0.12em]
-                              text-white/45
-                              transition-colors
-                              duration-300
-                              group-hover:text-blue-100/65
-                              xl:text-[11px]
-                            "
-                          >
-                            {item.label}
-                          </div>
-                        </div>
-                      </div>
+      <p className="mt-4 max-w-[290px] text-[12px] leading-6 text-white/50">
+        Turn your knowledge into real-world skills through practical projects and collaborative learning.
+      </p>
+    </div>
 
-                      <div
-                        className="
-                          mt-4
-                          h-px
-                          w-full
-                          bg-white/[0.06]
-                          transition-colors
-                          duration-500
-                          group-hover:bg-blue-400/20
-                        "
-                      />
+    <div className="mt-7 border-t border-white/10 pt-5">
+      <div className="mb-4 flex items-center justify-between">
+        <span className="font-mono text-[9px] uppercase tracking-wider text-white/40">
+          Internship opportunities
+        </span>
+        <span className="font-mono text-xs text-blue-300">
+          {allOpenings.filter((opening) => opening.status === 'Open').length} Open
+        </span>
+      </div>
 
-                      {/* <div className="mt-2 flex items-center justify-between">
-                        <span
-                          className="
-                            text-[8px]
-                            uppercase
-                            tracking-[0.18em]
-                            text-white/25
-                            transition-colors
-                            duration-300
-                            group-hover:text-blue-200/40
-                          "
-                        >
-                          DESFLYER
-                        </span>
+      <div className="flex flex-wrap gap-2">
+        {['Real Projects', 'Team Learning', 'Skill Growth'].map((item) => (
+          <span
+            key={item}
+            className="rounded-lg border border-blue-400/20 bg-blue-400/[0.06] px-3 py-2 text-[9px] text-blue-100/70"
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
 
-                        <span
-                          className="
-                            h-1.5
-                            w-1.5
-                            rounded-full
-                            bg-blue-400
-                            shadow-[0_0_10px_rgba(59,130,246,0.8)]
-                          "
-                        />
-                      </div> */}
+    <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-4">
+      <span className="font-mono text-[9px] tracking-widest text-white/30">
+        BUILD YOUR FUTURE
+      </span>
+      <FiTrendingUp className="text-blue-400" size={18} />
+    </div>
+  </motion.div> */}
 
-                      <div
-                        className="
-                          absolute
-                          bottom-0
-                          left-0
-                          h-[2px]
-                          w-0
-                          bg-blue-400
-                          shadow-[0_0_14px_rgba(59,130,246,0.7)]
-                          transition-all
-                          duration-500
-                          group-hover:w-full
-                        "
-                      />
-                    </motion.div>
-                  )
-                })}
+  {/* Floating statistics */}
+  <div className="absolute right-0 top-[80px] z-30 flex flex-col gap-3 xl:right-[-20px]">
+    {[
+      {
+        value: allOpenings.filter(
+          (opening) => opening.status === 'Open'
+        ).length,
+        label: 'Open Tracks',
+        icon: FiUsers,
+        delay: 0.4,
+      },
+      {
+        value: '01',
+        label: 'Real Projects',
+        icon: FiCode,
+        delay: 0.5,
+      },
+      {
+        value: '360°',
+        label: 'Hands-on Learning',
+        icon: FiTrendingUp,
+        delay: 0.6,
+      },
+    ].map((item) => {
+      const Icon = item.icon
+
+      return (
+        <motion.div
+          key={item.label}
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: item.delay }}
+          whileHover={{ x: -6, scale: 1.025 }}
+          className="group relative w-[175px] overflow-hidden rounded-xl border border-blue-400/40 bg-[#071b38]/95 px-4 py-4 shadow-[0_10px_40px_rgba(0,0,0,0.3)] xl:w-[190px]"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-400/10 text-blue-300">
+              <Icon size={19} />
+            </div>
+
+            <div>
+              <div className="font-display text-2xl font-semibold text-white">
+                {item.value}
+              </div>
+              <div className="mt-1 text-[9px] uppercase tracking-wider text-white/45">
+                {item.label}
               </div>
             </div>
+          </div>
+        </motion.div>
+      )
+    })}
+  </div>
+</div>
+
           </div>
         </div>
 
@@ -2603,16 +2485,7 @@ export default function InternshipPage() {
             >
               <div className="min-w-0">
                 <h2
-                  className="
-                    font-iceberg
-                    text-3xl
-                    tracking-tight
-                    font-thin
-                    leading-tight
-                    text-[var(--fg)]
-                    sm:text-3xl
-                    lg:text-4xl
-                  "
+                 className="mt-4 font-iceberg text-[clamp(1.8rem,6vw,3.2rem)] font-thin leading-tight text-[var(--fg)]"
                 >
                   Choose where you want to grow.
                 </h2>
@@ -2627,6 +2500,7 @@ export default function InternshipPage() {
                     sm:mt-4
                     sm:text-base
                     sm:leading-7
+                    font-mono
                   "
                 >
                   Find an internship track that
@@ -3918,7 +3792,245 @@ export default function InternshipPage() {
       ======================================================== */}
 
       <FAQ />
+{/* ========================================================
+    APPLICATION SUCCESS POPUP
+======================================================== */}
 
+<AnimatePresence>
+  {showSuccessPopup && (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="
+        fixed
+        inset-0
+        z-[10000]
+        flex
+        items-center
+        justify-center
+        bg-[#020712]/85
+        px-4
+        py-6
+        backdrop-blur-md
+      "
+    >
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 30,
+          scale: 0.92,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+          scale: 1,
+        }}
+        exit={{
+          opacity: 0,
+          y: 20,
+          scale: 0.95,
+        }}
+        transition={{
+          duration: 0.4,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className="
+          relative
+          w-full
+          max-w-[460px]
+          overflow-hidden
+          rounded-[26px]
+          border
+          border-blue-400/25
+          bg-[#071426]
+          p-7
+          text-center
+          shadow-[0_30px_100px_rgba(0,0,0,0.6)]
+          sm:rounded-[32px]
+          sm:p-10
+        "
+      >
+        {/* Background glow */}
+        <div className="
+          pointer-events-none
+          absolute
+          -right-20
+          -top-20
+          h-48
+          w-48
+          rounded-full
+          bg-blue-500/20
+          blur-[70px]
+        " />
+
+        <div className="
+          pointer-events-none
+          absolute
+          -bottom-20
+          -left-20
+          h-48
+          w-48
+          rounded-full
+          bg-cyan-500/10
+          blur-[70px]
+        " />
+
+        {/* Success icon */}
+        <motion.div
+          initial={{ scale: 0, rotate: -30 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{
+            delay: 0.15,
+            type: 'spring',
+            stiffness: 200,
+            damping: 14,
+          }}
+          className="
+            relative
+            mx-auto
+            flex
+            h-20
+            w-20
+            items-center
+            justify-center
+            rounded-[24px]
+            border
+            border-blue-400/30
+            bg-blue-500/15
+            text-blue-400
+            shadow-[0_0_40px_rgba(46,111,255,0.2)]
+          "
+        >
+          <FiCheckCircle size={38} />
+        </motion.div>
+
+        {/* Content */}
+        <div className="relative z-10">
+          <div className="
+            mt-7
+            font-mono
+            text-[9px]
+            uppercase
+            tracking-[0.25em]
+            text-blue-400
+          ">
+            Application Received
+          </div>
+
+          <h3 className="
+            mt-3
+            font-iceberg
+            text-3xl
+            leading-tight
+            text-white
+            sm:text-4xl
+          ">
+            Successfully Applied!
+          </h3>
+
+          <p className="
+            mx-auto
+            mt-4
+            max-w-sm
+            text-sm
+            leading-7
+            text-white/55
+          ">
+            Thank you for applying to DesFlyer. Your
+            application has been submitted successfully.
+            Our team will review your details and contact
+            you regarding the next steps.
+          </p>
+
+          {/* Status */}
+          <div className="
+            mx-auto
+            mt-6
+            flex
+            w-fit
+            items-center
+            gap-2
+            rounded-full
+            border
+            border-green-400/20
+            bg-green-400/5
+            px-4
+            py-2
+          ">
+            <span className="
+              h-2
+              w-2
+              rounded-full
+              bg-green-400
+              shadow-[0_0_10px_#4ade80]
+            " />
+            <span className="
+              font-mono
+              text-[9px]
+              uppercase
+              tracking-wider
+              text-green-400
+            ">
+              Submission Successful
+            </span>
+          </div>
+
+          {/* Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setShowSuccessPopup(false)
+              setShowApplication(false)
+              setSubmitted(false)
+              setCurrentStep(1)
+            }}
+            className="
+              group
+              mt-8
+              flex
+              min-h-12
+              w-full
+              items-center
+              justify-center
+              gap-3
+              rounded-xl
+              bg-blue-600
+              px-6
+              py-3
+              text-xs
+              font-semibold
+              uppercase
+              tracking-wider
+              text-white
+              shadow-[0_10px_35px_rgba(37,99,235,0.25)]
+              transition-all
+              duration-300
+              hover:bg-blue-500
+              hover:shadow-[0_10px_40px_rgba(37,99,235,0.4)]
+            "
+          >
+            Done
+            <FiArrowRight
+              size={15}
+              className="transition-transform group-hover:translate-x-1"
+            />
+          </button>
+
+          <p className="
+            mt-5
+            font-mono
+            text-[8px]
+            tracking-widest
+            text-white/25
+          ">
+            DESFLYER / CAREERS
+          </p>
+        </div>
+      </motion.div>
+    </motion.div>
+  )}
+</AnimatePresence>
       {/* ========================================================
           CTA
       ======================================================== */}

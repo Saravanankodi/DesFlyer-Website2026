@@ -54,8 +54,7 @@ export default function FAQ({
   const current = items[active];
 
   return (
-    <section className="relative overflow-hidden px-6 pb-24 pt-24 lg:px-10">
-      {/* =====================================================
+<section className="relative overflow-hidden px-4 pb-10 pt-10 sm:px-6 sm:pb-24 sm:pt-24 lg:px-10">      {/* =====================================================
           BACKGROUND
       ===================================================== */}
 
@@ -105,7 +104,7 @@ export default function FAQ({
           transition={{
             duration: 0.6,
           }}
-          className="mt-5 font-display text-center text-[clamp(2rem,4vw,3rem)] font-bold text-[var(--fg)]"
+          className="mt-5 font-iceberg text-center text-[clamp(2rem,4vw,3rem)] font-thin text-[var(--fg)]"
         >
           {title}
         </motion.h2>
@@ -126,7 +125,7 @@ export default function FAQ({
             duration: 0.6,
             delay: 0.15,
           }}
-          className="mt-4  text-sm text-center text-[var(--fg)] opacity-60 sm:text-base"
+          className="mt-4 font-mono text-sm text-center text-[var(--fg)] opacity-60 sm:text-base"
         >
           Great digital experiences start with the right questions. Find the
           answers you need and see how we turn complex ideas into simple
@@ -154,7 +153,7 @@ export default function FAQ({
           transition={{
             duration: 0.7,
           }}
-          className="relative mt-8 overflow-hidden rounded-3xl border border-[var(--border)] bg-black/40 shadow-2xl backdrop-blur-xl"
+          className="relative mt-5 overflow-hidden rounded-3xl sm:mt-8 border border-[var(--border)] bg-black/40 shadow-2xl backdrop-blur-xl"
         >
           {/* =================================================
               GLOW
@@ -204,12 +203,12 @@ export default function FAQ({
               RIGHT = QUESTIONS
           ================================================= */}
 
-          <div className="relative z-10 grid min-h-[400px] lg:grid-cols-[1.35fr_0.75fr]">            {/* =================================================
+          <div className="relative z-10 grid min-h-0 sm:min-h-[400px] lg:grid-cols-[1.35fr_0.75fr]">  
+                      {/* =================================================
                 LEFT TERMINAL
             ================================================= */}
 
-            <div className="relative p-5 font-mono sm:p-6 lg:p-7">
-              {/* SYSTEM */}
+<div className="relative min-h-[310px] p-4 font-mono sm:min-h-0 sm:p-6 lg:p-7">              {/* SYSTEM */}
 
               <p className="mb-4 text-sm text-signal">SYSTEM ONLINE ●</p>
 
@@ -238,7 +237,7 @@ export default function FAQ({
                     duration: 0.2,
                     ease: "easeInOut",
                   }}
-                  className="mt-3 max-w-2xl text-lg leading-relaxed text-white sm:text-xl lg:text-2xl"
+                  className="mt-3 max-w-2xl text-lg leading-relaxed font-iceberg text-white sm:text-xl lg:text-2xl"
                 >
                   &gt; {current.q}
                 </motion.h3>
@@ -250,25 +249,25 @@ export default function FAQ({
 
               {/* AI RESPONSE */}
 
-              
-{/* AI RESPONSE */}
-<div className="text-xs uppercase tracking-[0.15em] text-white/40">
-  AI_RESPONSE:
-</div>
 
-<div className="mt-3 w-full max-w-2xl min-w-0 overflow-visible pl-1 text-sm leading-6 text-white/80 sm:text-base">
-  <span className="whitespace-pre-wrap break-words">
-    <TypingText key={active} text={current?.a} />
-  </span>
+              {/* AI RESPONSE */}
+              <div className="text-xs uppercase tracking-[0.15em] text-white/40">
+                AI_RESPONSE:
+              </div>
 
-  <span className="ml-0.5 animate-pulse text-signal">▋</span>
-</div>
+              <div className="mt-3 w-full max-w-2xl min-w-0 overflow-visible pl-1 text-sm leading-6 text-white/80 sm:text-base">
+                <span className="whitespace-pre-wrap break-words">
+                  <TypingText key={active} text={current?.a} />
+                </span>
+
+                <span className="ml-0.5 animate-pulse text-signal">▋</span>
+              </div>
 
 
               {/* BOTTOM STATUS */}
 
               <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between border-t border-white/[0.06] pt-3 sm:left-6 sm:right-6 lg:left-7 lg:right-7">
-                <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-white/25">
+                <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-white/55">
                   RESPONSE_GENERATED
                 </span>
 
@@ -287,16 +286,16 @@ export default function FAQ({
 
               <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3">
                 <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-blue-300/60">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-blue-300/60">
                     AVAILABLE_QUERIES
                   </p>
 
-                  <p className="mt-1 font-mono text-[7px] uppercase tracking-[0.15em] text-white/20">
+                  <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.15em] text-white/50">
                     SELECT COMMAND
                   </p>
                 </div>
 
-                <span className="font-mono text-[8px] text-white/20">
+                <span className="font-iceberg text-[8px] text-white/50">
                   {String(items.length).padStart(2, "0")}
                 </span>
               </div>
@@ -305,8 +304,7 @@ export default function FAQ({
                   SCROLLABLE QUESTIONS
               ================================================= */}
 
-              <div className="faq-scroll h-[300px] overflow-y-auto px-4 py-3">
-                <div className="space-y-2">
+<div className="faq-scroll h-[220px] overflow-y-auto px-3 py-2 sm:h-[300px] sm:px-4 sm:py-3">                <div className="space-y-2">
                   {items.map((item, index) => {
                     const isActive = active === index;
 
@@ -362,7 +360,7 @@ export default function FAQ({
                           </div>
 
                           <p
-                            className={`mt-2 text-md leading-5 transition-all duration-300 ${isActive
+                            className={`mt-2 font-iceberg font-thin text-md leading-5 transition-all duration-300 ${isActive
                               ? "text-white drop-shadow-[0_0_8px_rgba(96,165,250,0.8)]"
                               : "text-white/75 drop-shadow-[0_0_5px_rgba(96,165,250,0.25)] group-hover:text-white group-hover:drop-shadow-[0_0_8px_rgba(96,165,250,0.6)]"
                               }`}
@@ -393,7 +391,7 @@ export default function FAQ({
 
               {items.length > 5 && (
                 <div className="pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full border border-blue-400/10 bg-black/50 px-3 py-1 backdrop-blur-md">
-                  <span className="font-mono text-[7px] uppercase tracking-[0.15em] text-blue-300/40">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-blue-300/90">
                     Scroll questions
                   </span>
                 </div>

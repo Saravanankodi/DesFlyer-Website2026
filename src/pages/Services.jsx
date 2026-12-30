@@ -913,7 +913,7 @@ function ServiceTile({
                 DES / CAPABILITY /{" "}
                 {String(index + 1).padStart(2, "0")}
               </div> */}
-
+            {/* 
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: 85 }}
@@ -930,7 +930,7 @@ function ServiceTile({
                   via-cyan-300
                   to-transparent
                 "
-            />
+            /> */}
 
             <motion.h3
               initial={{
@@ -950,21 +950,17 @@ function ServiceTile({
                   : 0.4,
               }}
               className="
-                  max-w-[850px]
-                  break-words
-                  text-xl
-                  font-semibold
-                  leading-[0.98]
-                  tracking-[-0.04em]
-                  text-white
-                  sm:text-2xl
-                  md:text-3xl
-                  lg:text-4xl
-                "
-              style={{
-                fontFamily:
-                  '"Chakra Petch", sans-serif',
-              }}
+  max-w-[850px]
+  break-words
+  text-[20px]
+  leading-[1.1]
+  tracking-[-0.02em]
+  text-white
+  font-iceberg
+  font-thin
+  sm:text-[35px]
+"
+
             >
               {service.title}
             </motion.h3>
@@ -979,30 +975,41 @@ function ServiceTile({
                 y: 0,
               }}
               transition={{
-                delay: shouldReduceMotion
-                  ? 0
-                  : 0.2,
-                duration: shouldReduceMotion
-                  ? 0
-                  : 0.4,
+                delay: shouldReduceMotion ? 0 : 0.2,
+                duration: shouldReduceMotion ? 0 : 0.4,
               }}
               className="
-                  mt-3 max-w-3xl
-                  break-words
-                  text-[90px]
-                  leading-6
-                  text-white
-                  sm:mt-4
-                  sm:text-xs
-                  md:text-sm
-                "
+    mt-3
+    max-w-3xl
+    break-words
+    text-xs
+    leading-5
+    text-white
+    sm:mt-4
+    sm:text-sm
+    sm:leading-6
+    font-mono
+  "
             >
-              {service.body ||
-                service.description ||
-                service.content}
+              <span className="sm:hidden">
+                {(service.body ||
+                  service.description ||
+                  service.content ||
+                  "")
+                  .trim()
+                  .split(/\s+/)
+                  .slice(0, 40)
+                  .join(" ")}
+              </span>
+
+              <span className="hidden sm:inline">
+                {service.body ||
+                  service.description ||
+                  service.content}
+              </span>
             </motion.p>
 
-            {Array.isArray(service.benefits) &&
+            {/* {Array.isArray(service.benefits) &&
               service.benefits.length > 0 && (
                 <motion.div
                   initial={{
@@ -1027,6 +1034,7 @@ function ServiceTile({
                       mt-4 flex max-w-3xl
                       flex-wrap gap-1.5
                       sm:mt-5 sm:gap-2
+                      font-mono
                     "
                 >
                   {service.benefits
@@ -1066,7 +1074,7 @@ function ServiceTile({
                       </div>
                     ))}
                 </motion.div>
-              )}
+              )} */}
           </div>
         </motion.div>
         ) : (
@@ -1093,21 +1101,20 @@ function ServiceTile({
             >
               <span
                 className="
-                  block max-w-[88%]
-                  break-words
-                  text-[10px]
-                  font-semibold
-                  leading-[1.15]
-                  text-white
-                  transition-colors duration-300
-                  group-hover:text-blue-200
-                  sm:text-xs
-                  md:text-sm
-                "
-                style={{
-                  fontFamily:
-                    '"Chakra Petch", sans-serif',
-                }}
+  block
+  max-w-[88%]
+  break-words
+  text-[16px]
+  font-thin
+  leading-[1.15]
+  text-white
+  transition-colors
+  duration-300
+  group-hover:text-blue-200
+  sm:text-[18px]
+  font-iceberg
+"
+
               >
                 {service.title}
               </span>
@@ -1147,7 +1154,13 @@ function ServiceTile({
                     </span>
                   </div>
 
-                  <p className="text-[9px] leading-4 text-slate-200/85 sm:text-[10px] sm:leading-5">
+                  <p className="
+  text-xs
+  leading-5
+  text-slate-200/85
+  sm:text-xs
+  sm:leading-6
+">
                     {(service.body ||
                       service.description ||
                       service.content ||
@@ -1157,18 +1170,25 @@ function ServiceTile({
                       .slice(0, 5)
                       .join(" ")}
                   </p>
-                  {Array.isArray(service.benefits) && service.benefits.length > 0 && (
+                  {/* {Array.isArray(service.benefits) && service.benefits.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {service.benefits.slice(0, 2).map((benefit) => (
                         <span
                           key={String(benefit)}
-                          className="max-w-full truncate rounded-full border border-blue-300/15 bg-blue-500/[0.08] px-2 py-1 font-mono text-[6px] uppercase tracking-[0.12em] text-blue-100/75 sm:text-[7px]"
+                          className=" hidden sm:block 
+  max-w-[150px]
+  truncate
+  text-[7px]
+  text-slate-200
+  sm:max-w-none
+  sm:text-[9px]
+"
                         >
                           {benefit}
                         </span>
                       ))}
                     </div>
-                  )}
+                  )} */}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1297,8 +1317,8 @@ function CategoryHeader({
           </span>
         </div>
 
-       <h3
-  className="
+        <h3
+          className="
     font-iceberg
     text-2xl
     font-normal
@@ -1309,19 +1329,19 @@ function CategoryHeader({
     md:text-4xl
     lg:text-5xl
   "
->
-  {category.title}
-</h3>
+        >
+          {category.title}
+        </h3>
 
         <p
           className="
             mt-3
-            max-w-2xl
             text-xs
             leading-6
-            text-slate-500
-            sm:text-sm
+            text-white
+            sm:text-[17px]
             sm:leading-7
+            font-mono
           "
         >
           {category.description}
@@ -1423,118 +1443,118 @@ export default function Services() {
   const servicesWithCloudManagement = useMemo(() => {
     const additionalServices = [
       {
-  title: "Database Management",
-  body: "Design, organize and maintain business databases so that information stays accurate, consistent and easy to access.",
-  benefits: ["Database Design", "Data Integrity", "Routine Maintenance"],
-},
+        title: "Database Management",
+        body: "We design and maintain structured databases that keep business information accurate, organized and easy to retrieve. From data modeling and migration to access permissions and maintenance, we protect records and support applications and teams that depend on reliable information daily.",
+        benefits: ["Database Design", "Data Integrity", "Routine Maintenance"],
+      },
       {
         title: "Search Engine Optimization (SEO)",
-        body: "Improve search visibility through technical SEO, keyword research, on-page optimization and content improvements that help the right customers discover your business.",
+        body: "We improve website visibility in organic search through keyword research, technical checks, on-page improvements and useful content. By aligning pages with search intent and monitoring results, we help relevant audiences discover your business and find clear answers across search engines.",
         benefits: ["Organic Visibility", "Keyword Strategy", "Technical SEO"],
       },
       {
         title: "Search Engine Marketing (SEM)",
-        body: "Plan and optimize paid search campaigns to reach high-intent audiences, increase qualified traffic and improve campaign performance.",
+        body: "We manage paid search campaigns that connect your business with people actively looking for relevant products or services. From keyword selection and ad copy to bidding and conversion tracking, we review results and refine spending to improve campaign performance online.",
         benefits: ["Paid Search", "Campaign Strategy", "Conversion Tracking"],
       },
       {
         title: "Social Media Advertising",
-        body: "Create and manage targeted social advertising campaigns that build awareness, generate leads and support measurable business growth.",
+        body: "We create targeted social advertising campaigns that introduce your business to relevant audiences and encourage meaningful action. From audience selection and creative development to budget planning and performance monitoring, we refine campaigns to build awareness and attract enquiries effectively today.",
         benefits: ["Audience Targeting", "Ad Creative", "Campaign Optimization"],
       },
       {
         title: "Google Ads Management",
-        body: "Manage Google Ads campaigns from keyword planning and ad creation to budget optimization, conversion tracking and performance reporting.",
+        body: "We manage Google Ads campaigns from account setup and keyword research to ad creation, bidding and conversion tracking. By reviewing search terms, budgets and results, we identify opportunities to improve relevance and efficiency, reaching potential customers when they search online.",
         benefits: ["Google Search Ads", "Budget Optimization", "Conversion Tracking"],
       },
       {
         title: "Email Marketing",
-        body: "Build purposeful email campaigns and automated journeys that nurture leads, strengthen customer relationships and encourage repeat engagement.",
+        body: "We create email campaigns that share useful updates, nurture prospective customers and maintain relationships with existing audiences. From audience segmentation and message writing to scheduled sends and automated journeys, we deliver relevant communication, track engagement and improve campaigns over time.",
         benefits: ["Email Campaigns", "Automation", "Audience Segmentation"],
       },
       {
         title: "Content Marketing",
-        body: "Develop useful, audience-focused content across digital channels to communicate expertise, support SEO and guide customers through the buying journey.",
+        body: "We plan and create content that answers audience questions, communicates your expertise and supports marketing goals. Through topic research, editorial planning and channel selection, we develop articles, guides and materials that build trust and inform customers throughout their buying journey.",
         benefits: ["Content Strategy", "Brand Storytelling", "Audience Engagement"],
       },
       {
         title: "Influencer Marketing",
-        body: "Identify relevant creators and coordinate collaborations that introduce your brand to engaged communities and build credibility.",
+        body: "We connect your brand with relevant creators whose content and audiences align with your business goals. From creator research and outreach to collaboration planning and campaign coordination, we shape authentic partnerships that introduce your products or services to new communities.",
         benefits: ["Creator Research", "Campaign Coordination", "Reach & Engagement"],
       },
       {
         title: "Online Reputation Management",
-        body: "Monitor brand conversations, support review management and strengthen your digital reputation through consistent responses and feedback insights.",
+        body: "We monitor how your business is discussed online and support thoughtful responses to customer feedback. By reviewing public mentions, organizing review activity and identifying concerns, we help you understand audience sentiment, address issues constructively and maintain a credible digital presence.",
         benefits: ["Review Monitoring", "Brand Sentiment", "Reputation Support"],
       },
       {
         title: "Lead Generation",
-        body: "Design digital campaigns and conversion journeys that attract prospective customers, capture enquiries and support your sales pipeline.",
+        body: "We create lead generation campaigns and conversion journeys that encourage interested people to enquire about your products or services. From audience targeting and landing pages to forms and follow-up pathways, we capture details, organize prospects and support your sales team.",
         benefits: ["Lead Capture", "Conversion Funnels", "Qualified Enquiries"],
       },
       {
         title: "Digital Strategy & Consulting",
-        body: "Shape a practical digital roadmap aligned with your business goals, audience needs, channels and measurable growth priorities.",
+        body: "We define a practical digital direction by reviewing your business goals, audience needs, existing channels and opportunities. Together, we identify priorities, recommend suitable technologies and outline next steps, creating a roadmap that connects online activities with business objectives and growth.",
         benefits: ["Growth Roadmap", "Channel Planning", "Strategic Guidance"],
       },
       {
         title: "Marketing Analytics & Reporting",
-        body: "Measure campaign performance with clear dashboards and actionable reporting across traffic, engagement, leads and conversions.",
+        body: "We measure digital marketing activity through reports showing how campaigns and channels perform. By reviewing traffic, engagement, leads and conversions, we identify patterns, explain important metrics and highlight improvement opportunities, helping your team make informed decisions about future marketing efforts.",
         benefits: ["Performance Reports", "KPI Tracking", "Data Insights"],
       },
       {
         title: "Cloud Database Management",
-        body: "Set up and manage secure, scalable cloud databases with dependable access, monitoring, backup and performance management.",
+        body: "We configure and manage cloud databases that keep business information accessible, protected and responsive as requirements change. From platform selection and migration to permissions, backups, monitoring and performance tuning, we support data environments and provide teams with reliable information access.",
         benefits: ["Cloud Databases", "Database Security", "Backup & Monitoring"],
       },
       {
         title: "Cloud Infrastructure Management",
-        body: "Provision and maintain cloud infrastructure, resources and environments to support reliable, scalable business applications.",
+        body: "We plan and maintain cloud infrastructure, including computing resources, networks and environments that applications rely on. By configuring capacity, organizing resources and reviewing infrastructure health, we create foundations that adapt to workloads while supporting continuity, performance and efficient service use.",
         benefits: ["Infrastructure Setup", "Resource Management", "Scalability"],
       },
       {
         title: "Cloud Hosting & Deployment",
-        body: "Configure cloud hosting and deployment workflows to publish applications reliably with streamlined releases and environment management.",
+        body: "We configure cloud hosting environments and deployment workflows to make applications available reliably. From environment setup and release preparation to deployment checks, we streamline publishing, reduce disruption and maintain consistent delivery as your team updates features and responds to requirements.",
         benefits: ["Cloud Hosting", "Application Deployment", "Release Support"],
       },
       {
         title: "Cloud Server Management",
-        body: "Maintain cloud servers through configuration, updates, access controls and routine operational checks.",
+        body: "We manage cloud servers through configuration, routine updates, access controls and health checks. By monitoring resource usage, investigating issues and maintaining server settings, we keep hosted systems stable and available while supporting applications and services that depend on reliable infrastructure.",
         benefits: ["Server Configuration", "Updates", "Server Reliability"],
       },
       {
         title: "Cloud Storage Management",
-        body: "Organize and manage cloud storage with appropriate access policies, capacity planning and dependable data availability.",
+        body: "We organize cloud storage so business files and application data remain accessible, protected and manageable. Through storage planning, permission settings, capacity reviews and lifecycle policies, we help teams use resources efficiently, maintain appropriate access and support availability as requirements change.",
         benefits: ["Storage Planning", "Access Control", "Data Availability"],
       },
       {
         title: "Database Backup & Recovery",
-        body: "Establish backup schedules and recovery procedures that help protect business data and reduce disruption when issues occur.",
+        body: "We establish database backup routines and recovery procedures to protect business information. By planning backup frequency, checking stored copies and documenting restoration steps, we help teams prepare for data loss or service disruption, making it easier to restore data confidently.",
         benefits: ["Scheduled Backups", "Recovery Planning", "Data Protection"],
       },
       {
         title: "Cloud Security Management",
-        body: "Strengthen cloud environments through access management, security configuration reviews and ongoing protection practices.",
+        body: "We strengthen cloud environments by reviewing configurations, managing access and applying security controls. From identity permissions and encryption settings to vulnerability checks and ongoing monitoring, we reduce exposure, protect resources and support safer use of cloud services across business operations.",
         benefits: ["Access Management", "Security Reviews", "Risk Reduction"],
       },
       {
         title: "Cloud Monitoring & Optimization",
-        body: "Monitor cloud resources and application health, identify performance issues and optimize infrastructure usage.",
+        body: "We monitor cloud and application health to understand resource usage, availability and performance. By reviewing alerts, investigating behavior and identifying inefficient workloads, we help teams address issues early, adjust configurations and use resources effectively while keeping services dependable for users.",
         benefits: ["Health Monitoring", "Performance Insights", "Resource Optimization"],
       },
       {
         title: "Database Performance Optimization",
-        body: "Improve database responsiveness and efficiency through query reviews, indexing guidance and performance analysis.",
+        body: "We improve database performance by examining queries, indexes, data structures and workload patterns. Through analysis and careful tuning, we reduce unnecessary processing, improve response times and use resources efficiently, supporting applications that need reliable information access as data grows steadily.",
         benefits: ["Query Optimization", "Indexing", "Performance Analysis"],
       },
       {
         title: "Cloud Migration & Integration",
-        body: "Plan and support the movement of applications and data to cloud environments while connecting the systems your business relies on.",
+        body: "We plan cloud migrations that move applications, databases and business information into suitable environments. By assessing systems, preparing data, coordinating integrations and checking workloads after migration, we make transitions manageable while keeping connected services aligned with requirements.",
         benefits: ["Migration Planning", "System Integration", "Transition Support"],
       },
       {
         title: "Server Maintenance & Support",
-        body: "Keep server environments dependable with routine maintenance, troubleshooting, updates and operational support.",
+        body: "We support server environments with routine maintenance,  troubleshooting and configuration checks. By monitoring system health, investigating technical issues and maintaining clear operational practices, we reduce interruptions and keep essential services dependable when server problems affect daily business activities.",
         benefits: ["Routine Maintenance", "Troubleshooting", "Technical Support"],
       },
     ];
@@ -2044,7 +2064,7 @@ export default function Services() {
               "
             />
 
-            <div className="max-sm:flex max-sm:justify-center mt-11">
+            <div className="max-sm:flex max-sm:justify-center mt-5">
               <Eyebrow>
                 What We Do
               </Eyebrow>
@@ -2110,7 +2130,7 @@ export default function Services() {
                   xl:text-[5.2rem]
                   font-iceberg
                 "
-                
+
               >
                 Make your brand
                 <br />
@@ -2187,6 +2207,8 @@ export default function Services() {
                 sm:text-sm
                 sm:leading-7
                 md:text-base
+                font-mono
+                text-justify
               "
             >
               We combine technology, design, and strategy to create scalable, practical, and user-friendly digital solutions tailored to the needs of individuals, startups, and organizations.
@@ -2207,7 +2229,7 @@ export default function Services() {
               {[
                 "Web",
                 "Mobile",
-                
+
                 "Product",
                 "Brand",
                 "UI / UX",

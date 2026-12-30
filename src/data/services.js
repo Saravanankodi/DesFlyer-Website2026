@@ -1,9 +1,3 @@
-// isPlaceholder: true means the copy needs your review before final launch.
-// Nothing here is a fabricated statistic or achievement — placeholders are only
-// used where the live site's copy was missing, duplicated, or buggy.
-// icon: react-icons/fi name used on the Services page flip cards.
-// benefits: short generic value-prop bullets (not company-specific claims).
-
 const SERVICE_IMAGE =
   'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80'
 
@@ -12,7 +6,7 @@ export const services = [
     slug: 'custom-software-development',
     title: 'Custom Software Development',
     icon: 'FiCode',
-    body: 'We build fast, modern and responsive websites that look great on every screen, combining clean code, smooth motion and solid SEO basics so that people can find you easily and stay longer, whether you need a simple landing page or a full web application that we plan, design, build and support as your business grows.',
+    body: 'We plan, design and build software around your business requirements, workflows and goals, creating reliable tools that solve specific problems. From internal systems to customer platforms, each solution uses maintainable code, practical features and room to adapt as your needs grow over time.',
     benefits: [
       'Tailored to your exact workflow',
       'Built to scale as you grow',
@@ -23,12 +17,11 @@ export const services = [
       'Duplicate copy bug carried over from live site — needs a real, distinct description.',
     image: SERVICE_IMAGE,
   },
-
   {
     slug: 'mobile-app-development',
     title: 'Mobile App Development',
     icon: 'FiSmartphone',
-    body: 'We design and develop mobile apps that feel simple from the very first tap, planning the user journey, building for both Android and iOS, testing on real devices and handling the store launch, and then continuing to fix, refine and improve your app after release so that it stays quick, stable and useful for your customers.',
+    body: 'We create mobile applications for Android and iOS with clear navigation, useful features and smooth performance. From planning to development, testing and release support, we shape each app around your customers’ needs, helping them complete tasks and stay connected with your business with care and consistency.',
     benefits: [
       'Native-quality performance',
       'Android & iOS from one codebase',
@@ -37,12 +30,11 @@ export const services = [
     isPlaceholder: false,
     image: SERVICE_IMAGE,
   },
-
   {
     slug: 'web-development',
     title: 'Web Development',
     icon: 'FiGlobe',
-    body: 'We create thoughtful interfaces by studying how your users think, mapping their journeys and sketching the key screens before any code is written, then sharing clickable prototypes so you can try ideas early and give feedback, resulting in a clear, consistent design that is easy to learn, pleasant to use and true to your brand.',
+    body: 'We develop responsive websites and web applications that present your business clearly and work smoothly across screens. By combining thoughtful layouts, accessible interactions, reliable functionality and performance, we create experiences that help visitors understand your services, find information and connect with your team from any device.',
     benefits: [
       'Fully responsive, every device',
       'Fast load times by default',
@@ -51,12 +43,11 @@ export const services = [
     isPlaceholder: false,
     image: SERVICE_IMAGE,
   },
-
   {
     slug: 'database-management',
     title: 'Data Base Management',
     icon: 'FiDatabase',
-    body: 'We help your brand reach the right people at the right time by combining search optimisation, paid advertising, social media and useful content, tracking what works, dropping what does not and reporting progress in plain language, so that every part of your budget goes where it can make a real difference to your growth.',
+    body: 'We organize business information with carefully structured databases that support accurate storage, quick retrieval and dependable operations. From database design and data migration to access permissions, maintenance and performance checks, we help keep records consistent, protected and available to the people and systems that need them.',
     benefits: [
       'Secure by design',
       'Scales with your data growth',
@@ -65,12 +56,11 @@ export const services = [
     isPlaceholder: false,
     image: SERVICE_IMAGE,
   },
-
   {
     slug: 'enterprise-software-solutions',
     title: 'Enterprise Software Solutions',
     icon: 'FiLayers',
-    body: 'We design and build enterprise-grade systems that streamline complex operations across teams and departments, built for reliability, security, and long-term scalability.',
+    body: 'We build connected software solutions that support complex business processes across departments, teams and locations. By aligning system architecture with operational requirements, we help coordinate information, manage permissions and simplify workflows while prioritizing security, reliability and scalability.',
     benefits: [
       'Built for multi-team operations',
       'Enterprise-grade reliability',
@@ -79,12 +69,11 @@ export const services = [
     isPlaceholder: true,
     image: SERVICE_IMAGE,
   },
-
   {
     slug: 'admin-dashboards',
     title: 'Admin Dashboards',
     icon: 'FiGrid',
-    body: 'Custom-built admin panels that give you clear control over your data, users, and content — designed around the workflows your team actually uses.',
+    body: "We create admin dashboards that bring essential business information, user activity and management tools into one clear workspace. Designed around your team's daily tasks, dashboards can include role-based access, useful reports and organized controls, helping administrators monitor operations, update records and make informed decisions with confidence.",
     benefits: [
       'Built around your workflow',
       'Real-time data visibility',
@@ -93,12 +82,11 @@ export const services = [
     isPlaceholder: true,
     image: SERVICE_IMAGE,
   },
-
   {
     slug: 'landing-pages',
     title: 'Landing Pages',
     icon: 'FiLayout',
-    body: 'High-converting, fast-loading landing pages built to turn visitors into leads, with clean structure and copy tailored to your campaign goals.',
+    body: 'We design focused landing pages that communicate one clear message and guide visitors toward a meaningful action. With persuasive content, calls to action, responsive layouts and quick loading, each page supports your your goals while making it simple for customers to understand your offer and enquire.',
     benefits: [
       'Optimized for conversion',
       'Fast to launch',
@@ -107,12 +95,11 @@ export const services = [
     isPlaceholder: true,
     image: SERVICE_IMAGE,
   },
-
   {
     slug: 'ui-ux-design',
     title: 'UI/UX Design',
     icon: 'FiPenTool',
-    body: 'Interfaces designed around real user behavior — wireframes, prototypes, and polished visual design that make your product intuitive and enjoyable to use.',
+    body: 'We create thoughtful interfaces by studying how your users think, mapping their journeys and sketching screens before development begins. We then share clickable prototypes for early feedback, shaping a consistent experience that is easy to learn, pleasant to use and aligned with your brand for users.',
     benefits: [
       'Grounded in user research',
       'Prototype before you build',
@@ -121,12 +108,11 @@ export const services = [
     isPlaceholder: true,
     image: SERVICE_IMAGE,
   },
-
   {
     slug: 'website-maintenance',
     title: 'Website Maintenance',
     icon: 'FiTool',
-    body: 'Ongoing updates, monitoring, and support to keep your website secure, fast, and running smoothly after launch.',
+    body: 'We keep your website dependable after launch through regular updates, security checks, backups and performance monitoring. When issues arise, we investigate and resolve them, helping pages, integrations and content continue working as expected, while improvements keep your online presence current, secure and ready to support visitors.',
     benefits: [
       'Proactive monitoring',
       'Regular security updates',
@@ -135,23 +121,23 @@ export const services = [
     isPlaceholder: true,
     image: SERVICE_IMAGE,
   },
-{
-  title: "Cloud Database Management",
-  category: "Software",
-  description:
-    "Secure, scalable cloud database solutions designed to store, manage, and optimize your business data with reliability and performance.",
-  benefits: [
-    "Cloud Database Setup & Migration",
-    "Data Security & Backup Management",
-    "Performance Optimization",
-    "Scalable Database Architecture",
-  ],
-},
+  {
+    title: 'Cloud Database Management',
+    category: 'Software',
+    description:
+      'We manage cloud databases to keep business information secure, accessible and responsive as data needs change. From setup and migration to backup planning, access controls and performance tuning, we build dependable cloud data environments that support your applications and give your team reliable access to information.',
+    benefits: [
+      'Cloud Database Setup & Migration',
+      'Data Security & Backup Management',
+      'Performance Optimization',
+      'Scalable Database Architecture',
+    ],
+  },
   {
     slug: 'software-testing-qa',
     title: 'Software Testing & QA',
     icon: 'FiCheckCircle',
-    body: 'Rigorous manual and automated testing that catches issues before your users do, across devices, browsers, and edge cases.',
+    body: 'We test software to identify defects, usability issues and unexpected behavior before release. Through manual checks and automated test processes across relevant devices, browsers and workflows, we assess functionality and reliability, document findings clearly and help your team resolve problems for a more dependable user experience.',
     benefits: [
       'Cross-device test coverage',
       'Automated + manual QA',
@@ -160,12 +146,11 @@ export const services = [
     isPlaceholder: true,
     image: SERVICE_IMAGE,
   },
-
   {
     slug: 'business-automation',
     title: 'Business Automation',
     icon: 'FiZap',
-    body: 'We identify repetitive manual work in your business and replace it with automated workflows, saving time and reducing errors.',
+    body: 'We simplify repetitive business tasks by connecting tools, organizing information and creating automated workflows around your processes. From notifications and approvals to data entry and routine updates, automation reduces manual effort, limits avoidable errors and gives your team more time to focus on customer needs daily.',
     benefits: [
       'Less manual busywork',
       'Fewer human errors',
@@ -174,102 +159,95 @@ export const services = [
     isPlaceholder: true,
     image: SERVICE_IMAGE,
   },
-
-  {
-    slug: 'digital-marketing',
-    title: 'Digital Marketing',
-    icon: 'FiTrendingUp',
-    body: 'Data-driven campaigns across search and social that build visibility and bring qualified traffic to your business.',
-    benefits: [
-      'Data-driven targeting',
-      'Cross-channel campaigns',
-      'Clear performance tracking',
-    ],
-    isPlaceholder: true,
-    image: SERVICE_IMAGE,
-  },
-
-  {
-    slug: 'video-editing',
-    title: 'Video Editing',
-    icon: 'FiFilm',
-    body: 'Clean, professional video editing for product demos, social content, and brand storytelling.',
-    benefits: [
-      'Platform-ready formats',
-      'Fast turnaround',
-      'On-brand visual style',
-    ],
-    isPlaceholder: true,
-    image: SERVICE_IMAGE,
-  },
-
-  {
-    slug: 'motion-graphics',
-    title: 'Motion Graphics',
-    icon: 'FiPlayCircle',
-    body: 'Animated graphics and explainer visuals that make complex ideas easy to follow and engaging to watch.',
-    benefits: [
-      'Simplifies complex ideas',
-      'Engaging, shareable format',
-      'Consistent brand motion',
-    ],
-    isPlaceholder: true,
-    image: SERVICE_IMAGE,
-  },
-
-  {
-    slug: 'brand-identity',
-    title: 'Brand Identity',
-    icon: 'FiAward',
-    body: 'Logo, color, and visual identity systems that give your business a consistent, professional presence everywhere it shows up.',
-    benefits: [
-      'Consistent brand presence',
-      'Complete identity system',
-      'Professional first impression',
-    ],
-    isPlaceholder: true,
-    image: SERVICE_IMAGE,
-  },
-
-  {
-    slug: 'graphic-design',
-    title: 'Graphic Design',
-    icon: 'FiImage',
-    body: 'Custom visual assets for print and digital — from marketing materials to social creatives — designed to match your brand.',
-    benefits: [
-      'On-brand every time',
-      'Print & digital ready',
-      'Fast creative turnaround',
-    ],
-    isPlaceholder: true,
-    image: SERVICE_IMAGE,
-  },
-
-  {
-    slug: 'social-media-management',
-    title: 'Social Media Management',
-    icon: 'FiShare2',
-    body: 'Consistent content planning and posting across your social channels to build an engaged, growing audience.',
-    benefits: [
-      'Consistent posting cadence',
-      'Cross-platform strategy',
-      'Audience growth focus',
-    ],
-    isPlaceholder: true,
-    image: SERVICE_IMAGE,
-  },
-
-  {
-    slug: 'content-writing-seo',
-    title: 'Content Writing & SEO',
-    icon: 'FiSearch',
-    body: 'Clear, search-optimized writing for your website and content channels, built to rank and to read well.',
-    benefits: [
-      'Written to rank',
-      'Clear, readable copy',
-      'Keyword-researched content',
-    ],
-    isPlaceholder: true,
-    image: SERVICE_IMAGE,
-  },
+{
+  slug: 'digital-marketing',
+  title: 'Digital Marketing',
+  icon: 'FiTrendingUp',
+  body: 'We plan digital marketing campaigns that reach relevant audiences across search, social and online channels. By shaping messages, selecting platforms and reviewing results, we strengthen visibility, attract visitors and guide potential customers toward enquiries and business goals with measurable reporting.',
+  benefits: [
+    'Data-driven targeting',
+    'Cross-channel campaigns',
+    'Clear performance tracking',
+  ],
+  isPlaceholder: true,
+  image: SERVICE_IMAGE,
+},
+{
+  slug: 'video-editing',
+  title: 'Video Editing',
+  icon: 'FiFilm',
+  body: 'We shape raw footage into engaging videos for your brand, products and digital channels. Through careful cuts, pacing, transitions, sound balancing, colour correction and titles, we build coherent stories suited to each audience and platform, giving content a polished presentation.',
+  benefits: [
+    'Platform-ready formats',
+    'Fast turnaround',
+    'On-brand visual style',
+  ],
+  isPlaceholder: true,
+  image: SERVICE_IMAGE,
+},
+{
+  slug: 'motion-graphics',
+  title: 'Motion Graphics',
+  icon: 'FiPlayCircle',
+  body: "We create animated elements that explain messages and bring brand stories to life. Combining typography, shapes, illustrations and movement, we develop motion graphics for explainers, promotions and digital content, making ideas easier to follow while maintaining your brand's visual style.",
+  benefits: [
+    'Simplifies complex ideas',
+    'Engaging, shareable format',
+    'Consistent brand motion',
+  ],
+  isPlaceholder: true,
+  image: SERVICE_IMAGE,
+},
+{
+  slug: 'brand-identity',
+  title: 'Brand Identity',
+  icon: 'FiAward',
+  body: 'We develop brand identity systems that express what your business stands for and create consistency across touchpoints. From logo concepts and colour palettes to typography and visual guidelines, we create assets that support recognition and give communications a unified appearance.',
+  benefits: [
+    'Consistent brand presence',
+    'Complete identity system',
+    'Professional first impression',
+  ],
+  isPlaceholder: true,
+  image: SERVICE_IMAGE,
+},
+{
+  slug: 'graphic-design',
+  title: 'Graphic Design',
+  icon: 'FiImage',
+  body: 'We design materials that communicate your message across print and digital platforms. From social posts and brochures to banners, presentations and promotional assets, we combine layout, typography, imagery and colour to create designs suited to your brand, audience and goals.',
+  benefits: [
+    'On-brand every time',
+    'Print & digital ready',
+    'Fast creative turnaround',
+  ],
+  isPlaceholder: true,
+  image: SERVICE_IMAGE,
+},
+{
+  slug: 'social-media-management',
+  title: 'Social Media Management',
+  icon: 'FiShare2',
+  body: 'We manage your social media presence through planned content, consistent publishing and audience interaction. By preparing platform-appropriate posts, maintaining a content calendar and reviewing engagement, we help your business communicate, build follower relationships and keep channels aligned with marketing goals.',
+  benefits: [
+    'Consistent posting cadence',
+    'Cross-platform strategy',
+    'Audience growth focus',
+  ],
+  isPlaceholder: true,
+  image: SERVICE_IMAGE,
+},
+{
+  slug: 'content-writing-seo',
+  title: 'Content Writing & SEO',
+  icon: 'FiSearch',
+  body: 'We write search-focused content that answers audience questions and communicates expertise. Through topic research, keyword planning, structured writing and on-page optimization, we create website copy and articles that are readable, relevant to search intent and aligned with your brand voice.',
+  benefits: [
+    'Written to rank',
+    'Clear, readable copy',
+    'Keyword-researched content',
+  ],
+  isPlaceholder: true,
+  image: SERVICE_IMAGE,
+},
 ]

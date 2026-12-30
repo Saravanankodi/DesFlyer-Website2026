@@ -769,7 +769,7 @@ function ContactForm() {
             </span>
           </h3>
 
-          <p className="mt-2 max-w-md text-xs leading-5 text-white/40">
+          <p className="mt-2 max-w-md text-xs leading-5 text-white/40 font-mono">
             Have an idea in mind? Send us the details and
             we’ll get back to you.
           </p>
@@ -853,31 +853,29 @@ function ContactForm() {
               scale: sending ? 1 : 0.97,
             }}
             className="
-              group relative flex w-full
-              items-center justify-center gap-3
-              overflow-hidden rounded-xl
-              border border-[#06b9f4]/50
-              bg-[#3063da]/20
-              px-5 py-3
-              text-xs font-semibold
-              text-[#f9fbfc]
-              shadow-[0_0_30px_rgba(101,217,255,.12)]
-              transition-all duration-300
-              hover:shadow-[0_0_45px_rgba(101,217,255,.3)]
-              disabled:cursor-not-allowed
-              disabled:opacity-70
-            "
+  group relative flex w-full
+  items-center justify-center gap-2 sm:gap-3
+  overflow-hidden rounded-xl
+  border border-[#06b9f4]/50
+  bg-[#3063da]/20
+  px-3 py-2 sm:px-5 sm:py-3
+  text-xs sm:text-sm font-semibold
+  text-[#f9fbfc]
+  shadow-[0_0_30px_rgba(101,217,255,.12)]
+  transition-all duration-300
+  hover:shadow-[0_0_45px_rgba(101,217,255,.3)]
+  disabled:cursor-not-allowed
+  disabled:opacity-70
+"
           >
-            <span className="relative z-10 text-[15px]">
-              {sending
-                ? 'Sending...'
-                : sent
-                  ? 'Project inquiry sent'
-                  : 'Send project inquiry'}
+            <span className="relative z-10 text-[15px] sm:text-[18px] font-thin font-iceberg">              {sending
+              ? 'Sending...'
+              : sent
+                ? 'Project inquiry sent'
+                : 'Send project inquiry'}
             </span>
 
-            <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#041018]/10">
-              {sending ? '...' : <FiSend />}
+            <span className="relative z-10 flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#041018]/10">              {sending ? '...' : <FiSend />}
             </span>
 
             <span className="absolute inset-0 w-full -translate-x-full bg-white/30 transition-transform duration-500 group-hover:translate-x-full" />
@@ -1210,12 +1208,13 @@ export default function CTABand() {
                 mt-3
                 xl:mt-10
                 max-w-lg
-                text-[11px]
+                text-[12px]
                 leading-[1.35rem]
                 text-white
                 sm:mt-8
                 sm:text-sm
                 sm:leading-5
+                font-mono
               "
             >
               Bring the idea, the problem or the rough concept.
@@ -1281,25 +1280,25 @@ export default function CTABand() {
                 />
 
                 <div
-                  className="
-                    group relative
-                    flex items-center
-                    gap-2
-                    xl:mt-5
-                    overflow-hidden
-                    rounded-lg
-                    border border-[#65D9FF]/60
-                    bg-[#3471eb]/20
-                    px-4 py-2
-                    text-[10px]
-                    font-semibold
-                    text-[#f2f4f5]
-                    shadow-[0_0_25px_rgba(101,217,255,.18)]
-                    sm:rounded-xl
-                    sm:px-6 sm:py-3
-                    sm:text-xs
-                    sm:shadow-[0_0_35px_rgba(101,217,255,.2)]
-                  "
+                 className="
+  group relative
+  flex items-center
+  gap-3
+  xl:mt-5
+  overflow-hidden
+  rounded-lg
+  border border-[#65D9FF]/60
+  bg-[#3471eb]/20
+  px-6 py-3
+  text-[13px]
+  font-semibold
+  text-[#f2f4f5]
+  shadow-[0_0_25px_rgba(101,217,255,.18)]
+  sm:rounded-xl
+  sm:px-6 sm:py-3
+  sm:text-xs
+  sm:shadow-[0_0_35px_rgba(101,217,255,.2)]
+"
                 >
                   {/* SPARKLE */}
 
@@ -1354,7 +1353,7 @@ export default function CTABand() {
                     }}
                   />
 
-                  <span className="relative z-10 whitespace-nowrap">
+                  <span className="relative z-10 whitespace-nowrap font-iceberg">
                     Start a project
                   </span>
                 </div>
@@ -1366,35 +1365,35 @@ export default function CTABand() {
 
           <FloatingChip
             className="left-[7%] top-[27%] rotate-[-5deg]"
-            // delay={0.4}
+          // delay={0.4}
           >
             Digital Products
           </FloatingChip>
 
           <FloatingChip
             className="right-[7%] top-[27%] rotate-[5deg]"
-            // delay={0.55}
+          // delay={0.55}
           >
             Creative Systems
           </FloatingChip>
 
           <FloatingChip
             className="left-[6%] top-[60%] rotate-[4deg]"
-            // delay={0.7}
+          // delay={0.7}
           >
             Scalable Tech
           </FloatingChip>
 
           <FloatingChip
             className="right-[6%] top-[60%] rotate-[-4deg]"
-            // delay={0.85}
+          // delay={0.85}
           >
             Human Experience
           </FloatingChip>
 
           <FloatingChip
             className="right-[37%] top-[70%] rotate-[-4deg]"
-            // delay={0.85}
+          // delay={0.85}
           >
             Trustable Products
           </FloatingChip>
@@ -1432,7 +1431,7 @@ export default function CTABand() {
             <div className="flex items-center justify-center gap-2 pb-0.5 sm:gap-3 sm:pb-1">
               <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#65D9FF]/40 sm:w-10" />
 
-              <span className="font-mono text-[6px] uppercase tracking-[0.25em] text-white sm:text-[7px] sm:tracking-[0.3em]">
+              <span className="font-mono text-[8px] uppercase tracking-[0.25em] text-white sm:text-[7px] sm:tracking-[0.3em]">
                 Capabilities
               </span>
 

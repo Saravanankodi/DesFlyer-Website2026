@@ -717,61 +717,80 @@ export default function ProcessTimeline() {
      TOUCH
   ======================================================= */
 
-  const onTouchStart = (e) => {
-    if (!e.touches?.length) {
-      return;
-    }
 
-    touchStart.current =
-      e.touches[0].clientY;
+
+  const onTouchStart = (e) => {
+    if (!e.touches?.length) return;
+
+    touchStart.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
   };
 
   const onTouchEnd = (e) => {
-    if (
-      touchStart.current === null
-    ) {
-      return;
-    }
+    if (!touchStart.current) return;
 
-    const end =
-      e.changedTouches?.[0]?.clientY;
+    const endX = e.changedTouches?.[0]?.clientX;
+    const endY = e.changedTouches?.[0]?.clientY;
 
     if (
-      typeof end !== "number"
+      typeof endX !== "number" ||
+      typeof endY !== "number"
     ) {
       touchStart.current = null;
       return;
     }
 
-    const difference =
-      touchStart.current - end;
+    const differenceX = touchStart.current.x - endX;
+    const differenceY = touchStart.current.y - endY;
 
     touchStart.current = null;
 
     if (
-      Math.abs(difference) < 55
+      Math.abs(differenceX) < 55 &&
+      Math.abs(differenceY) < 55
     ) {
       return;
     }
 
-    if (!processLockedRef.current) {
-      return;
-    }
+    if (wheelLock.current) return;
 
-    if (wheelLock.current) {
-      return;
-    }
-
-    /* ===================================================
-       SWIPE UP
-    =================================================== */
-
+    // MOBILE: HORIZONTAL SWIPE
     if (
-      difference > 0 &&
-      active < total - 1
+      window.innerWidth < 1024 &&
+      Math.abs(differenceX) > Math.abs(differenceY)
     ) {
-      wheelLock.current = true;
+      if (differenceX > 0 && active < total - 1) {
+        wheelLock.current = true;
+        next();
 
+        window.setTimeout(() => {
+          wheelLock.current = false;
+        }, 450);
+
+        return;
+      }
+
+      if (differenceX < 0 && active > 0) {
+        wheelLock.current = true;
+        prev();
+
+        window.setTimeout(() => {
+          wheelLock.current = false;
+        }, 450);
+
+        return;
+      }
+
+      return;
+    }
+
+    // DESKTOP / MOBILE: VERTICAL SWIPE
+    if (!processLockedRef.current) return;
+
+    if (differenceY > 55 && active < total - 1) {
+      wheelLock.current = true;
       next();
 
       window.setTimeout(() => {
@@ -781,16 +800,8 @@ export default function ProcessTimeline() {
       return;
     }
 
-    /* ===================================================
-       SWIPE DOWN
-    =================================================== */
-
-    if (
-      difference < 0 &&
-      active > 0
-    ) {
+    if (differenceY < -55 && active > 0) {
       wheelLock.current = true;
-
       prev();
 
       window.setTimeout(() => {
@@ -800,26 +811,10 @@ export default function ProcessTimeline() {
       return;
     }
 
-    /* ===================================================
-       LAST CARD
-    =================================================== */
-
+    // RELEASE AT FIRST OR LAST CARD
     if (
-      difference > 0 &&
-      active >= total - 1
-    ) {
-      releaseProcess();
-
-      return;
-    }
-
-    /* ===================================================
-       FIRST CARD
-    =================================================== */
-
-    if (
-      difference < 0 &&
-      active <= 0
+      (differenceY > 55 && active >= total - 1) ||
+      (differenceY < -55 && active <= 0)
     ) {
       releaseProcess();
     }
@@ -904,8 +899,7 @@ export default function ProcessTimeline() {
   return (
     <section
       ref={sectionRef}
-      onTouchStart={onTouchStart}
-      onTouchEnd={onTouchEnd}
+
       className="
     relative
   
@@ -1065,7 +1059,7 @@ export default function ProcessTimeline() {
           }}
           style={{ fontFamily: '"Iceberg", sans-serif' }}
 
-          className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
+          className="text-3xl font-iceberg leading-none sm:text-[2.5rem] sm:leading-tight lg:text-[clamp(2rem,3vw,3rem)]"
 
 
         >
@@ -1110,20 +1104,22 @@ export default function ProcessTimeline() {
       <div
         ref={stageRef}
         className="
-          relative z-20
-          mx-auto
-mt-5
-sm:mt-5
-lg:mt-5          flex
-          h-[470px]
-          w-full
-          max-w-[1500px]
-          items-center
-          justify-center
-          overflow-hidden
-          sm:h-[540px]
-          lg:h-[590px]
-        "
+  relative z-20
+  mx-auto
+  mt-5
+  sm:mt-5
+  lg:mt-5
+  flex
+  h-[470px]
+  w-full
+  max-w-[1500px]
+  items-center
+  justify-center
+  overflow-hidden
+  touch-pan-y
+  sm:h-[540px]
+  lg:h-[590px]
+"
         style={{
           perspective: "1800px",
         }}
@@ -1212,10 +1208,9 @@ top-2
               PROCESS CARDS
           =============================================== */}
 
-         
 
-          <div className="pointer-events-none absolute inset-0 z-50 flex items-center justify-between px-3 sm:px-6 lg:px-10">
 
+          <div className="pointer-events-none absolute inset-0 z-50 hidden lg:flex items-center justify-between px-3 sm:px-6 lg:px-10">
             {/* PREVIOUS CARD */}
             <motion.button
               type="button"
@@ -1319,11 +1314,11 @@ top-2
                       processItem.step
                     }
                     className="
-                      absolute
-                      w-[300px]
-                      sm:w-[350px]
-                      lg:w-[430px]
-                    "
+  absolute
+  w-[min(72vw,260px)]
+  sm:w-[300px]
+  lg:w-[360px]
+"
                     animate={{
                       x: position.x,
                       y: position.y,
@@ -1361,13 +1356,15 @@ top-2
                     <div
                       className="
                         relative
-                        h-[360px]
+                        min-h-[320px]
                         overflow-hidden
-                        rounded-[30px]
+                        rounded-[24px]
                         border
-                        p-7
-                        lg:h-[390px]
-                        lg:p-9
+                        p-5
+                        pb-14
+                        lg:min-h-[340px]
+                        lg:p-7
+                        lg:pb-16
                       "
                       style={{
                         background: `
@@ -1538,11 +1535,11 @@ top-2
                           }}
                           className="
                             flex
-                            h-12
-                            w-12
+                            h-10
+                            w-10
                             items-center
                             justify-center
-                            rounded-2xl
+                            rounded-xl
                             border
                           "
                           style={{
@@ -1563,7 +1560,7 @@ top-2
                         >
                           {ProcessIcon && (
                             <ProcessIcon
-                              size={22}
+                              size={18}
                             />
                           )}
                         </motion.div>
@@ -1574,7 +1571,7 @@ top-2
                       <div
                         className="
                           relative z-10
-                          mt-12
+                          mt-4
                         "
                       >
                         <motion.div
@@ -1598,13 +1595,13 @@ top-2
 
                         <h3
                           className="
-                            mt-6
+                            mt-4
                             font-iceberg
-                            text-3xl
-                            font-semibold
+                            text-2xl
+                            font-thin
                             leading-tight
                             text-white
-                            lg:text-4xl
+                            lg:text-3xl
                           "
                         >
                           {
@@ -1614,12 +1611,14 @@ top-2
 
                         <p
                           className="
-                            mt-5
-                            font-display
-                            text-sm
-                            leading-7
+                            mt-3
+                            font-mono
+                            text-[13px]
+                            leading-5
                             text-white
-                            lg:text-[15px]
+                            lg:text-[13px]
+                            lg:leading-6
+                            sm:text-[12px]
                           "
                         >
                           {
@@ -1633,16 +1632,16 @@ top-2
                       <div
                         className="
                           absolute
-                          bottom-6
-                          left-7
-                          right-7
+                          bottom-4
+                          left-5
+                          right-5
                           z-10
                           flex
                           items-center
                           justify-between
-                          lg:bottom-7
-                          lg:left-9
-                          lg:right-9
+                          lg:bottom-5
+                          lg:left-7
+                          lg:right-7
                         "
                       >
                         <span
@@ -1838,10 +1837,3 @@ top-2
     </section>
   );
 }
-
-
-
-
-
-
-

@@ -1567,21 +1567,21 @@ export default function About() {
       inset-0
     "
         >
-          <img
-            src="/images/portfolio/about.webp"
-            alt=""
-            className="
-        absolute
-        inset-0
-        h-full
-        w-full
-        object-cover
-        object-[70%_center]
-        sm:object-center
-           blur-[3px]
+        <img
+  src="/images/portfolio/about.webp"
+  alt=""
+  className="
+    absolute
+    inset-0
+    h-full
+    w-full
+    object-cover
+    object-[70%_center]
+    sm:object-center
+    blur-[10px]
     sm:blur-0
-      "
-          />
+  "
+/>
 
           <div className="absolute inset-0 bg-black/20" />
 
@@ -1654,7 +1654,7 @@ export default function About() {
               font-thin
           mx-auto
           max-w-4xl
-          text-[42px]
+          text-[55px]
           leading-[0.92]
           text-white
           drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]
@@ -1668,10 +1668,10 @@ export default function About() {
             // style={{ fontFamily: '"Iceberg", sans-serif' }}
 
             />
-
+            <div className="hidden sm:block mb-4 xl:mt-4 h-px w-full bg-gradient-to-r from-blue-400/50 via-blue-400/10 to-transparent" />
             {/* SIGNAL LINE */}
 
-            <motion.div
+            {/* <motion.div
               initial={{
                 width: 0,
                 opacity: 0,
@@ -1695,7 +1695,7 @@ export default function About() {
           sm:mt-8
           lg:mx-0
         "
-            />
+            /> */}
 
             {/* INTRO */}
 
@@ -1763,7 +1763,7 @@ export default function About() {
           text-white
           sm:mt-7
           sm:gap-3
-          sm:text-[9px]
+          sm:text-[10px]
           sm:tracking-[0.16em]
           lg:justify-start
         "
@@ -1831,7 +1831,7 @@ export default function About() {
               px-2.5
               py-1.5
               backdrop-blur-sm
-              sm:px-3
+              sm:px-4
               sm:py-2
             "
                 >
@@ -1840,7 +1840,7 @@ export default function About() {
                 font-mono
                 text-[10px]
                 text-blue-300
-                sm:text-[8px]
+                sm:text-[10px]
               "
                   >
                     0{index + 1}
@@ -1849,8 +1849,9 @@ export default function About() {
                   <span
                     className="
                 text-[8px]
+                font-mono
                 text-white
-                sm:text-[9px]
+                sm:text-[10px]
               "
                   >
                     {item}
@@ -1918,7 +1919,7 @@ export default function About() {
               text-[8px]
               uppercase
               tracking-wider
-              text-white/50
+              text-white/90
               sm:text-[9px]
             "
                 >
@@ -1962,7 +1963,7 @@ export default function About() {
               text-[8px]
               uppercase
               tracking-wider
-              text-white/50
+              text-white/90
               sm:text-[9px]
             "
                 >
@@ -2006,7 +2007,7 @@ export default function About() {
               text-[8px]
               uppercase
               tracking-wider
-              text-white/50
+              text-white/90
               sm:text-[9px]
             "
                 >
@@ -2043,7 +2044,7 @@ export default function About() {
       text-[8px]
       uppercase
       tracking-[0.25em]
-      text-white/40
+      text-white/90
       sm:flex
     "
         >
@@ -2629,6 +2630,7 @@ sm:gap-5
             text-[var(--fg)]/55
             sm:mt-3
             sm:leading-6
+            text-justify 
           "
                       >
                         {activeCard.body}
@@ -2697,7 +2699,7 @@ sm:gap-5
         w-full
         max-w-sm
      space-y-1.5
-sm:space-y-2
+sm:space-y-5
         lg:mr-auto
       "
                 >
@@ -2734,8 +2736,8 @@ sm:space-y-2
   px-3
   py-4
   sm:gap-3
-  sm:px-4
-  sm:py-5
+  sm:px-5
+  sm:py-6
   text-left
   transition-all
   duration-300
@@ -2808,12 +2810,12 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                               : "border-[var(--border)] text-[var(--fg)]/35 group-hover:border-signal/30 group-hover:text-signal"
                             }`}
                         >
-                          <Icon size={15} />
+                          <Icon size={20} />
                         </span>
 
                         <span className="relative z-10 min-w-0 flex-1">
                           <span
-                            className={`block text-sm font-medium ${isActive
+                            className={`block text-sm sm:text-[18px] font-medium ${isActive
                               ? "text-[var(--fg)]"
                               : "text-[var(--fg)]/45"
                               }`}
@@ -2821,7 +2823,7 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                             {card.title}
                           </span>
 
-                          <span className="mt-1 block text-xs text-[var(--fg)]/40 sm:text-sm">
+                          <span className="mt-1 block text-xs text-[var(--fg)]/40 sm:text-[13px] text-justify font-mono">
                             {card.description}
                           </span>
                         </span>
@@ -3050,8 +3052,16 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                 duration: 0.65,
                 delay: 0.05,
               }}
-                          className="mt-4 max-w-full whitespace-nowrap font-iceberge text-[clamp(1.1rem,3.5vw,3rem)] font-medium leading-tight sm:text-[clamp(1.5rem,3.5vw,2.5rem)] lg:text-[clamp(2rem,3vw,3rem)]"
-
+              className="
+                relative
+                font-display
+                text-2xl
+                font-semibold
+                tracking-tight
+                text-[var(--fg)]
+                sm:text-3xl
+                md:text-4xl
+              "
               style={{ fontFamily: '"Iceberg", sans-serif' }}
 
             >
@@ -3085,6 +3095,7 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                 leading-6
                 text-[var(--fg)]/50
                 sm:leading-7
+                font-mono
               "
             >
               Together, they shape
@@ -3229,15 +3240,15 @@ sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-signal transition-transform duration-300 group-hover:-translate-y-1 sm:mt-7 sm:text-2xl">
+                  <h3 className="mt-5 font-mono text-xl font-thin tracking-tight text-signal transition-transform duration-300 group-hover:-translate-y-1 sm:mt-7 sm:text-2xl">
                     {person.name}
                   </h3>
 
-                  <p className="mt-2 text-sm font-medium text-[var(--fg)]">
+                  <p className="mt-2 text-sm sm:text-[18px] text-[var(--fg)] font-iceberg font-thin">
                     {person.title}
                   </p>
 
-                  <p className="mt-3 max-w-xs text-[11px] leading-6 text-[var(--fg)]/40 sm:text-[12px]">
+                  <p className="mt-3 max-w-xs text-[11px] font-mono leading-6 text-[var(--fg)]/40 sm:text-[12px]">
                     {person.bio}
                   </p>
 

@@ -29,7 +29,7 @@ export default function Hero() {
   const isDark = theme === "dark";
   const pageBg = isDark ? "#05070b" : "#f6f8fb";
   const primaryText = isDark ? "#ffffff" : "#0a0d12";
-const navigate = useNavigate()
+  const navigate = useNavigate()
   const scrollToPortfolio = () => {
     const section = document.getElementById("portfolio-projects");
 
@@ -155,17 +155,16 @@ const navigate = useNavigate()
               </div>
 
               {/* Eyebrow */}
-              <div className="mb-5 flex items-center justify-center gap-3 sm:mb-6 sm:justify-start">
-                <span className="h-px w-8 bg-blue-400/70" />
-                <span className="font-mono text-[12px] uppercase tracking-[0.28em] text-blue-200/70 sm:text-[10px]">
+              <div className="mb-5 flex items-center justify-center gap-2 whitespace-nowrap sm:mb-3 sm:justify-start sm:gap-3">
+                <span className="h-px w-5 shrink-0 bg-blue-400/70 sm:w-8" />
+                <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.12em] text-blue-200/70 sm:text-[10px] sm:tracking-[0.28em]">
                   Creative Technology Universe
                 </span>
               </div>
 
               {/* Heading */}
               <h1
-                className="mx-auto max-w-[850px] text-center font-lighter tracking-[-0.06em] sm:mx-0 sm:text-left"
-                style={{fontFamily: '"Iceberg", sans-serif'}}
+                className="mx-auto max-w-[850px] text-center font-lighter tracking-[-0.06em] sm:mx-0 sm:text-left sm:text-[42px]" style={{ fontFamily: '"Iceberg", sans-serif' }}
               >
                 {headlineLines.map((line, index) => (
                   <motion.div
@@ -192,9 +191,9 @@ const navigate = useNavigate()
                           : "relative inline-block text-white"
                       }
                       style={{
-                        fontSize: "clamp(2.65rem, 5.2vw, 4.7rem)",
+                        fontSize: "clamp(3.2rem, 11vw, 4.7rem)",
                         lineHeight: 1.02,
-                        letterSpacing: "-0.045em",
+                        letterSpacing: "-0.035em",
                         backgroundSize:
                           index === headlineLines.length - 1
                             ? "200% 100%"
@@ -229,7 +228,7 @@ const navigate = useNavigate()
 
               {/* Description */}
               <motion.div
-                className="mx-auto mt-6 max-w-[620px] sm:mt-7 lg:mx-0"
+                className="mx-auto mt-3 max-w-[620px] sm:mt-7 lg:mx-0"
                 initial={{ opacity: 0, y: 22, filter: "blur(6px)" }}
                 animate={{
                   opacity: 1,
@@ -242,9 +241,8 @@ const navigate = useNavigate()
                   ease,
                 }}
               >
-                <div className="mb-4 h-px w-full bg-gradient-to-r from-blue-400/50 via-blue-400/10 to-transparent" />
-
-                <p className="text-sm leading-7 text-white sm:text-[15px] sm:leading-7 md:text-base font-mono font-lighter">
+                <div className="hidden sm:block mb-4 xl:-mt-4 h-px w-full bg-gradient-to-r from-blue-400/50 via-blue-400/10 to-transparent" />
+                <p className="text-justify text-sm leading-7 text-white sm:text-left sm:text-[15px] sm:leading-7 md:text-base font-mono font-lighter">
                   DesFlyer delivers advanced software solutions designed
                   around your specific requirements. We build robust,
                   scalable, and user-friendly applications that improve
@@ -264,42 +262,37 @@ const navigate = useNavigate()
                 }}
               >
                 <div className="mb-3 flex items-center justify-center gap-3 sm:justify-start">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-white/55">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/95">
                     Capabilities
                   </span>
                   <span className="h-px w-10 bg-white/10" />
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
-                  {capabilities.map((item, index) => (
-                    <motion.div
-                      key={item}
-                      initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{
-                        duration: 0.4,
-                        delay: 0.78 + index * 0.06,
-                      }}
-                      whileHover={{ y: -3, scale: 1.025 }}
-                      className="group relative overflow-hidden rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 backdrop-blur-sm"
-                    >
-                      <span className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,.8)]" />
+                <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-start">                  {capabilities.map((item, index) => (
+                  <motion.div
+                    key={item}
+                    initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{
+                      duration: 0.4,
+                      delay: 0.78 + index * 0.06,
+                    }}
+                    whileHover={{ y: -3, scale: 1.025 }}
+                    className="group relative flex min-w-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/[0.035] px-2 py-2 backdrop-blur-sm sm:justify-start sm:px-3"                    >
+                    <span className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,.8)]" />
 
-                        <span className="text-[9px] uppercase tracking-[0.12em] text-white transition-colors group-hover:text-white/90">
-                          {item}
-                        </span>
+                      <span className="whitespace-nowrap text-[8px] uppercase tracking-[0.04em] text-white transition-colors group-hover:text-white/90 sm:text-[9px] sm:tracking-[0.12em]">                          {item}
                       </span>
-                    </motion.div>
-                  ))}
+                    </span>
+                  </motion.div>
+                ))}
                 </div>
               </motion.div>
 
               {/* Buttons */}
               <motion.div
-                className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-9 sm:justify-start sm:gap-4"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
+                className="mt-8 grid w-full grid-cols-2 gap-2 sm:mt-9 sm:flex sm:w-auto sm:items-center sm:justify-start sm:gap-4" animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.65,
                   delay: 1,
@@ -308,29 +301,27 @@ const navigate = useNavigate()
               >
                 {/* Portfolio */}
                 <motion.button
-  type="button"
-  onClick={() => navigate('/portfolio')}
-  whileHover={{ scale: 1.025, y: -2 }}
-  whileTap={{ scale: 0.98 }}
-  className="group relative flex min-h-[58px] items-center justify-between gap-5 overflow-hidden rounded-xl border border-blue-400/40 bg-blue-500/[0.10] px-4 py-3 text-left backdrop-blur-md transition-colors hover:border-blue-300/80 hover:bg-blue-500/[0.16] hover:shadow-[0_0_35px_rgba(46,111,255,.16)] sm:px-5"
->
-  <span className="flex flex-col">
-    <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-blue-200/65">
-      Selected Work
-    </span>
+                  type="button"
+                  onClick={() => navigate('/portfolio')}
+                  whileHover={{ scale: 1.025, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="group relative flex min-h-[52px] min-w-0 flex-1 items-center justify-between gap-2 overflow-hidden rounded-xl border border-blue-400/40 bg-blue-500/[0.10] px-2 py-2 text-left backdrop-blur-md transition-colors hover:border-blue-300/80 hover:bg-blue-500/[0.16] hover:shadow-[0_0_35px_rgba(46,111,255,.16)] sm:min-h-[58px] sm:flex-none sm:gap-5 sm:px-5 sm:py-3">
+                  <span className="flex min-w-0 flex-col whitespace-nowrap">
+                    <span className="font-mono text-[8px] uppercase tracking-[0.08em] text-blue-400 sm:tracking-[0.22em]">
+                      Selected Work
+                    </span>
+                    <span
+                      className="mt-1 text-xs font-light tracking-normal text-white sm:text-base sm:tracking-wide"
+                      style={{ fontFamily: '"Iceberg", sans-serif' }}
+                    >
+                      Explore Portfolio
+                    </span>
+                  </span>
 
-    <span
-      className="mt-1 text-sm font-lighter tracking-wide text-white sm:text-base"
-      style={{ fontFamily: '"Iceberg", sans-serif' }}
-    >
-      Explore Portfolio
-    </span>
-  </span>
-
-  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blue-300/30 bg-blue-500/10 text-blue-200 transition-transform group-hover:rotate-45">
-    <FiArrowUpRight size={16} />
-  </span>
-</motion.button>
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-blue-300/30 bg-blue-500/10 text-blue-200 transition-transform group-hover:rotate-45 sm:h-9 sm:w-9">
+                    <FiArrowUpRight size={14} />
+                  </span>
+                </motion.button>
 
                 {/* Let's Talk */}
                 <motion.button
@@ -338,8 +329,7 @@ const navigate = useNavigate()
                   onClick={openChat}
                   whileHover={{ scale: 1.025, y: -2 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group flex min-h-[58px] items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-left backdrop-blur-md transition-colors hover:border-blue-300/50 hover:bg-blue-500/[0.08] sm:px-5"
-                >
+                  className="group flex min-h-[52px] min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-2 py-2 text-left backdrop-blur-md transition-colors hover:border-blue-300/50 hover:bg-blue-500/[0.08] sm:min-h-[58px] sm:flex-none sm:gap-3 sm:px-5 sm:py-3"                >
                   <motion.span
                     className="h-2 w-2 shrink-0 rounded-full bg-blue-400"
                     animate={{
@@ -356,20 +346,20 @@ const navigate = useNavigate()
                     }}
                   />
 
-                  <span className="flex flex-col">
-                    <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-blue-200/65">
+                  <span className="flex min-w-0 flex-col whitespace-nowrap">
+                    <span className="font-mono text-[8px] uppercase tracking-[0.05em] text-blue-400 sm:tracking-[0.2em]">
                       Start a Conversation
                     </span>
-
                     <span
-                     style={{ fontFamily: '"Iceberg", sans-serif' }}
-                      className="mt-1 text-sm font-medium text-white/80 transition-colors group-hover:text-white">
+                      style={{ fontFamily: '"Iceberg", sans-serif' }}
+                      className="mt-1 text-xs font-medium text-white/80 transition-colors group-hover:text-white sm:text-base"
+                    >
                       Let&apos;s Talk
                     </span>
                   </span>
 
                   <FiArrowUpRight
-                    className="ml-1 text-blue-300/60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="ml-1 hidden shrink-0 text-blue-300/60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block"
                     size={15}
                   />
                 </motion.button>
@@ -493,3 +483,7 @@ const navigate = useNavigate()
     </section>
   );
 }
+
+
+
+

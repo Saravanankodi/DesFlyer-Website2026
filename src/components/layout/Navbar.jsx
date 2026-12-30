@@ -1,6 +1,1058 @@
 
 
 
+// import { useEffect, useRef, useState } from "react";
+// import { NavLink, useLocation } from "react-router-dom";
+
+// import {
+//   FiMenu,
+//   FiX,
+//   FiChevronDown,
+//   FiHome,
+//   FiInfo,
+//   FiLayers,
+//   FiGrid,
+//   FiBox,
+//   FiBriefcase,
+//   FiMail,
+//   FiArrowUpRight,
+// } from "react-icons/fi";
+
+// import { motion, AnimatePresence } from "framer-motion";
+// import { navLinks } from "../../data/nav";
+
+// /* =========================================================
+//    SERVICES DROPDOWN
+// ========================================================= */
+
+// const serviceItems = [
+//   {
+//     to: "/services#service-custom-software-development",
+//     label: "Custom Software Development",
+//     desc: "Custom-built software for your business.",
+//   },
+//   {
+//     to: "/services#service-web-development",
+//     label: "Web Development",
+//     desc: "Responsive websites and modern web applications.",
+//   },
+//   {
+//     to: "/services#service-enterprise-software-solutions",
+//     label: "Enterprise Software Solutions",
+//     desc: "Scalable software for business operations.",
+//   },
+//   {
+//     to: "/services#service-business-automation",
+//     label: "Cloud Database Management",
+//     desc: "Database Management for your business.",
+//   },
+//   {
+//     to: "/services#service-uiux-design",
+//     label: "UI/UX Design",
+//     desc: "Intuitive interfaces and user experiences.",
+//   },
+//   {
+//     to: "/services#service-digital-marketing",
+//     label: "Digital Marketing",
+//     desc: "Digital campaigns to grow your business.",
+//   },
+//   {
+//     to: "/services",
+//     label: "View All Services",
+//     desc: "",
+//     viewAll: true,
+//   },
+// ];
+
+// /* =========================================================
+//    NAV LABEL
+// ========================================================= */
+
+// function getNavLabel(label) {
+//   if (String(label).toLowerCase() === "product") {
+//     return "Our Product";
+//   }
+
+//   return label;
+// }
+
+// /* =========================================================
+//    GET NORMALIZED NAV ITEM
+// ========================================================= */
+
+// function getNavItem(link) {
+//   if (String(link.label).toLowerCase() === "services") {
+//     return {
+//       ...link,
+//       dropdown: serviceItems,
+//     };
+//   }
+
+//   return link;
+// }
+
+// /* =========================================================
+//    DESKTOP DROPDOWN
+// ========================================================= */
+
+// function DesktopDropdown({ link }) {
+//   const [open, setOpen] = useState(false);
+//   const timer = useRef(null);
+//   const location = useLocation();
+
+//   const isActive =
+//     location.pathname === "/services" &&
+//     String(link.label).toLowerCase() === "services";
+
+//   const show = () => {
+//     clearTimeout(timer.current);
+//     setOpen(true);
+//   };
+
+//   const hide = () => {
+//     clearTimeout(timer.current);
+//     timer.current = setTimeout(() => setOpen(false), 180);
+//   };
+
+//   useEffect(() => {
+//     return () => clearTimeout(timer.current);
+//   }, []);
+
+//   return (
+//     <div
+//       className="relative flex items-center"
+//       onMouseEnter={show}
+//       onMouseLeave={hide}
+//     >
+//       <button
+//         type="button"
+//         onClick={() => setOpen((value) => !value)}
+//         aria-expanded={open}
+//         aria-haspopup="true"
+//         className={`group relative flex items-center gap-2 text-[15px] font-medium transition-colors duration-300 ${
+//           isActive || open
+//             ? "text-blue-300"
+//             : "text-white/80 hover:text-blue-300"
+//         }`}
+//       >
+//         <span className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-xl bg-blue-400/10 opacity-0 blur-lg transition-opacity group-hover:opacity-100" />
+
+//         <span
+//           className="relative z-10"
+//           style={{ fontFamily: '"Iceberg", sans-serif' }}
+//         >
+//           {getNavLabel(link.label)}
+//         </span>
+
+//         <motion.span
+//           animate={{ rotate: open ? 180 : 0 }}
+//           transition={{ duration: 0.25 }}
+//           className="relative z-10"
+//         >
+//           <FiChevronDown size={14} />
+//         </motion.span>
+//       </button>
+
+//       <AnimatePresence>
+//         {open && (
+//           <motion.div
+//             initial={{ opacity: 0, y: 12, scale: 0.98 }}
+//             animate={{ opacity: 1, y: 0, scale: 1 }}
+//             exit={{ opacity: 0, y: 8, scale: 0.98 }}
+//             transition={{
+//               duration: 0.22,
+//               ease: [0.16, 1, 0.3, 1],
+//             }}
+//             className="absolute left-1/2 top-full z-[100] w-[min(760px,calc(100vw-32px))] -translate-x-1/2 pt-4"
+//           >
+//             <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-[#07111c]/95 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
+//               <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-500/15 blur-[70px]" />
+//               <div className="pointer-events-none absolute -bottom-20 -left-12 h-44 w-44 rounded-full bg-cyan-400/10 blur-[70px]" />
+//               <div className="pointer-events-none absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/50 to-transparent" />
+
+//               {/* Heading */}
+//               <div className="relative z-10 mb-3 flex items-center justify-between px-1">
+//                 <div>
+//                   <h3 className="mt-1 text-[15px] font-semibold tracking-wide text-white">
+//                     Services & Solutions
+//                   </h3>
+//                 </div>
+//               </div>
+
+//               {/* Service Cards */}
+//               <div className="relative z-10 grid grid-cols-3 gap-2">
+//                 {link.dropdown?.map((item, index) => {
+//                   if (item.viewAll) {
+//                     return (
+//                       <NavLink
+//                         key={item.to}
+//                         to={item.to}
+//                         onClick={() => setOpen(false)}
+//                         className="group col-span-3 mt-1 flex items-center justify-between rounded-xl border border-blue-400/25 bg-gradient-to-r from-blue-500/[0.15] via-blue-500/[0.07] to-cyan-400/[0.08] px-4 py-3 text-blue-200 transition-all duration-300 hover:border-blue-300/50 hover:from-blue-500/20 hover:to-cyan-400/15"
+//                       >
+//                         <span className="flex items-center gap-3">
+//                           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-300/20 bg-blue-400/10">
+//                             <FiLayers size={15} />
+//                           </span>
+
+//                           <span>
+//                             <span className="block text-[15px] font-semibold">
+//                               {item.label}
+//                             </span>
+
+//                             <span className="mt-0.5 block text-[15px] text-white/40">
+//                               Explore our complete range of services
+//                             </span>
+//                           </span>
+//                         </span>
+
+//                         <FiArrowUpRight
+//                           size={17}
+//                           className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+//                         />
+//                       </NavLink>
+//                     );
+//                   }
+
+//                   return (
+//                     <NavLink
+//                       key={item.to}
+//                       to={item.to}
+//                       onClick={() => setOpen(false)}
+//                       className="group relative min-h-[112px] overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.025] p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400/30 hover:bg-blue-500/[0.08]"
+//                     >
+//                       <span className="absolute left-0 top-0 h-full w-[2px] origin-bottom scale-y-0 bg-gradient-to-b from-blue-300 to-cyan-400 transition-transform duration-300 group-hover:scale-y-100" />
+
+//                       <div className="mb-2 flex items-center justify-between">
+//                         <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-400/15 bg-blue-400/[0.08] text-[10px] font-semibold text-blue-300">
+//                           {String(index + 1).padStart(2, "0")}
+//                         </span>
+
+//                         <FiArrowUpRight
+//                           size={13}
+//                           className="text-white/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-300"
+//                         />
+//                       </div>
+
+//                       <p className="text-[15px] font-semibold leading-snug text-white/85 transition-colors group-hover:text-blue-200">
+//                         {item.label}
+//                       </p>
+
+//                       <p className="mt-1.5 text-[15px] leading-relaxed text-white/40 transition-colors group-hover:text-white/60">
+//                         {item.desc}
+//                       </p>
+//                     </NavLink>
+//                   );
+//                 })}
+//               </div>
+//             </div>
+//           </motion.div>
+//         )}
+//       </AnimatePresence>
+//     </div>
+//   );
+// }
+
+// /* =========================================================
+//    MOBILE ACCORDION
+// ========================================================= */
+
+// function MobileAccordionItem({ link, onNavigate }) {
+//   const [open, setOpen] = useState(false);
+//   const location = useLocation();
+
+//   const hasDropdown =
+//     Array.isArray(link.dropdown) && link.dropdown.length > 0;
+
+//   const isActive = hasDropdown
+//     ? link.dropdown.some((item) => {
+//         const itemPath = item.to.split("#")[0];
+//         return location.pathname === itemPath;
+//       }) ||
+//       (String(link.label).toLowerCase() === "services" &&
+//         location.pathname === "/services")
+//     : false;
+
+//   useEffect(() => {
+//     if (isActive) {
+//       setOpen(true);
+//     }
+//   }, [isActive]);
+
+//   return (
+//     <div className="relative z-[80] w-full">
+//       <button
+//         type="button"
+//         onClick={() => setOpen((value) => !value)}
+//         aria-expanded={open}
+//         aria-haspopup="true"
+//         className={`group relative flex w-full items-center justify-between overflow-hidden rounded-xl border px-3 py-2 transition-all duration-300 ${
+//           open || isActive
+//             ? "border-blue-400/20 bg-blue-500/[0.08] text-blue-300"
+//             : "border-transparent text-white/70 hover:border-white/[0.10] hover:bg-white/[0.045] hover:text-white"
+//         }`}
+//       >
+//         <span className="flex items-center gap-3">
+//           <span
+//             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 ${
+//               open || isActive
+//                 ? "border-blue-400/30 bg-blue-400/[0.12] text-blue-300"
+//                 : "border-white/[0.08] bg-white/[0.04] text-blue-300/80"
+//             }`}
+//           >
+//             <FiLayers size={14} />
+//           </span>
+
+//           <span className="text-[15px] font-medium">
+//             {getNavLabel(link.label)}
+//           </span>
+//         </span>
+
+//         <motion.span
+//           animate={{ rotate: open ? 180 : 0 }}
+//           transition={{ duration: 0.25 }}
+//           className={`shrink-0 ${
+//             open ? "text-blue-300" : "text-white/35"
+//           }`}
+//         >
+//           <FiChevronDown size={16} />
+//         </motion.span>
+//       </button>
+
+//       <AnimatePresence initial={false}>
+//         {open && hasDropdown && (
+//           <motion.div
+//             initial={{ height: 0, opacity: 0 }}
+//             animate={{ height: "auto", opacity: 1 }}
+//             exit={{ height: 0, opacity: 0 }}
+//             transition={{
+//               height: {
+//                 duration: 0.3,
+//                 ease: [0.16, 1, 0.3, 1],
+//               },
+//               opacity: { duration: 0.2 },
+//             }}
+//             className="relative z-[90] overflow-hidden"
+//           >
+//             <div className="ml-4 mt-1 flex flex-col gap-1 border-l border-blue-400/30 pb-1 pl-3">
+//               {link.dropdown.map((item, index) => {
+//                 if (item.viewAll) {
+//                   return (
+//                     <motion.div
+//                       key={item.to}
+//                       initial={{ opacity: 0, x: -8 }}
+//                       animate={{ opacity: 1, x: 0 }}
+//                       transition={{
+//                         delay: index * 0.04,
+//                         duration: 0.2,
+//                       }}
+//                     >
+//                       <NavLink
+//                         to={item.to}
+//                         onClick={onNavigate}
+//                         className="group flex min-h-[40px] w-full items-center justify-between rounded-lg border border-blue-400/20 bg-blue-500/[0.08] px-3 py-2 text-[15px] font-semibold text-blue-300 transition-all duration-300 hover:border-blue-400/40 hover:bg-blue-500/[0.14]"
+//                       >
+//                         <span className="flex items-center gap-2">
+//                           <span>➡️</span>
+//                           <span>{item.label}</span>
+//                         </span>
+
+//                         <FiArrowUpRight
+//                           size={13}
+//                           className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+//                         />
+//                       </NavLink>
+//                     </motion.div>
+//                   );
+//                 }
+
+//                 return (
+//                   <motion.div
+//                     key={item.to}
+//                     initial={{ opacity: 0, x: -8 }}
+//                     animate={{ opacity: 1, x: 0 }}
+//                     transition={{
+//                       delay: index * 0.04,
+//                       duration: 0.2,
+//                     }}
+//                   >
+//                     <NavLink
+//                       to={item.to}
+//                       onClick={onNavigate}
+//                       className={({ isActive }) =>
+//                         `
+//                           group relative flex min-h-[55px] w-full
+//                           items-center overflow-hidden rounded-lg
+//                           border px-3 py-2 text-[15px]
+//                           transition-all duration-300
+//                           ${
+//                             isActive
+//                               ? "border-blue-400/20 bg-blue-500/20 text-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.08)]"
+//                               : "border-transparent text-white/55 hover:border-white/[0.08] hover:bg-white/[0.05] hover:text-white"
+//                           }
+//                         `
+//                       }
+//                     >
+//                       <span className="absolute left-0 top-1/2 h-0 w-[2px] -translate-y-1/2 rounded-full bg-blue-400 transition-all duration-300 group-hover:h-6" />
+
+//                       <span className="relative z-10 pr-5">
+//                         <span className="block font-medium">
+//                           {item.label}
+//                         </span>
+
+//                         {item.desc && (
+//                           <span className="mt-0.5 block text-[15px] leading-relaxed text-white/30">
+//                             {item.desc}
+//                           </span>
+//                         )}
+//                       </span>
+
+//                       <FiArrowUpRight
+//                         size={12}
+//                         className="ml-auto shrink-0 text-white/20 transition-all duration-300 group-hover:translate-x-1 group-hover:text-blue-300"
+//                       />
+//                     </NavLink>
+//                   </motion.div>
+//                 );
+//               })}
+//             </div>
+//           </motion.div>
+//         )}
+//       </AnimatePresence>
+//     </div>
+//   );
+// }
+
+// /* =========================================================
+//    MOBILE ICON
+// ========================================================= */
+
+// function getMobileIcon(label) {
+//   const value = String(label).toLowerCase();
+
+//   if (value.includes("home")) return FiHome;
+//   if (value.includes("about")) return FiInfo;
+//   if (value.includes("service")) return FiLayers;
+//   if (value.includes("portfolio")) return FiGrid;
+//   if (value.includes("product")) return FiBox;
+//   if (value.includes("opportunit")) return FiBriefcase;
+//   if (value.includes("contact")) return FiMail;
+
+//   return FiArrowUpRight;
+// }
+
+// /* =========================================================
+//    OPEN CHAT EVENT
+// ========================================================= */
+
+// function openChat() {
+//   window.dispatchEvent(
+//     new CustomEvent("open-chat", {
+//       detail: { source: "navigation" },
+//     })
+//   );
+// }
+
+// /* =========================================================
+//    MOBILE MENU
+// ========================================================= */
+
+// function MobileOrbitMenu({ open, onNavigate }) {
+//   const [active, setActive] = useState(null);
+//   const location = useLocation();
+
+//   useEffect(() => {
+//     const current = navLinks.find((rawLink) => {
+//       const link = getNavItem(rawLink);
+
+//       if (link.to === location.pathname) {
+//         return true;
+//       }
+
+//       if (link.dropdown) {
+//         return link.dropdown.some((item) => {
+//           const itemPath = item.to.split("#")[0];
+//           return itemPath === location.pathname;
+//         });
+//       }
+
+//       return false;
+//     });
+
+//     setActive(current ? current.label : null);
+//   }, [location.pathname]);
+
+//   return (
+//     <AnimatePresence>
+//       {open && (
+//         <motion.div
+//           initial={{
+//             opacity: 0,
+//             scale: 0.96,
+//             y: -10,
+//           }}
+//           animate={{
+//             opacity: 1,
+//             scale: 1,
+//             y: 0,
+//           }}
+//           exit={{
+//             opacity: 0,
+//             scale: 0.97,
+//             y: -8,
+//           }}
+//           transition={{
+//             duration: 0.35,
+//             ease: [0.16, 1, 0.3, 1],
+//           }}
+//           className="
+//             fixed left-3 right-3 top-[76px] z-[60]
+//             h-auto max-h-[calc(100dvh-92px)]
+//             overflow-hidden rounded-[26px]
+//             border border-white/[0.12]
+//             bg-[#050d17]/[0.97]
+//             shadow-[0_30px_120px_rgba(0,0,0,0.7)]
+//             backdrop-blur-3xl backdrop-saturate-150
+//             sm:max-h-[calc(100dvh-104px)]
+//             lg:hidden
+//           "
+//           style={{ perspective: 1200 }}
+//         >
+//           {/* STRONG BLUE GLOW */}
+
+//           <motion.div
+//             className="pointer-events-none absolute -left-32 -top-20 z-0 h-80 w-80 rounded-full bg-blue-500/[0.24] blur-[110px]"
+//             animate={{
+//               x: [0, 35, 0],
+//               y: [0, 20, 0],
+//               scale: [1, 1.15, 1],
+//               opacity: [0.65, 0.95, 0.65],
+//             }}
+//             transition={{
+//               duration: 7,
+//               repeat: Infinity,
+//               ease: "easeInOut",
+//             }}
+//           />
+
+//           <motion.div
+//             className="pointer-events-none absolute -right-32 top-24 z-0 h-80 w-80 rounded-full bg-cyan-400/[0.18] blur-[110px]"
+//             animate={{
+//               x: [0, -35, 0],
+//               y: [0, -25, 0],
+//               scale: [1, 1.2, 1],
+//               opacity: [0.5, 0.85, 0.5],
+//             }}
+//             transition={{
+//               duration: 8,
+//               repeat: Infinity,
+//               ease: "easeInOut",
+//             }}
+//           />
+
+//           <motion.div
+//             className="pointer-events-none absolute bottom-[-100px] left-1/2 z-0 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-600/[0.16] blur-[100px]"
+//             animate={{
+//               scale: [0.9, 1.2, 0.9],
+//               opacity: [0.35, 0.65, 0.35],
+//             }}
+//             transition={{
+//               duration: 5,
+//               repeat: Infinity,
+//               ease: "easeInOut",
+//             }}
+//           />
+
+//           {/* MOVING LIGHT */}
+
+//           <motion.div
+//             className="pointer-events-none absolute -inset-[50%] z-0 opacity-[0.045] blur-3xl"
+//             animate={{
+//               x: ["-20%", "20%", "-20%"],
+//               rotate: [8, -5, 8],
+//             }}
+//             transition={{
+//               duration: 12,
+//               repeat: Infinity,
+//               ease: "easeInOut",
+//             }}
+//             style={{
+//               background:
+//                 "linear-gradient(115deg, transparent 35%, rgba(96,165,250,.9) 50%, transparent 65%)",
+//             }}
+//           />
+
+//           {/* SUBTLE GRID */}
+
+//           <motion.div
+//             className="pointer-events-none absolute inset-0 z-0 opacity-[0.035]"
+//             animate={{
+//               backgroundPosition: ["0px 0px", "30px 30px"],
+//             }}
+//             transition={{
+//               duration: 6,
+//               repeat: Infinity,
+//               ease: "linear",
+//             }}
+//             style={{
+//               backgroundImage: `
+//                 linear-gradient(
+//                   rgba(255,255,255,.5) 1px,
+//                   transparent 1px
+//                 ),
+//                 linear-gradient(
+//                   90deg,
+//                   rgba(255,255,255,.5) 1px,
+//                   transparent 1px
+//                 )
+//               `,
+//               backgroundSize: "30px 30px",
+//               maskImage:
+//                 "linear-gradient(to bottom, black, transparent 90%)",
+//               WebkitMaskImage:
+//                 "linear-gradient(to bottom, black, transparent 90%)",
+//             }}
+//           />
+
+//           {/* COMPACT HEADER */}
+
+//           <div className="relative z-[200] flex h-[48px] shrink-0 items-center justify-end border-b border-white/[0.07] px-4">
+//             <motion.div
+//               initial={{ opacity: 0, x: 10 }}
+//               animate={{ opacity: 1, x: 0 }}
+//               transition={{
+//                 delay: 0.12,
+//                 duration: 0.3,
+//               }}
+//               className="text-[8px] font-medium uppercase tracking-[0.32em] text-white/25"
+//             >
+//               Navigation
+//             </motion.div>
+//           </div>
+
+//           {/* NAVIGATION */}
+
+//           <div
+//             className="
+//               relative z-[100] flex max-h-[calc(100dvh-140px)]
+//               flex-col overflow-hidden px-3 pb-3 pt-3
+//               sm:max-h-[calc(100dvh-152px)]
+//             "
+//           >
+//             <div
+//               className="
+//                 min-h-0 overflow-y-auto overscroll-contain
+//                 pr-1 pb-3 scrollbar-thin
+//                 scrollbar-track-transparent scrollbar-thumb-white/10
+//               "
+//             >
+//               <div className="flex flex-col gap-1">
+//                 {navLinks.map((rawLink, index) => {
+//                   const link = getNavItem(rawLink);
+//                   const Icon = getMobileIcon(link.label);
+
+//                   return (
+//                     <motion.div
+//                       key={link.label || link.to || index}
+//                       initial={{
+//                         opacity: 0,
+//                         x: index % 2 === 0 ? -20 : 20,
+//                       }}
+//                       animate={{
+//                         opacity: 1,
+//                         x: 0,
+//                       }}
+//                       transition={{
+//                         delay: 0.08 + index * 0.045,
+//                         duration: 0.35,
+//                         ease: [0.16, 1, 0.3, 1],
+//                       }}
+//                       className="relative z-[100]"
+//                     >
+//                       {link.dropdown && link.dropdown.length > 0 ? (
+//                         <MobileAccordionItem
+//                           link={link}
+//                           onNavigate={onNavigate}
+//                         />
+//                       ) : (
+//                         <NavLink
+//                           to={link.to}
+//                           onClick={onNavigate}
+//                           className={({ isActive }) =>
+//                             `
+//                               group relative flex min-h-[42px]
+//                               items-center justify-between overflow-hidden
+//                               rounded-xl border px-3 py-2
+//                               transition-all duration-300
+//                               ${
+//                                 isActive
+//                                   ? "border-blue-400/20 bg-blue-500/[0.10]"
+//                                   : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.045]"
+//                               }
+//                             `
+//                           }
+//                         >
+//                           <span className="relative flex items-center gap-3">
+//                             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-blue-300/80">
+//                               <Icon size={14} />
+//                             </span>
+
+//                             <span className="text-[15px] font-medium text-white/70 transition-colors duration-300 group-hover:text-white">
+//                               {getNavLabel(link.label)}
+//                             </span>
+//                           </span>
+
+//                           <FiArrowUpRight
+//                             size={15}
+//                             className="relative text-white/20 transition-all duration-300 group-hover:translate-x-1 group-hover:text-blue-300"
+//                           />
+//                         </NavLink>
+//                       )}
+//                     </motion.div>
+//                   );
+//                 })}
+//               </div>
+//             </div>
+
+//             {/* CTA */}
+
+//             <motion.div
+//               initial={{ opacity: 0, y: 15 }}
+//               animate={{ opacity: 1, y: 0 }}
+//               transition={{
+//                 delay: 0.45,
+//                 duration: 0.4,
+//                 ease: [0.16, 1, 0.3, 1],
+//               }}
+//               className="relative shrink-0"
+//             >
+//               <button
+//                 type="button"
+//                 onClick={() => {
+//                   openChat();
+//                   onNavigate();
+//                 }}
+//                 className="group relative flex h-10 w-full items-center justify-center overflow-hidden rounded-xl border border-blue-400/25 bg-gradient-to-r from-white/[0.04] via-blue-500/[0.10] to-cyan-400/[0.04] text-[15px] font-semibold text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,.10),0_0_35px_rgba(59,130,246,.10)] backdrop-blur-xl transition-all duration-300 hover:border-blue-400/50 hover:text-white"
+//               >
+//                 <span className="relative z-10 flex items-center gap-2.5">
+//                   Let's Talk
+
+//                   <FiArrowUpRight
+//                     size={15}
+//                     className="text-blue-300"
+//                   />
+//                 </span>
+//               </button>
+//             </motion.div>
+//           </div>
+
+//           {/* TOP REFLECTION */}
+
+//           <div className="pointer-events-none absolute left-6 right-6 top-0 z-[300] h-px bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+
+//           {/* CORNER GLOW */}
+
+//           <div className="pointer-events-none absolute right-0 top-0 z-[10] h-36 w-36 rounded-full bg-blue-400/[0.12] blur-[70px]" />
+
+//           <div className="pointer-events-none absolute bottom-0 left-0 z-[10] h-32 w-32 rounded-full bg-cyan-400/[0.08] blur-[70px]" />
+//         </motion.div>
+//       )}
+//     </AnimatePresence>
+//   );
+// }
+
+// /* =========================================================
+//    NAVBAR
+// ========================================================= */
+
+// export default function Navbar() {
+//   const [open, setOpen] = useState(false);
+//   const [showNavbar, setShowNavbar] = useState(true);
+
+//   const lastScrollY = useRef(0);
+//   const ticking = useRef(false);
+
+//   /* SCROLL DIRECTION */
+
+//   useEffect(() => {
+//     lastScrollY.current = window.scrollY;
+
+//     const handleScroll = () => {
+//       if (ticking.current) return;
+
+//       ticking.current = true;
+
+//       requestAnimationFrame(() => {
+//         const currentScrollY = window.scrollY;
+//         const previousScrollY = lastScrollY.current;
+
+//         if (open) {
+//           setShowNavbar(true);
+//           lastScrollY.current = currentScrollY;
+//           ticking.current = false;
+//           return;
+//         }
+
+//         if (currentScrollY <= 20) {
+//           setShowNavbar(true);
+//         } else if (currentScrollY > previousScrollY) {
+//           setShowNavbar(false);
+//         } else if (currentScrollY < previousScrollY) {
+//           setShowNavbar(true);
+//         }
+
+//         lastScrollY.current = currentScrollY;
+//         ticking.current = false;
+//       });
+//     };
+
+//     window.addEventListener("scroll", handleScroll, {
+//       passive: true,
+//     });
+
+//     return () => {
+//       window.removeEventListener("scroll", handleScroll);
+//     };
+//   }, [open]);
+
+//   /* LOCK BODY */
+
+//   useEffect(() => {
+//     document.body.style.overflow = open ? "hidden" : "";
+
+//     if (open) {
+//       setShowNavbar(true);
+//     }
+
+//     return () => {
+//       document.body.style.overflow = "";
+//     };
+//   }, [open]);
+
+//   return (
+//     <>
+//       {/* FLOATING NAVBAR */}
+
+//       <motion.header
+//         initial={false}
+//         animate={{
+//           y: showNavbar ? 0 : "-160%",
+//           opacity: showNavbar ? 1 : 0,
+//         }}
+//         transition={{
+//           duration: 0.45,
+//           ease: [0.16, 1, 0.3, 1],
+//         }}
+//         className="
+//           fixed left-0 right-0 top-3 z-50 mx-auto
+//           w-[calc(100%-24px)] max-w-[1400px]
+//           overflow-visible sm:top-4
+//           sm:w-[calc(100%-32px)]
+//           lg:w-[calc(100%-48px)]
+//         "
+//       >
+//         <nav
+//           className="
+//             relative flex h-14 w-full items-center justify-between
+//             overflow-visible rounded-[18px]
+//             bg-gradient-to-r from-gray-400/30 via-blue-500/40 to-gray-400/30
+//             px-3 shadow-[0_15px_60px_rgba(0,0,0,0.45)]
+//             backdrop-blur-2xl backdrop-saturate-150
+//             sm:h-[60px] sm:px-5
+//             lg:h-[68px] lg:px-7
+//           "
+//         >
+//           {/* TOP GLASS REFLECTION */}
+
+//           <div className="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+
+//           {/* LOGO */}
+
+//           <NavLink
+//             to="/"
+//             onClick={() => setOpen(false)}
+//             className="group relative z-10 flex items-center"
+//           >
+//             <motion.div
+//               whileHover={{ scale: 1.035 }}
+//               transition={{ duration: 0.25 }}
+//               className="relative flex items-center"
+//             >
+//               <div className="pointer-events-none absolute -inset-5 rounded-full bg-blue-400/25 blur-2xl opacity-100 transition-opacity duration-500 group-hover:opacity-100" />
+
+//               <img
+//                 src="/images/portfolio/logo.webp"
+//                 alt="DesFlyer"
+//                 className="relative z-10 h-10 w-auto max-w-[150px] object-contain drop-shadow-[0_0_18px_rgba(100,220,246,0.95)]"
+//               />
+//             </motion.div>
+//           </NavLink>
+
+//           {/* DESKTOP LINKS */}
+
+//           <div
+//             className="relative z-10 hidden items-center gap-7 lg:flex xl:gap-9"
+//             style={{ fontFamily: '"Iceberg", sans-serif' }}
+//           >
+//             {navLinks.map((rawLink) => {
+//               const link = getNavItem(rawLink);
+
+//               return link.dropdown && link.dropdown.length > 0 ? (
+//                 <DesktopDropdown
+//                   key={link.label || link.to}
+//                   link={link}
+//                 />
+//               ) : (
+//                 <NavLink
+//                   key={link.to || link.label}
+//                   to={link.to}
+//                   className={({ isActive }) =>
+//                     `
+//                       group relative text-[15px] font-medium
+//                       transition-all duration-300
+//                       ${
+//                         isActive
+//                           ? "text-blue-400"
+//                           : "text-white/75 hover:text-blue-300"
+//                       }
+//                     `
+//                   }
+//                 >
+//                   {({ isActive }) => (
+//                     <>
+//                       <span className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-lg bg-blue-500/10 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
+
+//                       <span
+//                         className="relative z-10 text-[15px]"
+//                         style={{
+//                           fontFamily: '"Iceberg", sans-serif',
+//                         }}
+//                       >
+//                         {getNavLabel(link.label)}
+//                       </span>
+
+//                       {isActive && (
+//                         <motion.span
+//                           layoutId="navbarActive"
+//                           className="absolute -bottom-2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent shadow-[0_0_8px_rgba(96,165,250,0.8)]"
+//                         />
+//                       )}
+//                     </>
+//                   )}
+//                 </NavLink>
+//               );
+//             })}
+//           </div>
+
+//           {/* DESKTOP CTA */}
+
+//           <div className="relative z-10 hidden items-center lg:flex">
+//             <button
+//               type="button"
+//               onClick={openChat}
+//               className="
+//                 group relative overflow-hidden rounded-xl
+//                 border border-blue-400/70 bg-blue-500/[0.06]
+//                 px-5 py-2.5 text-[15px] text-white
+//                 shadow-[0_0_12px_rgba(59,130,246,0.35),inset_0_1px_0_rgba(96,165,250,0.15)]
+//                 backdrop-blur-xl transition-all duration-500
+//                 hover:border-blue-300 hover:bg-blue-500/15
+//                 hover:text-blue-200
+//                 hover:shadow-[0_0_25px_rgba(59,130,246,0.65),0_0_50px_rgba(59,130,246,0.2)]
+//               "
+//             >
+//               <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-blue-400/15 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+//               <span className="relative z-10">
+//                 Let's Talk
+//               </span>
+//             </button>
+//           </div>
+
+//           {/* MOBILE MENU BUTTON */}
+
+//           <div className="relative z-10 flex items-center lg:hidden">
+//             <button
+//               type="button"
+//               onClick={() => setOpen((value) => !value)}
+//               aria-label={open ? "Close menu" : "Open menu"}
+//               aria-expanded={open}
+//               className="group relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-white/[0.12] bg-white/[0.035] text-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,.10),0_0_25px_rgba(59,130,246,.08)] backdrop-blur-xl transition-all duration-500"
+//             >
+//               <motion.span
+//                 className="absolute inset-0 rounded-full border border-blue-400/20"
+//                 animate={{
+//                   scale: [1, 1.12, 1],
+//                   opacity: [0.5, 0.15, 0.5],
+//                 }}
+//                 transition={{
+//                   duration: 2.5,
+//                   repeat: Infinity,
+//                   ease: "easeInOut",
+//                 }}
+//               />
+
+//               <AnimatePresence mode="wait">
+//                 {open ? (
+//                   <motion.span
+//                     key="close"
+//                     initial={{
+//                       opacity: 0,
+//                       rotate: -90,
+//                       scale: 0.5,
+//                     }}
+//                     animate={{
+//                       opacity: 1,
+//                       rotate: 0,
+//                       scale: 1,
+//                     }}
+//                     exit={{
+//                       opacity: 0,
+//                       rotate: 90,
+//                       scale: 0.5,
+//                     }}
+//                     className="relative z-10"
+//                   >
+//                     <FiX size={21} />
+//                   </motion.span>
+//                 ) : (
+//                   <motion.span
+//                     key="menu"
+//                     initial={{
+//                       opacity: 0,
+//                       scale: 0.5,
+//                     }}
+//                     animate={{
+//                       opacity: 1,
+//                       scale: 1,
+//                     }}
+//                     exit={{
+//                       opacity: 0,
+//                       scale: 0.5,
+//                     }}
+//                     className="relative z-10"
+//                   >
+//                     <FiMenu size={21} />
+//                   </motion.span>
+//                 )}
+//               </AnimatePresence>
+//             </button>
+//           </div>
+//         </nav>
+//       </motion.header>
+
+//       {/* MOBILE MENU */}
+
+//       <MobileOrbitMenu
+//         open={open}
+//         onNavigate={() => setOpen(false)}
+//       />
+//     </>
+//   );
+// }
+
+
+
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 
@@ -93,6 +1145,7 @@ function getNavItem(link) {
 
 /* =========================================================
    DESKTOP DROPDOWN
+   DESKTOP DESIGN UNCHANGED
 ========================================================= */
 
 function DesktopDropdown({ link }) {
@@ -138,7 +1191,7 @@ function DesktopDropdown({ link }) {
         <span className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-xl bg-blue-400/10 opacity-0 blur-lg transition-opacity group-hover:opacity-100" />
 
         <span
-          className="relative z-10"
+          className="relative z-10 font-thin"
           style={{ fontFamily: '"Iceberg", sans-serif' }}
         >
           {getNavLabel(link.label)}
@@ -170,16 +1223,14 @@ function DesktopDropdown({ link }) {
               <div className="pointer-events-none absolute -bottom-20 -left-12 h-44 w-44 rounded-full bg-cyan-400/10 blur-[70px]" />
               <div className="pointer-events-none absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/50 to-transparent" />
 
-              {/* Heading */}
               <div className="relative z-10 mb-3 flex items-center justify-between px-1">
                 <div>
-                  <h3 className="mt-1 text-[15px] font-semibold tracking-wide text-white">
+                  <h3 className="mt-1 text-[15px] font-thin tracking-wide text-white">
                     Services & Solutions
                   </h3>
                 </div>
               </div>
 
-              {/* Service Cards */}
               <div className="relative z-10 grid grid-cols-3 gap-2">
                 {link.dropdown?.map((item, index) => {
                   if (item.viewAll) {
@@ -196,11 +1247,11 @@ function DesktopDropdown({ link }) {
                           </span>
 
                           <span>
-                            <span className="block text-[15px] font-semibold">
+                            <span className="block text-[15px] font-thin">
                               {item.label}
                             </span>
 
-                            <span className="mt-0.5 block text-[15px] text-white/40">
+                            <span className="mt-0.5 block text-[15px] text-white/90 font-mono xl:text-[14px]" >
                               Explore our complete range of services
                             </span>
                           </span>
@@ -234,11 +1285,11 @@ function DesktopDropdown({ link }) {
                         />
                       </div>
 
-                      <p className="text-[15px] font-semibold leading-snug text-white/85 transition-colors group-hover:text-blue-200">
+                      <p className="text-[15px] font-thin leading-snug text-white/85 transition-colors group-hover:text-blue-200">
                         {item.label}
                       </p>
 
-                      <p className="mt-1.5 text-[15px] leading-relaxed text-white/40 transition-colors group-hover:text-white/60">
+                      <p className="mt-1.5 font-mono text-[15px] xl:text-[13px] leading-relaxed text-white/40 transition-colors group-hover:text-white/60">
                         {item.desc}
                       </p>
                     </NavLink>
@@ -255,6 +1306,7 @@ function DesktopDropdown({ link }) {
 
 /* =========================================================
    MOBILE ACCORDION
+   TITLES ONLY - NO SUB CONTENT
 ========================================================= */
 
 function MobileAccordionItem({ link, onNavigate }) {
@@ -288,22 +1340,22 @@ function MobileAccordionItem({ link, onNavigate }) {
         aria-haspopup="true"
         className={`group relative flex w-full items-center justify-between overflow-hidden rounded-xl border px-3 py-2 transition-all duration-300 ${
           open || isActive
-            ? "border-blue-400/20 bg-blue-500/[0.08] text-blue-300"
-            : "border-transparent text-white/70 hover:border-white/[0.10] hover:bg-white/[0.045] hover:text-white"
+            ? "border-blue-400/20 bg-blue-500/[0.08] text-white"
+            : "border-transparent text-white hover:border-white/[0.10] hover:bg-white/[0.045]"
         }`}
       >
         <span className="flex items-center gap-3">
           <span
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 ${
               open || isActive
-                ? "border-blue-400/30 bg-blue-400/[0.12] text-blue-300"
-                : "border-white/[0.08] bg-white/[0.04] text-blue-300/80"
+                ? "border-blue-400/30 bg-blue-400/[0.12] text-white"
+                : "border-white/[0.08] bg-white/[0.04] text-white"
             }`}
           >
             <FiLayers size={14} />
           </span>
 
-          <span className="text-[15px] font-medium">
+          <span className="text-[15px] font-medium text-white">
             {getNavLabel(link.label)}
           </span>
         </span>
@@ -311,9 +1363,7 @@ function MobileAccordionItem({ link, onNavigate }) {
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.25 }}
-          className={`shrink-0 ${
-            open ? "text-blue-300" : "text-white/35"
-          }`}
+          className="shrink-0 text-white"
         >
           <FiChevronDown size={16} />
         </motion.span>
@@ -350,7 +1400,7 @@ function MobileAccordionItem({ link, onNavigate }) {
                       <NavLink
                         to={item.to}
                         onClick={onNavigate}
-                        className="group flex min-h-[40px] w-full items-center justify-between rounded-lg border border-blue-400/20 bg-blue-500/[0.08] px-3 py-2 text-[15px] font-semibold text-blue-300 transition-all duration-300 hover:border-blue-400/40 hover:bg-blue-500/[0.14]"
+                        className="group flex min-h-[40px] w-full items-center justify-between rounded-lg border border-blue-400/20 bg-blue-500/[0.08] px-3 py-2 text-[15px] font-semibold text-white transition-all duration-300 hover:border-blue-400/40 hover:bg-blue-500/[0.14]"
                       >
                         <span className="flex items-center gap-2">
                           <span>➡️</span>
@@ -359,7 +1409,7 @@ function MobileAccordionItem({ link, onNavigate }) {
 
                         <FiArrowUpRight
                           size={13}
-                          className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                          className="text-white transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
                         />
                       </NavLink>
                     </motion.div>
@@ -381,35 +1431,28 @@ function MobileAccordionItem({ link, onNavigate }) {
                       onClick={onNavigate}
                       className={({ isActive }) =>
                         `
-                          group relative flex min-h-[55px] w-full
+                          group relative flex min-h-[42px] w-full
                           items-center overflow-hidden rounded-lg
                           border px-3 py-2 text-[15px]
                           transition-all duration-300
                           ${
                             isActive
-                              ? "border-blue-400/20 bg-blue-500/20 text-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.08)]"
-                              : "border-transparent text-white/55 hover:border-white/[0.08] hover:bg-white/[0.05] hover:text-white"
+                              ? "border-blue-400/20 bg-blue-500/20 text-white shadow-[0_0_20px_rgba(59,130,246,0.08)]"
+                              : "border-transparent text-white hover:border-white/[0.08] hover:bg-white/[0.05]"
                           }
                         `
                       }
                     >
                       <span className="absolute left-0 top-1/2 h-0 w-[2px] -translate-y-1/2 rounded-full bg-blue-400 transition-all duration-300 group-hover:h-6" />
 
-                      <span className="relative z-10 pr-5">
-                        <span className="block font-medium">
-                          {item.label}
-                        </span>
-
-                        {item.desc && (
-                          <span className="mt-0.5 block text-[15px] leading-relaxed text-white/30">
-                            {item.desc}
-                          </span>
-                        )}
+                      {/* MOBILE: HEADING ONLY */}
+                      <span className="relative z-10 pr-5 font-medium text-white">
+                        {item.label}
                       </span>
 
                       <FiArrowUpRight
                         size={12}
-                        className="ml-auto shrink-0 text-white/20 transition-all duration-300 group-hover:translate-x-1 group-hover:text-blue-300"
+                        className="ml-auto shrink-0 text-white transition-all duration-300 group-hover:translate-x-1"
                       />
                     </NavLink>
                   </motion.div>
@@ -458,29 +1501,11 @@ function openChat() {
 ========================================================= */
 
 function MobileOrbitMenu({ open, onNavigate }) {
-  const [active, setActive] = useState(null);
   const location = useLocation();
 
   useEffect(() => {
-    const current = navLinks.find((rawLink) => {
-      const link = getNavItem(rawLink);
-
-      if (link.to === location.pathname) {
-        return true;
-      }
-
-      if (link.dropdown) {
-        return link.dropdown.some((item) => {
-          const itemPath = item.to.split("#")[0];
-          return itemPath === location.pathname;
-        });
-      }
-
-      return false;
-    });
-
-    setActive(current ? current.label : null);
-  }, [location.pathname]);
+    if (!open) return;
+  }, [open, location.pathname]);
 
   return (
     <AnimatePresence>
@@ -515,10 +1540,11 @@ function MobileOrbitMenu({ open, onNavigate }) {
             backdrop-blur-3xl backdrop-saturate-150
             sm:max-h-[calc(100dvh-104px)]
             lg:hidden
+            font-iceberg
           "
           style={{ perspective: 1200 }}
         >
-          {/* STRONG BLUE GLOW */}
+          {/* BLUE GLOW */}
 
           <motion.div
             className="pointer-events-none absolute -left-32 -top-20 z-0 h-80 w-80 rounded-full bg-blue-500/[0.24] blur-[110px]"
@@ -614,7 +1640,7 @@ function MobileOrbitMenu({ open, onNavigate }) {
             }}
           />
 
-          {/* COMPACT HEADER */}
+          {/* HEADER */}
 
           <div className="relative z-[200] flex h-[48px] shrink-0 items-center justify-end border-b border-white/[0.07] px-4">
             <motion.div
@@ -624,7 +1650,7 @@ function MobileOrbitMenu({ open, onNavigate }) {
                 delay: 0.12,
                 duration: 0.3,
               }}
-              className="text-[8px] font-medium uppercase tracking-[0.32em] text-white/25"
+              className="text-[8px] font-medium uppercase tracking-[0.32em] text-white"
             >
               Navigation
             </motion.div>
@@ -693,18 +1719,18 @@ function MobileOrbitMenu({ open, onNavigate }) {
                           }
                         >
                           <span className="relative flex items-center gap-3">
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-blue-300/80">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-white">
                               <Icon size={14} />
                             </span>
 
-                            <span className="text-[15px] font-medium text-white/70 transition-colors duration-300 group-hover:text-white">
+                            <span className="text-[15px] font-medium text-white transition-colors duration-300">
                               {getNavLabel(link.label)}
                             </span>
                           </span>
 
                           <FiArrowUpRight
                             size={15}
-                            className="relative text-white/20 transition-all duration-300 group-hover:translate-x-1 group-hover:text-blue-300"
+                            className="relative text-white transition-all duration-300 group-hover:translate-x-1"
                           />
                         </NavLink>
                       )}
@@ -732,14 +1758,14 @@ function MobileOrbitMenu({ open, onNavigate }) {
                   openChat();
                   onNavigate();
                 }}
-                className="group relative flex h-10 w-full items-center justify-center overflow-hidden rounded-xl border border-blue-400/25 bg-gradient-to-r from-white/[0.04] via-blue-500/[0.10] to-cyan-400/[0.04] text-[15px] font-semibold text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,.10),0_0_35px_rgba(59,130,246,.10)] backdrop-blur-xl transition-all duration-300 hover:border-blue-400/50 hover:text-white"
+                className="group relative flex h-10 w-full items-center justify-center overflow-hidden rounded-xl border border-blue-400/25 bg-gradient-to-r from-white/[0.04] via-blue-500/[0.10] to-cyan-400/[0.04] text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.10),0_0_35px_rgba(59,130,246,.10)] backdrop-blur-xl transition-all duration-300 hover:border-blue-400/50"
               >
                 <span className="relative z-10 flex items-center gap-2.5">
                   Let's Talk
 
                   <FiArrowUpRight
                     size={15}
-                    className="text-blue-300"
+                    className="text-white"
                   />
                 </span>
               </button>
@@ -888,7 +1914,7 @@ export default function Navbar() {
             </motion.div>
           </NavLink>
 
-          {/* DESKTOP LINKS */}
+          {/* DESKTOP LINKS - UNCHANGED */}
 
           <div
             className="relative z-10 hidden items-center gap-7 lg:flex xl:gap-9"
@@ -944,7 +1970,7 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* DESKTOP CTA */}
+          {/* DESKTOP CTA - UNCHANGED */}
 
           <div className="relative z-10 hidden items-center lg:flex">
             <button
@@ -977,7 +2003,7 @@ export default function Navbar() {
               onClick={() => setOpen((value) => !value)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="group relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-white/[0.12] bg-white/[0.035] text-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,.10),0_0_25px_rgba(59,130,246,.08)] backdrop-blur-xl transition-all duration-500"
+              className="group relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-white/[0.12] bg-white/[0.035] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.10),0_0_25px_rgba(59,130,246,.08)] backdrop-blur-xl transition-all duration-500"
             >
               <motion.span
                 className="absolute inset-0 rounded-full border border-blue-400/20"
