@@ -1146,6 +1146,7 @@ function ServiceTile({
                     p-3 pt-10
                     sm:p-4 sm:pt-12
                   "
+                  
                 >
                   <div className="mb-1.5 flex items-center gap-2">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400 shadow-[0_0_10px_#3b82f6]" />

@@ -453,7 +453,7 @@ export default function Testimonials() {
           <Eyebrow>Client Experience</Eyebrow>
 
           {/* HEADING */}
-          <div className="text-3xl font-iceberg leading-none sm:text-[2.5rem] sm:leading-tight lg:text-[clamp(2rem,3vw,3rem)]">
+          <div className="text-3xl font-iceberg leading-tight sm:text-[2.5rem] sm:leading-tight lg:text-[clamp(2rem,3vw,3rem)]">
             <span className="block whitespace-nowrap">Experiences people</span>
             <span className="block whitespace-nowrap text-blue-600 ">remember !</span>
           </div>
@@ -512,7 +512,7 @@ export default function Testimonials() {
               duration: 0.7,
               delay: 0.6,
             }}
-            className="mt-7 max-w-[410px] text-sm leading-6 text-[var(--fg)]/50 sm:text-[15px] sm:leading-7 font-mono"
+            className="text-justify mt-5 max-w-[410px] text-sm leading-6 text-[var(--fg)]/50 sm:text-[15px] sm:leading-7 font-mono"
           >
             Great digital products are not only about how they
             look. They are about how people feel when they use
@@ -1276,7 +1276,7 @@ function TestimonialCard({ item, index, isActive }) {
 
       {/* QUOTE */}
       <p
-        className={`mt-4 font-mono lg:mt-8 ${isActive
+        className={`mt-4 font-mono lg:mt-8 text-justify ${isActive
           ? "text-[13px] leading-6 text-[var(--fg)]/75 lg:text-[16px] lg:leading-7"
           : "line-clamp-3 text-sm leading-7 text-[var(--fg)]/45"
           }`}

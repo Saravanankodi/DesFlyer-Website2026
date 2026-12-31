@@ -125,7 +125,7 @@ export default function FAQ({
             duration: 0.6,
             delay: 0.15,
           }}
-          className="mt-4 font-mono text-sm text-center text-[var(--fg)] opacity-60 sm:text-base"
+          className="text-justify mt-4 w-full  text-sm leading-relaxed text-[var(--fg)] opacity-60 sm:text-base font-mono"
         >
           Great digital experiences start with the right questions. Find the
           answers you need and see how we turn complex ideas into simple

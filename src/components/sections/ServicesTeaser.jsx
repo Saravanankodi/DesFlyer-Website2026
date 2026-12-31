@@ -603,7 +603,7 @@ function ServiceRail() {
             </span>
 
             <span
-              className="mt-1 block font-display text-[16px] font-semibold tracking-wide text-white transition-colors duration-300 group-hover:text-blue-200"
+              className="mt-1 block font-iceberg text-[16px] font-semibold tracking-wide text-white transition-colors duration-300 group-hover:text-blue-200"
             >
               All Services
             </span>
@@ -916,7 +916,7 @@ export default function ServicesTeaser() {
                 duration: 0.7,
                 delay: 0.15,
               }}
-              className="text-sm leading-7 text-white sm:text-[15px] sm:leading-7 md:text-base font-mono font-lighterm sm:-mt-4 sm:-mb-3 xl:mb-9 xl:mt-7"              >
+              className=" text-justify text-sm leading-7 text-white sm:text-[15px] sm:leading-7 md:text-base font-mono font-lighterm sm:-mt-4 sm:-mb-3 xl:mb-9 xl:mt-7"              >
               We combine technology, design, and strategy to create scalable, practical, and user-friendly digital solutions tailored to the needs of individuals, startups, and organizations.
             </motion.p>
 

@@ -1619,6 +1619,8 @@ top-2
                             lg:text-[13px]
                             lg:leading-6
                             sm:text-[12px]
+                            text-justify
+                            
                           "
                         >
                           {

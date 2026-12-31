@@ -731,7 +731,7 @@ function InternshipCard({
 
             <div
               className="
-    mt-5
+    mt-2
     flex
     flex-wrap
     gap-x-3
@@ -771,7 +771,7 @@ function InternshipCard({
 
           <div
             className="
-              mt-5
+              mt-2
               flex
               flex-wrap
               gap-x-3
@@ -1973,15 +1973,12 @@ lg:grid-cols-[1fr_1fr]            "
                   duration: 0.5,
                 }}
                 className="
-                  // mb-10
-                  mt-5
                   flex
                   min-w-0
                   items-center
                   gap-3
                   sm:mb-4
                   sm:gap-4
-                  xl:-mb-5
                 "
               >
                 <div className="h-px w-7 shrink-0 bg-blue-400/50 sm:w-12" />

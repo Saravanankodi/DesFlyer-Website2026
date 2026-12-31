@@ -118,7 +118,6 @@ function OrbitalSystem() {
             }}
             transition={{
               duration: 4 + (i % 6),
-              delay: i * 0.15,
               repeat: Infinity,
               ease: 'easeInOut',
             }}
@@ -430,7 +429,6 @@ function FloatingChip({
         once: true,
       }}
       transition={{
-        delay: delay * 0.25,
         duration: 0.4,
         ease: [0.16, 1, 0.3, 1],
       }}
@@ -476,7 +474,6 @@ function FloatingChip({
           }}
           transition={{
             duration: 2,
-            delay: delay * 0.5,
             repeat: Infinity,
             ease: 'easeInOut',
           }}
@@ -603,12 +600,11 @@ function InputField({
         required={required}
         className="
           w-full rounded-xl
-          border border-white/10
-          bg-white/[0.035]
+border border-white/25          bg-white/[0.035]
           px-4 py-3
           text-sm text-white
           outline-none
-          placeholder:text-white/20
+          placeholder:text-white/50
           transition-all duration-300
           focus:border-[#65D9FF]/50
           focus:bg-[#65D9FF]/[0.04]
@@ -719,7 +715,6 @@ function ContactForm() {
       }}
       transition={{
         duration: 0.9,
-        delay: 0.3,
         ease: [0.16, 1, 0.3, 1],
       }}
       className="
@@ -769,7 +764,7 @@ function ContactForm() {
             </span>
           </h3>
 
-          <p className="mt-2 max-w-md text-xs leading-5 text-white/40 font-mono">
+          <p className="mt-2 max-w-md text-xs sm:text-sm leading-5 text-white/90 font-mono">
             Have an idea in mind? Send us the details and
             we’ll get back to you.
           </p>
@@ -829,12 +824,11 @@ function ContactForm() {
               placeholder="Tell us what you're building..."
               className="
                 w-full resize-none rounded-xl
-                border border-white/10
-                bg-white/[0.035]
+border border-white/25                bg-white/[0.035]
                 px-4 py-3
                 text-sm text-white
                 outline-none
-                placeholder:text-white/20
+                placeholder:text-white/50
                 transition-all duration-300
                 focus:border-[#65D9FF]/50
                 focus:bg-[#65D9FF]/[0.04]
@@ -1073,7 +1067,6 @@ export default function CTABand() {
                 once: true,
               }}
               transition={{
-                delay: 0.15,
                 duration: 0.7,
               }}
               className="
@@ -1135,7 +1128,6 @@ export default function CTABand() {
                 once: true,
               }}
               transition={{
-                delay: 0.6,
                 duration: 0.9,
                 ease: [0.16, 1, 0.3, 1],
               }}
@@ -1200,7 +1192,6 @@ export default function CTABand() {
                 once: true,
               }}
               transition={{
-                delay: 0.9,
                 duration: 0.7,
               }}
               className="
@@ -1237,7 +1228,6 @@ export default function CTABand() {
                 once: true,
               }}
               transition={{
-                delay: 0.12,
                 duration: 0.7,
               }}
               className="
@@ -1280,7 +1270,7 @@ export default function CTABand() {
                 />
 
                 <div
-                 className="
+                  className="
   group relative
   flex items-center
   gap-3
@@ -1321,9 +1311,7 @@ export default function CTABand() {
                     }}
                     transition={{
                       duration: 0.65,
-                      delay: 2,
                       repeat: Infinity,
-                      repeatDelay: 1.35,
                       ease: 'easeInOut',
                     }}
                   />
@@ -1346,9 +1334,7 @@ export default function CTABand() {
                     }}
                     transition={{
                       duration: 0.65,
-                      delay: 2,
                       repeat: Infinity,
-                      repeatDelay: 1.35,
                       ease: 'easeInOut',
                     }}
                   />
@@ -1424,7 +1410,6 @@ export default function CTABand() {
               once: true,
             }}
             transition={{
-              delay: 0.15,
               duration: 0.7,
             }}
           >
@@ -1466,3 +1451,7 @@ export default function CTABand() {
     </section>
   )
 }
+
+
+
+

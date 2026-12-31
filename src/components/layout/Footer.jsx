@@ -800,11 +800,13 @@ font-mono
     mt-1.5
     mb-2
     max-w-sm
-    text-[13px]
+    text-[12px]
     leading-6
     text-[var(--fg)]/60
-    sm:text-[15px]
+    sm:text-[14px]
     sm:leading-7
+
+    text-justify
   "
                 >
                   Creating thoughtful digital experiences and innovative solutions that blend creativity, technology, and strategy to turn ideas into meaningful impact.             </p>
@@ -817,22 +819,24 @@ font-mono
                     scale: 1.02,
                   }}
                   className="
-mt-1.5
-sm:mt-2                    inline-flex
-                    items-center
-                    gap-2
-                    rounded-full
-                    border
-                    border-blue-400/25
-                    bg-blue-500/[0.08]
-                    px-2.5
-                    py-1.5
-                    shadow-[0_10px_30px_rgba(37,99,235,0.12)]
-                    sm:gap-3
-                    sm:px-3
-                    sm:py-1.5
-                    mb-2
-                  "
+  mt-1.5
+  sm:mt-2
+  inline-flex
+  items-center
+  justify-center
+  gap-2
+  rounded-full
+  border
+  border-blue-400/25
+  bg-blue-500/[0.08]
+  px-2.5
+  py-1.5
+  shadow-[0_10px_30px_rgba(37,99,235,0.12)]
+  sm:gap-3
+  sm:px-3
+  sm:py-1.5
+  mb-2
+"
                 >
 
                   <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
@@ -898,7 +902,6 @@ sm:mt-2                    inline-flex
                         text-blue-400
                         sm:text-[12px]
                         sm:tracking-[0.2em]
-                        
                       "
                     >
                       Follow Us
@@ -906,8 +909,7 @@ sm:mt-2                    inline-flex
 
                   </div>
 
-                  <div className="flex items-center gap-1.5 sm:gap-2 mt-2 space-x-5">
-
+<div className="mt-2 flex w-full items-center justify-between gap-2">
                     {siteConfig.socials.map((social) => {
                       const Icon = socialIcons[social.name]
 
@@ -937,8 +939,7 @@ sm:mt-2                    inline-flex
                           className="
                             group
                             flex
-h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12
-                            items-center
+h-9 w-9 sm:h-10 sm:w-10 lg:h-12 lg:w-12                            items-center
                             justify-center
                             rounded-lg
                             border

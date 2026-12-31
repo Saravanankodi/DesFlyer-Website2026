@@ -1647,27 +1647,34 @@ export default function About() {
             </motion.div>
 
             {/* HEADING */}
+<h2
+  className="
+    mx-auto
+    w-full
+    max-w-4xl
+    text-center
+    font-iceberg
+    font-thin
+    text-[clamp(30px,8.5vw,55px)]
+    leading-[1.1]
+    text-white
+    drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]
+    sm:text-[50px]
+    md:text-[58px]
+    lg:mx-0
+    lg:text-left
+    lg:text-[64px]
+    xl:text-[70px]
+  "
+>
+  <span className="block whitespace-nowrap">
+    Discover DesFlyer
+  </span>
 
-            <RevealHeading
-              text={aboutContent.heading}
-              className="
-              font-thin
-          mx-auto
-          max-w-4xl
-          text-[55px]
-          leading-[0.92]
-          text-white
-          drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]
-          sm:text-[50px]
-          md:text-[58px]
-          lg:mx-0
-          lg:text-[64px]
-          xl:text-[70px]
-          font-iceberg
-        "
-            // style={{ fontFamily: '"Iceberg", sans-serif' }}
-
-            />
+  <span className="block whitespace-nowrap text-[#2E6FFF] text-[50px] sm:text-[70px]">
+    Journey
+  </span>
+</h2>
             <div className="hidden sm:block mb-4 xl:mt-4 h-px w-full bg-gradient-to-r from-blue-400/50 via-blue-400/10 to-transparent" />
             {/* SIGNAL LINE */}
 
@@ -1728,6 +1735,7 @@ export default function About() {
           lg:text-lg
           lg:leading-8
           font-mono
+          text-justify
         "
 
             >
@@ -1848,7 +1856,7 @@ export default function About() {
 
                   <span
                     className="
-                text-[8px]
+                text-[10px]
                 font-mono
                 text-white
                 sm:text-[10px]

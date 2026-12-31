@@ -214,17 +214,18 @@ export default function Contact() {
          className="
   font-thin
   whitespace-normal
-  text-[55px]
+  text-[45px]
   leading-[1.05]
   text-white
   drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]
   sm:whitespace-nowrap
-  sm:text-[50px]
+  sm:text-[45px]
   md:text-[58px]
   lg:mx-0
   lg:text-[64px]
   xl:text-[70px]
   font-iceberg
+  text-justify
 "
 >
               Let&rsquo;s build{' '}
@@ -263,7 +264,7 @@ export default function Contact() {
                 delay: 0.35,
                 duration: 0.6,
               }}
-              className="mb-4  mt-4  text-sm leading-5 text-[var(--fg)]/55 sm:text-[15px] lg:text-base font-mono"
+              className="text-justify mb-4  mt-4  text-sm leading-5 text-[var(--fg)]/55 sm:text-[15px] lg:text-base font-mono"
             >
               Have an idea, product, website, or digital experience in mind?
               Tell us what you are working on and let&rsquo;s turn it into

@@ -53,8 +53,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative isolate min-h-[85svh] w-full overflow-hidden"
-      style={{ backgroundColor: pageBg, color: primaryText }}
+      className="relative isolate min-h-[75svh] w-full overflow-hidden" style={{ backgroundColor: pageBg, color: primaryText }}
     >
       {/* Background layers */}
       <motion.div
@@ -108,12 +107,11 @@ export default function Hero() {
 
       {/* Main hero content */}
       <motion.div
-        className="relative z-10 flex min-h-[85svh] flex-col mt-2"
-        initial={{ opacity: 0 }}
+        className="relative z-10 flex min-h-[75svh] flex-col mt-2" initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, ease }}
       >
-        <div className="mx-auto flex w-full max-w-[1600px] flex-1 items-center px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-1 items-center px-5 pt-12 pb-6 sm:px-8 sm:py-14 lg:px-12 lg:py-16 xl:px-16">
           <div className="grid w-full grid-cols-1 items-center gap-12 md:gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(340px,.92fr)] lg:gap-10 xl:gap-16">
             {/* Left column */}
             <motion.div
@@ -155,7 +153,7 @@ export default function Hero() {
               </div>
 
               {/* Eyebrow */}
-              <div className="mb-5 flex items-center justify-center gap-2 whitespace-nowrap sm:mb-3 sm:justify-start sm:gap-3">
+              <div className="mt-8 mb-3 flex items-center justify-center gap-2 whitespace-nowrap sm:mt-10 sm:mb-3 sm:justify-start sm:gap-3">
                 <span className="h-px w-5 shrink-0 bg-blue-400/70 sm:w-8" />
                 <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.12em] text-blue-200/70 sm:text-[10px] sm:tracking-[0.28em]">
                   Creative Technology Universe

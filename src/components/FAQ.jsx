@@ -149,12 +149,9 @@ export default function FAQ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-4 w-full text-center text-sm leading-relaxed text-[var(--fg)] opacity-60 sm:text-base font-mono"
+          className="text-justify mt-4 w-full  text-sm leading-relaxed text-[var(--fg)] opacity-60 sm:text-base font-mono"
         >
-          Great digital experiences start with the right questions.
-          Find the answers you need and see how we turn complex ideas into
-          simple solutions.
-        </motion.p>
+          Great digital experiences start with the right questions. Find the answers you need and see how we turn complex ideas into simple, powerful solutions.        </motion.p>
 
         {/* QUESTIONS + ANSWER */}
 
@@ -230,19 +227,17 @@ export default function FAQ({
                   transition={{ duration: 0.3 }}
                   style={{ fontFamily: '"Iceberg", sans-serif' }}
 
-                  className="mt-3 text-base leading-relaxed text-white sm:text-xl"
-                >
+                  className="mt-2 text-base leading-relaxed text-white sm:text-xl"                >
                   &gt; {current?.q ?? ''}
                 </motion.h3>
               </AnimatePresence>
 
-              <div className="my-7 h-px bg-gradient-to-r from-transparent via-blue-400/20 to-transparent" />
-
+              <div className="my-4 h-px bg-gradient-to-r from-transparent via-blue-400/20 to-transparent" />
               <div className="text-xs uppercase tracking-[0.15em] text-white/40">
                 AI_RESPONSE:
               </div>
 
-              <p className="mt-3 min-h-[5rem] max-w-3xl break-words whitespace-pre-wrap text-sm leading-relaxed text-white/80">
+              <p className="mt-2 min-h-[5rem] max-w-3xl break-words whitespace-pre-wrap text-sm leading-relaxed text-white/80">
                 <TypingText text={current?.a ?? ''} />
               </p>
 
@@ -305,8 +300,8 @@ function QuestionCard({
       }}
       whileTap={{ scale: 0.98 }}
       className={`group relative w-full overflow-hidden rounded-2xl border p-4 text-left transition-colors duration-300 ${active
-          ? 'border-signal bg-signal/10 shadow-[0_0_30px_rgba(46,111,255,0.12)]'
-          : 'border-[var(--border)] bg-black/20 hover:border-blue-400/30 hover:bg-white/[0.06]'
+        ? 'border-signal bg-signal/10 shadow-[0_0_30px_rgba(46,111,255,0.12)]'
+        : 'border-[var(--border)] bg-black/20 hover:border-blue-400/30 hover:bg-white/[0.06]'
         }`}
     >
       {/* TOP-TO-BOTTOM GLOW
@@ -349,8 +344,8 @@ function QuestionCard({
 
           <span
             className={`font-mono text-[9px] transition-colors ${active
-                ? 'text-blue-300'
-                : 'text-white/20 group-hover:text-white/40'
+              ? 'text-blue-300'
+              : 'text-white/20 group-hover:text-white/40'
               }`}
           >
             {active ? 'ACTIVE' : 'OPEN'}
@@ -358,9 +353,9 @@ function QuestionCard({
         </div>
 
         <p
-          className={`mt-3 text-sm leading-5 transition-colors ${active
-              ? 'text-white'
-              : 'text-[var(--fg)]/70 group-hover:text-white'
+          className={`mt-3 text-lg sm:text-md leading-6 font-thin transition-colors ${active
+            ? 'text-white'
+            : 'text-[var(--fg)]/70 group-hover:text-white'
             }`}
         >
           {item?.q ?? ''}
